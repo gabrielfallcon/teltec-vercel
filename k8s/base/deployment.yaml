@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: teltec-data-site
-        image: acrname.azurecr.io/teltec-data-site:latest
+        image: acrteltec.azurecr.io/teltec-data-site:latest
         ports:
         - containerPort: 3000
         env:

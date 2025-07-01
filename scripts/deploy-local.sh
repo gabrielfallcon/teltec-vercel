@@ -162,20 +162,20 @@ verify_deployment() {
     log "Verificando status do deployment..."
     
     # Aguardar rollout
-    kubectl rollout status deployment/teltec-data-site -n default --timeout=300s
+    kubectl rollout status deployment/teltec-data-site -n teltec-data-site --timeout=300s
     
     # Mostrar informações do deployment
     echo ""
     log "Pods:"
-    kubectl get pods -l app=teltec-data-site -n default
+    kubectl get pods -l app=teltec-data-site -n teltec-data-site
     
     echo ""
     log "Services:"
-    kubectl get svc teltec-data-site -n default
+    kubectl get svc teltec-data-site -n teltec-data-site
     
     echo ""
     log "Ingress:"
-    kubectl get ingress teltec-data-site -n default
+    kubectl get ingress teltec-data-site -n teltec-data-site
     
     echo ""
     success "Deployment verificado com sucesso!"

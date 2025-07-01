@@ -75,7 +75,7 @@ az acr login --name $ACR_NAME
 
 **Verificar logs dos pods:**
 ```bash
-kubectl logs -l app=teltec-data-site -n default --tail=100
+kubectl logs -l app=teltec-data-site -n teltec-data-site --tail=100
 ```
 
 ### Variáveis de Ambiente Necessárias

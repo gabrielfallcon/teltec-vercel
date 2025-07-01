@@ -69,7 +69,7 @@ jobs:
 
       - name: Verify deployment
         run: |
-          kubectl rollout status deployment/${{ env.IMAGE_NAME }} -n default --timeout=300s
-          kubectl get pods -l app=${{ env.IMAGE_NAME }} -n default
-          kubectl get svc ${{ env.IMAGE_NAME }} -n default
-          kubectl get ingress ${{ env.IMAGE_NAME }} -n default 
+          kubectl rollout status deployment/${{ env.IMAGE_NAME }} -n teltec-data-site --timeout=300s
+          kubectl get pods -l app=${{ env.IMAGE_NAME }} -n teltec-data-site
+          kubectl get svc ${{ env.IMAGE_NAME }} -n teltec-data-site
+          kubectl get ingress ${{ env.IMAGE_NAME }} -n teltec-data-site 
