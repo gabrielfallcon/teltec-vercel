@@ -74,4 +74,9 @@ coverage/
 k8s/
 
 # GitHub Actions
-.github/ 
+.github/
+
+# Docker files
+Dockerfile
+Dockerfile.dev
+docker-compose.dev.yml 

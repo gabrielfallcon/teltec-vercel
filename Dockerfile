@@ -1,52 +1,22 @@
-# Dockerfile para aplicação Next.js
-FROM node:18-alpine AS base
+FROM node:18-alpine
 
-# Instalar dependências apenas quando necessário
-FROM base AS deps
-# Verificar https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine para entender por que libc6-compat pode ser necessário.
+# Instalar dependências do sistema
 RUN apk add --no-cache libc6-compat
+
+# Definir diretório de trabalho
 WORKDIR /app
 
-# Instalar dependências baseado no gerenciador de pacotes preferido
+# Copiar arquivos de dependências
 COPY package.json package-lock.json* ./
-RUN npm ci --only=production
 
-# Rebuild da fonte apenas quando necessário
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
+# Instalar dependências
+RUN npm install
+
+# Copiar código fonte
 COPY . .
 
-# Next.js coleta dados de telemetria completamente anônimos sobre uso geral.
-# Saiba mais aqui: https://nextjs.org/telemetry
-# Descomente a linha seguinte caso queira desabilitar a telemetria durante o build.
-ENV NEXT_TELEMETRY_DISABLED 1
-
-RUN npm run build
-
-# Imagem de produção, copiar todos os arquivos e executar next
-FROM base AS runner
-WORKDIR /app
-
-ENV NODE_ENV production
-# Descomente a linha seguinte caso queira desabilitar a telemetria durante a execução.
-ENV NEXT_TELEMETRY_DISABLED 1
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/public ./public
-
-# Automaticamente aproveitar os traces de saída para reduzir o tamanho da imagem
-# https://nextjs.org/docs/advanced-features/output-file-tracing
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-
+# Expor porta
 EXPOSE 3000
 
-ENV PORT 3000
-ENV HOSTNAME "0.0.0.0"
-
-CMD ["node", "server.js"] 
+# Comando para desenvolvimento com hot reload
+CMD ["npm", "run", "dev"] 
