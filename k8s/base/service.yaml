@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: teltec-data-site
+  labels:
+    app: teltec-data-site
+spec:
+  selector:
+    app: teltec-data-site
+  ports:
+  - name: http
+    port: 80
+    targetPort: 3000
+    protocol: TCP
+  type: ClusterIP 
