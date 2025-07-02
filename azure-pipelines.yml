@@ -41,17 +41,22 @@ stages:
     pool:
       name: $(agentPoolName)
     steps:
-    - task: Docker@2
+    - task: AzureCLI@2
       displayName: 'Build and push image to ACR'
       inputs:
-        command: 'buildAndPush'
-        repository: $(imageRepository)
-        dockerfile: $(dockerfilePath)
-        containerRegistry: $(azureServiceConnection)
-        tags: |
-          $(tag)
-          latest
-        buildContext: '$(Build.SourcesDirectory)'
+        azureSubscription: $(azureServiceConnection)
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          # Login to ACR
+          az acr login --name $(acrName)
+          
+          # Build and push image
+          docker build -t $(containerRegistry)/$(imageRepository):$(tag) -f $(dockerfilePath) $(Build.SourcesDirectory)
+          docker build -t $(containerRegistry)/$(imageRepository):latest -f $(dockerfilePath) $(Build.SourcesDirectory)
+          
+          docker push $(containerRegistry)/$(imageRepository):$(tag)
+          docker push $(containerRegistry)/$(imageRepository):latest
     
     - task: PublishPipelineArtifact@1
       displayName: 'Publish Kubernetes manifests'
