@@ -51,20 +51,18 @@ function SessionWhoWeAreComponent() {
             Conheça a <strong>Teltec Data</strong>
           </h2>
           <p>
-            Somos especialistas na construção de ecossistemas digitais que
-            impulsionam negócios e aceleram a transformação tecnológica.
-            Integrada ao grupo Teltec Solutions, carregamos a solidez de mais de
-            34 anos de experiência no mercado brasileiro de Tecnologia da
-            Informação.
+            A Teltec Data é uma empresa brasileira de tecnologia que acredita no
+            poder da transformação digital como motor de crescimento. Com um
+            time curioso, colaborativo e empenhado em resolver problemas,
+            desenvolvemos soluções sob medida para cada desafio, porque
+            entendemos que cada caso é único.
           </p>
           <p>
-            Com expertise técnica, visão estratégica e parcerias globais,
-            entregamos soluções personalizadas, escaláveis e de alto impacto.
-            Nosso propósito é claro: transformar desafios em soluções concretas
-            para potencializar o sucesso com por meio da tecnologia.
-          </p>
-          <p>
-            <strong>Somos os parceiros da sua evolução digital!</strong>
+            Mais do que entregar tecnologia, modernização de legado, queremos
+            construir relações duradouras e entregar resultados que realmente
+            façam sentido. Estamos lado a lado com nossos clientes em cada passo
+            da jornada, ajudando a tornar seus negócios mais ágeis, preparados e
+            com espaço para evolução.
           </p>
         </div>
       </motion.div>
