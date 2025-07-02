@@ -6,7 +6,6 @@ import styles from './header.module.scss';
 import { ButtonTag } from '../button';
 import clsx from 'clsx';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { usePathname } from 'next/navigation';
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -18,20 +17,22 @@ import { ContentTag } from '../content';
 import Link from 'next/link';
 
 const menuItems = [
-  { id: 'home', label: 'Início' },
-  { id: 'sobre', label: 'Quem somos' },
+  { id: 'home', label: 'Início', href: '/' },
+  { id: 'sobre', label: 'Quem somos', href: '/' },
   {
     id: 'servicos',
     label: 'Serviços',
+    href: '/service',
     subItems: [
-      { id: '/services/cms', label: 'CMS' },
-      { id: '/services/pms', label: 'PMS' },
-      { id: '/services/isv', label: 'ISV' },
+      { id: '/service/cms', label: 'CMS' },
+      { id: '/service/pms', label: 'PMS' },
+      { id: '/service/isv', label: 'ISV' },
     ],
   },
   {
     id: 'blog',
     label: 'Mundo Teltec',
+    href: '/blog',
     subItems: [
       { id: '/blog?tab=blog', label: 'Blog' },
       { id: '/blog?tab=cases', label: 'Cases' },
@@ -41,6 +42,7 @@ const menuItems = [
   {
     id: 'partner',
     label: 'Parceiros',
+    href: '/partner',
     subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
   },
 ];
@@ -49,12 +51,18 @@ function HeaderComponent() {
   const [activeSection, setActiveSection] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
+  const [pathname, setPathname] = useState('');
   const { isMobile } = useBreakpoint();
 
-  const pathname = usePathname();
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      setPathname(window.location.pathname);
+    }
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
+      if (pathname !== '/') return;
       let currentSection = '';
 
       for (const item of menuItems) {
@@ -74,7 +82,17 @@ function HeaderComponent() {
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
+
+  const handleClick = (item: (typeof menuItems)[number]) => {
+    if (pathname === '/' && (item.id === 'home' || item.id === 'sobre')) {
+      scrollToSection(item.id);
+    } else {
+      window.location.href = item.href || '/';
+      setMobileMenuOpen(false);
+      setActiveSubMenu(null);
+    }
+  };
 
   const scrollToSection = (id: string) => {
     const section = document.getElementById(id);
@@ -88,37 +106,24 @@ function HeaderComponent() {
   };
 
   const isMenuItemActive = (id: string) => {
-    // Caso esteja em páginas internas
     if (pathname.startsWith('/service') && id === 'servicos') return true;
     if (pathname.startsWith('/blog') && id === 'blog') return true;
     if (pathname.startsWith('/partner') && id === 'partner') return true;
-
-    // Caso esteja na home, ative apenas se a seção estiver visível via scroll
-    if (pathname === '/') {
-      return activeSection === id;
-    }
-
+    if (pathname === '/') return activeSection === id;
     return false;
   };
 
   const renderMenuItems = () => (
     <ul className={styles.listMenu}>
       {menuItems.map(item => (
-        <li key={item.id} className={styles.menuItem}>
+        <li key={item.id} className={clsx(styles.menuItem, styles.hoverGroup)}>
           <div className={styles.menuItemWrapper}>
             <ButtonTag
               label={item.label}
               icon={item.subItems && <FiChevronDown color="#121212" />}
               size={isMobile ? 'lg' : 'sm'}
               variant="inverse"
-              onClick={() => {
-                if (item.subItems) {
-                  // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                  isMobile ? setActiveSubMenu(item.id) : null;
-                } else {
-                  scrollToSection(item.id);
-                }
-              }}
+              onClick={() => handleClick(item)}
               className={clsx(isMenuItemActive(item.id) && styles.activeMenu)}
             />
             {!isMobile && item.subItems && (
@@ -127,7 +132,6 @@ function HeaderComponent() {
                   <ul className={styles.dropdownMenu}>
                     {item.subItems.map(sub => (
                       <li key={sub.id}>
-                        {/* Modificação: Link do Next.js com query params */}
                         <Link href={sub.id}>
                           <ButtonTag
                             label={sub.label}
@@ -151,13 +155,14 @@ function HeaderComponent() {
   return (
     <header className={styles.header}>
       <div className={styles.content}>
-        <Image
-          src="/assets/png/teltec-logo.png"
-          alt="Teltec"
-          width={isMobile ? 100 : 135}
-          height={isMobile ? 35 : 47}
-          className={styles.logoHeader}
-        />
+        <Link href="/" className={styles.logoHeader}>
+          <Image
+            src="/assets/png/teltec-logo.png"
+            alt="Teltec"
+            width={isMobile ? 100 : 135}
+            height={isMobile ? 35 : 47}
+          />
+        </Link>
 
         {!isMobile && renderMenuItems()}
 
@@ -174,6 +179,7 @@ function HeaderComponent() {
         )}
       </div>
 
+      {/* Mobile menu */}
       {isMobile && mobileMenuOpen && (
         <div className={styles.mobileMenuOverlay}>
           <div className={styles.headerMenuMobile}>
@@ -210,14 +216,7 @@ function HeaderComponent() {
               {menuItems.map(item => (
                 <li
                   key={item.id}
-                  onClick={() => {
-                    if (item.subItems) {
-                      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-                      isMobile ? setActiveSubMenu(item.id) : null;
-                    } else {
-                      scrollToSection(item.id);
-                    }
-                  }}
+                  onClick={() => handleClick(item)}
                   className={styles.menuItemMobile}
                 >
                   <span>{item.label}</span>
@@ -235,10 +234,9 @@ function HeaderComponent() {
                     <li
                       key={sub.id}
                       className={styles.menuItemMobile}
-                      onClick={() => scrollToSection(sub.id)}
+                      onClick={() => (window.location.href = sub.id)}
                     >
                       <span>{sub.label}</span>
-
                       <FiArrowRight size={20} />
                     </li>
                   ))}

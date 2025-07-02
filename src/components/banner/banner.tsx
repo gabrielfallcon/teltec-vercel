@@ -8,17 +8,27 @@ import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
+import Link from 'next/link';
 
+// Agora cada imagem tem um link associado a ela
 const mobileImages = [
-  'assets/svg/mobile-2.svg',
-  'assets/svg/mobile-3.svg',
-  'assets/svg/mobile-4.svg',
+  { src: 'assets/svg/mobile-2.svg', link: '/service/cms', isTarget: false },
+  { src: 'assets/svg/mobile-3.svg', link: '/service/pms', isTarget: false },
+  {
+    src: 'assets/svg/mobile-4.svg',
+    link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
+    isTarget: true,
+  },
 ];
 
 const desktopImages = [
-  'assets/svg/2.svg',
-  'assets/svg/3.svg',
-  'assets/svg/Porsche.svg',
+  { src: 'assets/svg/2.svg', link: '/service/cms', isTarget: false },
+  { src: 'assets/svg/3.svg', link: '/service/pms', isTarget: false },
+  {
+    src: 'assets/svg/Porsche.svg',
+    link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
+    isTarget: true,
+  },
 ];
 
 function BannerComponent() {
@@ -35,17 +45,15 @@ function BannerComponent() {
     }
   };
 
-  // Usar useEffect para verificar a tela ao carregar
   useEffect(() => {
     checkMobile();
-    window.addEventListener('resize', checkMobile); // Atualiza o estado ao redimensionar a tela
+    window.addEventListener('resize', checkMobile);
 
     return () => {
-      window.removeEventListener('resize', checkMobile); // Limpeza ao desmontar o componente
+      window.removeEventListener('resize', checkMobile);
     };
   }, []);
 
-  // Escolher as imagens dependendo se está em mobile ou desktop
   const images = isMobile ? mobileImages : desktopImages;
 
   return (
@@ -58,9 +66,19 @@ function BannerComponent() {
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
       >
-        {images.map((src, idx) => (
+        {images.map((image, idx) => (
           <SwiperSlide key={idx}>
-            <img src={src} alt={`Banner ${idx + 1}`} className={styles.image} />
+            <Link
+              href={image.link}
+              target={image.isTarget ? '_blank' : undefined}
+              rel="noopener noreferrer"
+            >
+              <img
+                src={image.src}
+                alt={`Banner ${idx + 1}`}
+                className={styles.image}
+              />
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>

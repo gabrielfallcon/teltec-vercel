@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { ButtonHTMLAttributes, DetailedHTMLProps, ReactNode } from 'react';
 import styles from './button.module.scss';
+import Link from 'next/link';
 
 interface IButtonProps
   extends DetailedHTMLProps<
@@ -12,6 +13,7 @@ interface IButtonProps
   label: string;
   hoverColor?: string;
   icon?: ReactNode;
+  path?: string;
 }
 
 function ButtonComponent({
@@ -21,6 +23,7 @@ function ButtonComponent({
   icon,
   className,
   hoverColor,
+  path,
   ...rest
 }: IButtonProps) {
   return (
@@ -39,8 +42,17 @@ function ButtonComponent({
       style={{ '--hover-color': hoverColor } as React.CSSProperties}
       {...rest}
     >
-      {label}
-      {icon && icon}
+      {path ? (
+        <Link href={path}>
+          {label}
+          {icon && icon}
+        </Link>
+      ) : (
+        <>
+          {label}
+          {icon && icon}
+        </>
+      )}
     </button>
   );
 }

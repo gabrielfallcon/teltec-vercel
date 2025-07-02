@@ -13,17 +13,14 @@ import { Category, MenuBlogProps } from '@/types';
 function BlogComponent() {
   const [activeCategory, setCategory] = useState<Category>('blog');
 
-  // Garantir que a leitura dos parâmetros da URL só aconteça no lado do cliente
   useEffect(() => {
-    // Acessa a URL atual da página
     const queryParams = new URLSearchParams(window.location.search);
     const tab = queryParams.get('tab') as Category;
 
-    // Se encontrar o parâmetro 'tab', altera o estado da categoria
     if (tab) {
       setCategory(tab);
     }
-  }, []); // Esse efeito só será executado no cliente (no lado do navegador)
+  }, []);
 
   const categoryPosts = posts[activeCategory] || [];
   const latestPost = categoryPosts[0] || [];
