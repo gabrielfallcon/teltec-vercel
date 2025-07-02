@@ -10,7 +10,7 @@ patchesStrategicMerge:
 - deployment-patch.yaml
 
 images:
-- name: acrname.azurecr.io/teltec-data-site
+- name: acrteltec.azurecr.io/teltec-data-site
   newTag: latest
 
 commonLabels:

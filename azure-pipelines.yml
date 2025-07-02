@@ -22,7 +22,7 @@ variables:
   tag: '$(Build.BuildId)'
   
   # Azure Resources
-  azureServiceConnection: 'azure-service-connection' # Nome da service connection
+  azureServiceConnection: 'teltecdatasite'
   containerRegistry: 'acrteltec.azurecr.io'
   acrName: 'acrteltec'
   aksResourceGroup: 'teltecinfra'
@@ -30,7 +30,7 @@ variables:
   kubernetesNamespace: 'teltec-data-site'
   
   # Build Agent
-  vmImageName: 'ubuntu-latest'
+  agentPoolName: 'agent-pipeline'
 
 stages:
 - stage: Build
@@ -39,7 +39,7 @@ stages:
   - job: Build
     displayName: 'Build'
     pool:
-      vmImage: $(vmImageName)
+      name: $(agentPoolName)
     steps:
     - task: Docker@2
       displayName: 'Build and push image to ACR'
@@ -68,7 +68,7 @@ stages:
   - deployment: Deploy
     displayName: 'Deploy to AKS'
     pool:
-      vmImage: $(vmImageName)
+      name: $(agentPoolName)
     environment: 'production'
     strategy:
       runOnce:
