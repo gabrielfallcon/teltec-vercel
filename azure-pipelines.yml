@@ -115,23 +115,6 @@ stages:
                 echo "Updated kustomization.yaml:"
                 cat kustomization.yaml
           
-          - task: Kubernetes@1
-            displayName: 'Deploy to AKS'
-            inputs:
-              connectionType: 'Azure Resource Manager'
-              azureSubscriptionEndpoint: $(azureServiceConnection)
-              azureResourceGroup: $(aksResourceGroup)
-              kubernetesCluster: $(aksClusterName)
-              namespace: $(kubernetesNamespace)
-              command: 'apply'
-              useConfigurationFile: true
-              configurationType: 'inline'
-              inline: |
-                apiVersion: kustomize.config.k8s.io/v1beta1
-                kind: Kustomization
-                resources:
-                - $(Pipeline.Workspace)/k8s-manifests/overlays/production
-          
           - task: Bash@3
             displayName: 'Apply Kustomize manifests'
             inputs:
