@@ -3,16 +3,20 @@ import { ButtonTag } from '@/components';
 import Image from 'next/image';
 import styles from './card-service.module.scss';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { useRouter } from 'next/navigation';
 
 interface CardServiceProps {
   imgLeftPosition: boolean;
   image: string;
   title: string;
   description: string;
+  id: string;
 }
 
 function CardServiceComponent({ ...props }: CardServiceProps) {
   const { isMobile } = useBreakpoint();
+  const { push } = useRouter();
+
   return (
     <div className={styles.contentCardService}>
       {props.imgLeftPosition ? (
@@ -32,6 +36,7 @@ function CardServiceComponent({ ...props }: CardServiceProps) {
               label="Conhecer solução"
               size={isMobile ? 'lg' : 'md'}
               variant="primary"
+              onClick={() => push(`/service/${props.id}`)}
             />
           </div>
         </div>
@@ -54,6 +59,7 @@ function CardServiceComponent({ ...props }: CardServiceProps) {
               label="Conhecer solução"
               size={isMobile ? 'lg' : 'md'}
               variant="primary"
+              onClick={() => push(`/service/${props.id}`)}
             />
           </div>
           {!isMobile && (

@@ -15,6 +15,7 @@ import {
   FiX,
 } from 'react-icons/fi';
 import { ContentTag } from '../content';
+import Link from 'next/link';
 
 const menuItems = [
   { id: 'home', label: 'Início' },
@@ -23,25 +24,24 @@ const menuItems = [
     id: 'servicos',
     label: 'Serviços',
     subItems: [
-      { id: 'servico1', label: 'Consultoria' },
-      { id: 'servico2', label: 'Suporte Gerenciado' },
+      { id: '/services/cms', label: 'CMS' },
+      { id: '/services/pms', label: 'PMS' },
+      { id: '/services/isv', label: 'ISV' },
     ],
   },
   {
     id: 'blog',
     label: 'Mundo Teltec',
     subItems: [
-      { id: 'blog1', label: 'Notícias' },
-      { id: 'blog2', label: 'Artigos' },
+      { id: '/blog?tab=blog', label: 'Blog' },
+      { id: '/blog?tab=cases', label: 'Cases' },
+      { id: '/blog?tab=materials', label: 'Materiais ricos' },
     ],
   },
   {
     id: 'partner',
     label: 'Parceiros',
-    subItems: [
-      { id: 'partner1', label: 'Cisco' },
-      { id: 'partner2', label: 'Fortinet' },
-    ],
+    subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
   },
 ];
 
@@ -119,23 +119,23 @@ function HeaderComponent() {
                   scrollToSection(item.id);
                 }
               }}
-              // className={clsx(activeSection === item.id && styles.activeMenu)}
               className={clsx(isMenuItemActive(item.id) && styles.activeMenu)}
             />
-
             {!isMobile && item.subItems && (
               <div className={styles.headerSubItems}>
                 <ContentTag>
                   <ul className={styles.dropdownMenu}>
                     {item.subItems.map(sub => (
                       <li key={sub.id}>
-                        <ButtonTag
-                          label={sub.label}
-                          size="sm"
-                          variant="tertiary"
-                          onClick={() => scrollToSection(sub.id)}
-                          className={styles.subMenuItem}
-                        />
+                        {/* Modificação: Link do Next.js com query params */}
+                        <Link href={sub.id}>
+                          <ButtonTag
+                            label={sub.label}
+                            size="sm"
+                            variant="tertiary"
+                            className={styles.subMenuItem}
+                          />
+                        </Link>
                       </li>
                     ))}
                   </ul>

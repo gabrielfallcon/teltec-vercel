@@ -6,6 +6,54 @@
   // background-color: color(neutrals, background);
 }
 
+.menuBlog {
+  width: fit-content;
+  margin: 48px auto 0;
+  height: 59px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px;
+  background-color: color(neutrals, gray-200);
+  border-radius: 999px;
+  margin-bottom: 40px;
+  white-space: nowrap;
+  overflow-x: auto;
+
+  @include respond-to('md') {
+    white-space: unset;
+    overflow-x: unset;
+    margin: 64px auto 0;
+  }
+
+  .itemMenu {
+    height: 43px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    background-color: transparent;
+    color: color(text, secondary);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    transition: all 0.1s;
+    cursor: pointer;
+
+    &:hover {
+      background-color: color(pallete, primary);
+      color: color(text, tertiary);
+    }
+  }
+  .activeItemMenu {
+    background-color: color(pallete, primary);
+    color: color(text, tertiary);
+  }
+}
+
 .gridPosts {
   display: grid;
   gap: 24px;

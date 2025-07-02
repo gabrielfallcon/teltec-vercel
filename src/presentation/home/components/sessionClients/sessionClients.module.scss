@@ -1,6 +1,14 @@
 @use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
 
+.numberCount {
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 140%;
+  letter-spacing: 0px;
+  color: color(pallete, secondary);
+  margin-bottom: 8px;
+}
 .sessionClients {
   width: 100%;
   margin-bottom: 100px;
@@ -17,7 +25,7 @@
     max-width: 460px;
     display: flex;
     flex-direction: column;
-    background-color: color(background, primary);
+    background-color: color(background, primary) !important;
     align-items: center;
     text-align: center;
 
@@ -28,15 +36,6 @@
       letter-spacing: 0px;
       color: color(text, primary);
       text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    strong {
-      font-weight: 500;
-      font-size: 40px;
-      line-height: 140%;
-      letter-spacing: 0px;
-      color: color(pallete, secondary);
       margin-bottom: 8px;
     }
 
@@ -63,7 +62,7 @@
     top: -39px;
     right: 0;
     z-index: -1;
-    width: auto !important;
+    width: 1048.96px !important;
     height: auto !important;
     display: none;
   }
@@ -74,7 +73,7 @@
     bottom: -110px;
     right: 0;
     z-index: -1;
-    width: auto !important;
+    width: 1048.96px !important;
     height: auto !important;
     display: none;
   }

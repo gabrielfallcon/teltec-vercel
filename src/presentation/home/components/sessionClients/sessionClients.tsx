@@ -1,7 +1,43 @@
+'use client';
+
 import Image from 'next/image';
 import styles from './sessionClients.module.scss';
 import clsx from 'clsx';
 import { ContentTag } from '@/components';
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+  animate,
+} from 'framer-motion';
+import { useEffect, useRef } from 'react';
+
+function CountUp({ to }: { to: number }) {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, latest => Math.floor(latest));
+  const ref = useRef(null);
+  const isInView = useInView(ref, { amount: 0.5 });
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(count, to, {
+        duration: 2,
+        ease: 'easeOut',
+      });
+
+      return controls.stop;
+    } else {
+      count.set(0); // reset ao sair da tela
+    }
+  }, [isInView, to, count]);
+
+  return (
+    <strong ref={ref} className={styles.numberCount}>
+      +<motion.strong>{rounded}</motion.strong>
+    </strong>
+  );
+}
 
 function SessionClientsComponents() {
   return (
@@ -10,7 +46,8 @@ function SessionClientsComponents() {
         <div className={clsx(styles.content, styles.clientsContent)}>
           <div className={styles.sessionClientItem}>
             <span>Clientes</span>
-            <strong>+ 1.000</strong>
+
+            <CountUp to={1000} />
 
             <p>
               Time multidisciplinar formado por especialistas comprometidos com
@@ -27,7 +64,8 @@ function SessionClientsComponents() {
 
           <div className={styles.sessionClientItem}>
             <span>Certificações</span>
-            <strong>+ 400</strong>
+
+            <CountUp to={400} />
 
             <p>
               Time multidisciplinar formado por especialistas comprometidos com
@@ -44,7 +82,8 @@ function SessionClientsComponents() {
 
           <div className={styles.sessionClientItem}>
             <span>Horas de Projeto</span>
-            <strong>+ 180.000</strong>
+
+            <CountUp to={180000} />
 
             <p>
               Time multidisciplinar formado por especialistas comprometidos com

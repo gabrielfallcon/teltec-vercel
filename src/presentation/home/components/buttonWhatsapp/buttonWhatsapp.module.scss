@@ -1,0 +1,21 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.circleWhats {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color(accent, success);
+  cursor: pointer;
+  z-index: 999;
+  position: fixed;
+  bottom: 100px;
+  right: 16px;
+
+  @include respond-to('md') {
+    right: 100px;
+  }
+}

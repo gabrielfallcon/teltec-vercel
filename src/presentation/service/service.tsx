@@ -35,18 +35,21 @@ function ServiceComponent() {
           image="/assets/svg/CMS.svg"
           imgLeftPosition
           title="Teltec Cloud Managed Services (CMS)"
+          id="cms"
         />
         <CardServiceTag
           description="Gerencie suas soluções Microsoft 365 com segurança e eficiência"
           image="/assets/svg/PMS.svg"
           imgLeftPosition={false}
           title="Teltec Productivity Managed Services (PMS)"
+          id="pms"
         />
         <CardServiceTag
           description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
           image="/assets/svg/ISV.svg"
           imgLeftPosition
           title="ISV Program da Teltec"
+          id="isv"
         />
       </section>
     </>

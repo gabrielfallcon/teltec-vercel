@@ -73,12 +73,16 @@ function FooterComponent() {
   }, []);
 
   const toggleAccordion = (index: number) => {
-    if (!isMobile) return; // não colapsa no desktop
-
+    if (!isMobile) return;
     setOpenIndexes(prev =>
       prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
     );
   };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles.footerContent}>
@@ -99,14 +103,22 @@ function FooterComponent() {
               </button>
               <ul
                 className={`${styles.accordionContent} ${
-                  !isMobile || openIndexes.includes(index) ? styles.open : ''
+                  isMobile || openIndexes.includes(index) ? styles.open : ''
                 }`}
               >
-                {section.links.map((link, linkIdx) => (
-                  <li key={linkIdx}>
-                    <Link href={link.path}>{link.label}</Link>
-                  </li>
-                ))}
+                {isMobile
+                  ? openIndexes.length !== 0 &&
+                    openIndexes.includes(index) &&
+                    section.links.map((link, linkIdx) => (
+                      <li key={linkIdx}>
+                        <Link href={link.path}>{link.label}</Link>
+                      </li>
+                    ))
+                  : section.links.map((link, linkIdx) => (
+                      <li key={linkIdx}>
+                        <Link href={link.path}>{link.label}</Link>
+                      </li>
+                    ))}
               </ul>
             </div>
           ))}
@@ -115,7 +127,6 @@ function FooterComponent() {
         <div className={styles.listContacts}>
           <div className={styles.itemContact}>
             <p>Endereço</p>
-
             <Link
               href="https://maps.google.com/?q=R. Henri Dunant, 873 – Chácara Santo Antônio, São Paulo"
               target="_blank"
@@ -127,7 +138,6 @@ function FooterComponent() {
           </div>
           <div className={styles.itemContact}>
             <p>Contato</p>
-
             <Link
               href="mailto:contato@teltecsolutions.com.br"
               target="_blank"
@@ -139,7 +149,6 @@ function FooterComponent() {
           </div>
           <div className={styles.itemContact}>
             <p>Telefone</p>
-
             <Link
               href="tel:+551135086180"
               target="_blank"
@@ -198,7 +207,7 @@ function FooterComponent() {
 
           <div className={styles.boxBackToUp}>
             {!isMobile && <span>Voltar ao topo</span>}
-            <div className={styles.circleBtn}>
+            <div className={styles.circleBtn} onClick={scrollToTop}>
               <FiArrowUp size={18} color="#121212" />
             </div>
           </div>

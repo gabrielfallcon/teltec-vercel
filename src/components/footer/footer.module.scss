@@ -240,10 +240,14 @@
 }
 
 .accordionContent {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 12px;
   margin-top: 16px;
+
+  &.open {
+    display: flex;
+  }
 
   li a {
     color: color(text, tertiary);
@@ -257,9 +261,5 @@
 
   @include respond-to('md') {
     display: none;
-
-    &.open {
-      display: flex;
-    }
   }
 }

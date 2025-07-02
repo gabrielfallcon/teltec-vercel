@@ -1,7 +1,8 @@
 'use client';
-import Image from 'next/image';
 import styles from './card.module.scss';
 import { useState } from 'react';
+
+import { FiCheck } from 'react-icons/fi';
 
 interface ICardProps {
   id: string;
@@ -15,7 +16,6 @@ interface ICardProps {
 
 function CardComponent({
   id,
-  logo,
   title,
   description,
   backgroundColor = '',
@@ -36,7 +36,7 @@ function CardComponent({
       }}
     >
       <div className={styles.circleCardLogo}>
-        <Image src={logo} alt={title} width={25} height={25} />
+        <FiCheck size={18} color="#121212" />
       </div>
 
       <div className={styles.contentTextCard}>

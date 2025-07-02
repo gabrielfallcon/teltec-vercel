@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import type { Swiper as SwiperClass } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
@@ -9,7 +9,13 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
 
-const images = [
+const mobileImages = [
+  'assets/svg/mobile-2.svg',
+  'assets/svg/mobile-3.svg',
+  'assets/svg/mobile-4.svg',
+];
+
+const desktopImages = [
   'assets/svg/2.svg',
   'assets/svg/3.svg',
   'assets/svg/Porsche.svg',
@@ -18,6 +24,29 @@ const images = [
 function BannerComponent() {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Função para detectar se é mobile ou não
+  const checkMobile = () => {
+    if (window.innerWidth <= 768) {
+      setIsMobile(true);
+    } else {
+      setIsMobile(false);
+    }
+  };
+
+  // Usar useEffect para verificar a tela ao carregar
+  useEffect(() => {
+    checkMobile();
+    window.addEventListener('resize', checkMobile); // Atualiza o estado ao redimensionar a tela
+
+    return () => {
+      window.removeEventListener('resize', checkMobile); // Limpeza ao desmontar o componente
+    };
+  }, []);
+
+  // Escolher as imagens dependendo se está em mobile ou desktop
+  const images = isMobile ? mobileImages : desktopImages;
 
   return (
     <div className={styles.bannerWrapper}>

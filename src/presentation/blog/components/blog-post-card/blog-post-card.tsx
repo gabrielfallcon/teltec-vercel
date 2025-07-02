@@ -1,18 +1,9 @@
+import { Post } from '@/types';
 import styles from './blog-post-card.module.scss';
 import Image from 'next/image';
 
-interface BlogPost {
-  id: string;
-  title: string;
-  subtitle: string;
-  date: string;
-  author: string;
-  authorImage: string;
-  readingTime: string;
-}
-
 interface BlogPostCardProps {
-  post: BlogPost;
+  post: Post;
   highlight?: boolean;
 }
 
@@ -23,19 +14,20 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
 
       <div>
         <h3 className={styles.title}>{post.title}</h3>
-        <p className={styles.subtitle}>{post.subtitle}</p>
+        <p className={styles.subtitle}>{post.summary}</p>
       </div>
 
       <div className={styles.footer}>
         <Image
-          src={post.authorImage}
-          alt={post.author}
-          width={32}
-          height={32}
+          src={post.author.photo}
+          alt={post.author.name}
+          width={56}
+          height={56}
+          className={styles.profilePhoto}
         />
-        <div>
-          <span className={styles.author}>{post.author}</span>
-          <span className={styles.date}>{post.date}</span>
+        <div className={styles.infoProfile}>
+          <span className={styles.author}>{post.author.name}</span>
+          <span className={styles.date}>{post.publishedAt}</span>
         </div>
       </div>
     </div>

@@ -1,42 +1,22 @@
 'use client';
 
-import { ReactNode, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import styles from './sessionBlog.module.scss';
 import { ButtonTag, ContentTag } from '@/components';
 import clsx from 'clsx';
 import { FaPerson, FaTrophy, FaFolder } from 'react-icons/fa6';
-import Router from 'next/router';
-
-interface MenuBlogProps {
-  icon: ReactNode;
-  label: string;
-}
+import { Category, MenuBlogProps, Post } from '@/types';
+import { useRouter } from 'next/navigation';
 
 const listMenuBlog: MenuBlogProps[] = [
-  { icon: <FaPerson />, label: 'Blog' },
-  { icon: <FaTrophy />, label: 'Cases' },
-  { icon: <FaFolder />, label: 'Materiais ricos' },
+  { icon: <FaPerson />, label: 'blog' },
+  { icon: <FaTrophy />, label: 'cases' },
+  { icon: <FaFolder />, label: 'materials' },
 ];
 
-type Category = 'Blog' | 'Cases' | 'Materiais ricos';
-
-interface Author {
-  name: string;
-  photo: string;
-}
-
-interface Post {
-  id: number;
-  title: string;
-  summary: string;
-  readingTime: string;
-  author: Author;
-  publishedAt: string;
-}
-
 const posts: Record<Category, Post[]> = {
-  Blog: [
+  blog: [
     {
       id: 1,
       author: { name: 'Teltec Data', photo: '/assets/png/img-example.png' },
@@ -58,7 +38,7 @@ const posts: Record<Category, Post[]> = {
         'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
     },
   ],
-  Cases: [
+  cases: [
     {
       id: 1,
       author: { name: 'Thigo', photo: '/assets/png/img-example.png' },
@@ -80,7 +60,7 @@ const posts: Record<Category, Post[]> = {
         'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
     },
   ],
-  'Materiais ricos': [
+  materials: [
     {
       id: 1,
       author: { name: 'Douglas', photo: '/assets/png/img-example.png' },
@@ -105,7 +85,8 @@ const posts: Record<Category, Post[]> = {
 };
 
 function SessionBlogComponent() {
-  const [activeCategory, setCategory] = useState<Category>('Blog');
+  const [activeCategory, setCategory] = useState<Category>('blog');
+  const { push } = useRouter();
 
   return (
     <section id="blog" className={styles.sessionBlog}>
@@ -169,7 +150,7 @@ function SessionBlogComponent() {
             size="lg"
             variant="secondary"
             className={styles.btnMobile}
-            onClick={() => Router.push('/blog')}
+            onClick={() => push('/blog')}
           />
         </div>
       </ContentTag>

@@ -1,6 +1,7 @@
 import styles from './home.module.scss';
 import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
 import {
+  ButtonWhatsappTag,
   SessionBlogTag,
   SessionClientsTag,
   SessionServiceTag,
@@ -20,6 +21,8 @@ function HomeComponent() {
       <SessionServiceTag />
       <SessionBlogTag />
       <NewsletterTag />
+
+      <ButtonWhatsappTag />
     </div>
   );
 }
