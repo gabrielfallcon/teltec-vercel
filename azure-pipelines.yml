@@ -1,0 +1,136 @@
+# Azure DevOps Pipeline para teltec-data-site
+# Build e Deploy para AKS (Produção)
+
+# Executar apenas no merge para main (após PR aprovado)
+# Desabilita push direto para forçar uso de PRs
+trigger:
+  branches:
+    include:
+    - main
+  paths:
+    exclude:
+    - scripts/*
+
+# Desabilita execução em PRs (apenas no merge final)
+pr: none
+
+variables:
+  # Configurações do projeto
+  imageName: 'teltec-data-site'
+  imageRepository: 'teltec-data-site'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  tag: '$(Build.BuildId)'
+  
+  # Azure Resources
+  azureServiceConnection: 'azure-service-connection' # Nome da service connection
+  containerRegistry: 'acrteltec.azurecr.io'
+  acrName: 'acrteltec'
+  aksResourceGroup: 'teltecinfra'
+  aksClusterName: 'AKS-TI'
+  kubernetesNamespace: 'teltec-data-site'
+  
+  # Build Agent
+  vmImageName: 'ubuntu-latest'
+
+stages:
+- stage: Build
+  displayName: 'Build and Push Image'
+  jobs:
+  - job: Build
+    displayName: 'Build'
+    pool:
+      vmImage: $(vmImageName)
+    steps:
+    - task: Docker@2
+      displayName: 'Build and push image to ACR'
+      inputs:
+        command: 'buildAndPush'
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: $(azureServiceConnection)
+        tags: |
+          $(tag)
+          latest
+        buildContext: '$(Build.SourcesDirectory)'
+    
+    - task: PublishPipelineArtifact@1
+      displayName: 'Publish Kubernetes manifests'
+      inputs:
+        targetPath: '$(Build.SourcesDirectory)/k8s'
+        artifact: 'k8s-manifests'
+        publishLocation: 'pipeline'
+
+- stage: Deploy
+  displayName: 'Deploy to AKS'
+  dependsOn: Build
+  condition: succeeded()
+  jobs:
+  - deployment: Deploy
+    displayName: 'Deploy to AKS'
+    pool:
+      vmImage: $(vmImageName)
+    environment: 'production'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: 'k8s-manifests'
+            
+          - task: KubectlInstaller@0
+            displayName: 'Install kubectl'
+            inputs:
+              kubectlVersion: 'latest'
+          
+          - task: Bash@3
+            displayName: 'Install Kustomize'
+            inputs:
+              targetType: 'inline'
+              script: |
+                curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
+                sudo mv kustomize /usr/local/bin/
+                kustomize version
+          
+          - task: AzureCLI@2
+            displayName: 'Get AKS credentials'
+            inputs:
+              azureSubscription: $(azureServiceConnection)
+              scriptType: 'bash'
+              scriptLocation: 'inlineScript'
+              inlineScript: |
+                az aks get-credentials --resource-group $(aksResourceGroup) --name $(aksClusterName) --overwrite-existing
+                
+          - task: Bash@3
+            displayName: 'Update Kustomize with new image'
+            inputs:
+              targetType: 'inline'
+              script: |
+                cd $(Pipeline.Workspace)/k8s-manifests/overlays/production
+                kustomize edit set image $(containerRegistry)/$(imageRepository)=$(containerRegistry)/$(imageRepository):$(tag)
+                echo "Updated kustomization.yaml:"
+                cat kustomization.yaml
+          
+          - task: Kubernetes@1
+            displayName: 'Deploy to AKS'
+            inputs:
+              connectionType: 'Azure Resource Manager'
+              azureSubscriptionEndpoint: $(azureServiceConnection)
+              azureResourceGroup: $(aksResourceGroup)
+              kubernetesCluster: $(aksClusterName)
+              namespace: $(kubernetesNamespace)
+              command: 'apply'
+              useConfigurationFile: true
+              configurationType: 'inline'
+              inline: |
+                apiVersion: kustomize.config.k8s.io/v1beta1
+                kind: Kustomization
+                resources:
+                - $(Pipeline.Workspace)/k8s-manifests/overlays/production
+          
+          - task: Bash@3
+            displayName: 'Apply Kustomize manifests'
+            inputs:
+              targetType: 'inline'
+              script: |
+                cd $(Pipeline.Workspace)/k8s-manifests/overlays/production
+                kubectl apply -k .
