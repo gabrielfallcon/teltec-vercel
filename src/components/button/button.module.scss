@@ -14,6 +14,14 @@
   transition: all 0.1s;
   cursor: pointer;
   padding: 0 12px;
+
+  a {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
 }
 
 .buttonSm {
@@ -34,11 +42,16 @@
   color: color(text, tertiary);
 
   &:hover {
-    background-color: color(pallete, secondary);
+    background-color: color(pallete, secondary) !important;
   }
 
   &:disabled {
     background-color: color(disabled, primary);
+  }
+
+  a,
+  svg {
+    color: color(text, tertiary);
   }
 }
 
@@ -50,10 +63,20 @@
   &:hover {
     background-color: color(pallete, primary);
     color: color(text, tertiary);
+
+    a,
+    svg {
+      color: color(text, tertiary) !important;
+    }
   }
 
   &:disabled {
     background-color: color(disabled, secondary);
+  }
+
+  a,
+  svg {
+    color: color(pallete, primary);
   }
 }
 
@@ -63,6 +86,16 @@
 
   &:hover {
     color: color(pallete, secondary);
+
+    a,
+    svg {
+      color: color(pallete, secondary) !important;
+    }
+  }
+
+  a,
+  svg {
+    color: color(pallete, primary);
   }
 }
 
@@ -73,9 +106,19 @@
   &:hover {
     background-color: color(pallete, secondary);
     color: color(text, tertiary);
+
+    svg,
+    a {
+      color: color(text, tertiary) !important;
+    }
   }
 
   &:disabled {
     background-color: color(disabled, inverse);
+  }
+
+  a,
+  svg {
+    color: color(text, primary) !important;
   }
 }

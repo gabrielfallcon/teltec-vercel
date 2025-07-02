@@ -8,18 +8,14 @@ import styles from './sessionService.module.scss';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
-import { useRouter } from 'next/navigation';
 
 function SessionService() {
   const { isMobile } = useBreakpoint();
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.5 });
 
-  const { push } = useRouter();
-
-  // Variantes para animação de imagem e texto
   const imageVariants = {
-    hidden: { x: '100%', opacity: 0 }, // Imagem começa fora à direita
+    hidden: { x: '100%', opacity: 0 },
     visible: {
       x: 0,
       opacity: 1,
@@ -27,7 +23,7 @@ function SessionService() {
   };
 
   const textVariants = {
-    hidden: { x: '-100%', opacity: 0 }, // Texto começa fora à esquerda
+    hidden: { x: '-100%', opacity: 0 },
     visible: {
       x: 0,
       opacity: 1,
@@ -97,7 +93,7 @@ function SessionService() {
               size={isMobile ? 'lg' : 'md'}
               variant="primary"
               icon={<FiArrowRight size={20} color="#fafafa" />}
-              onClick={() => push('/service')}
+              path="/service"
             />
           </motion.div>
         </div>

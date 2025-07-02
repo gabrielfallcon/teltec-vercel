@@ -32,25 +32,21 @@ const accordionData = [
   {
     title: 'Mundo Teltec',
     links: [
-      { label: 'Blog', path: '/blog' },
-      { label: 'Cases', path: '' },
-      { label: 'Fale conosco', path: '' },
+      { label: 'Blog', path: '/blog?tab=blog' },
+      { label: 'Cases', path: '/blog?tab=cases' },
+      { label: 'Materiais ricos', path: '/blog?tab=materials' },
     ],
   },
   {
     title: 'Parceiros',
-    links: [
-      { label: 'Microsoft', path: '/partner/microsoft' },
-      { label: 'Fortinet', path: '' },
-      { label: 'Paloalto', path: '' },
-    ],
+    links: [{ label: 'Microsoft', path: '/partner/microsoft' }],
   },
 ];
 
 const socialLinks = {
   instagram: 'https://www.instagram.com/teltecdata/',
   linkedin: 'https://www.linkedin.com/company/teltec-data',
-  whatsapp: 'https://web.whatsapp.com/send?phone=+55%2048%209114-8365',
+  whatsapp: 'https://web.whatsapp.com/send?phone=+5511972087666',
   youtube: 'https://www.youtube.com/@teltecdata',
 };
 

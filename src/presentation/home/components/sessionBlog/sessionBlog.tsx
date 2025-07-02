@@ -7,7 +7,6 @@ import { ButtonTag, ContentTag } from '@/components';
 import clsx from 'clsx';
 import { FaPerson, FaTrophy, FaFolder } from 'react-icons/fa6';
 import { Category, MenuBlogProps, Post } from '@/types';
-import { useRouter } from 'next/navigation';
 
 const listMenuBlog: MenuBlogProps[] = [
   { icon: <FaPerson />, label: 'blog' },
@@ -86,7 +85,6 @@ const posts: Record<Category, Post[]> = {
 
 function SessionBlogComponent() {
   const [activeCategory, setCategory] = useState<Category>('blog');
-  const { push } = useRouter();
 
   return (
     <section id="blog" className={styles.sessionBlog}>
@@ -150,7 +148,7 @@ function SessionBlogComponent() {
             size="lg"
             variant="secondary"
             className={styles.btnMobile}
-            onClick={() => push('/blog')}
+            path="/blog"
           />
         </div>
       </ContentTag>

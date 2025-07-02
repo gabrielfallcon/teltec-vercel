@@ -14,7 +14,6 @@ import { FiArrowRight } from 'react-icons/fi';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { Partner } from './components/partner-slider/partner-slider';
 import { PartnerSliderTag } from './components';
-import { useRouter } from 'next/navigation';
 
 const partners: Partner[] = [
   {
@@ -57,7 +56,6 @@ const partners: Partner[] = [
 
 function PartnerComponent() {
   const { isMobile } = useBreakpoint();
-  const { push } = useRouter();
 
   return (
     <>
@@ -112,7 +110,7 @@ function PartnerComponent() {
                   size={isMobile ? 'lg' : 'md'}
                   variant="primary"
                   icon={<FiArrowRight size={20} color="#fafafa" />}
-                  onClick={() => push('/service')}
+                  path="/service"
                 />
               </div>
             </div>
