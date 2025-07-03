@@ -7,10 +7,12 @@ import {
   SessionServiceTag,
   SessionWhoWeAreTag,
 } from './components';
+import { PrefetchRouteTag } from '@/components/prefetch-route';
 
 function HomeComponent() {
   return (
     <div className={styles.home}>
+      <PrefetchRouteTag />
       <HeaderTag />
       <section id="home" className={styles.sessionBanner}>
         <BannerTag />

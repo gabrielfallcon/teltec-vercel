@@ -1,47 +1,28 @@
+import axios from 'axios';
+
+const RD_API_URL = 'https://api.rd.services/platform/conversions';
+const RD_ACCESS_TOKEN = process.env.NEXT_PUBLIC_RD_ACCESS_TOKEN || '';
+
 export async function submitToRDStation(email: string): Promise<void> {
-  const form = document.createElement('form');
-  form.method = 'POST';
-  form.action = 'https://www.rdstation.com.br/api/landing_pages/YOUR_FORM_ID';
-  form.target = '_blank';
-
-  const emailInput = document.createElement('input');
-  emailInput.name = 'email';
-  emailInput.value = email;
-  form.appendChild(emailInput);
-
-  document.body.appendChild(form);
-  form.submit();
-  document.body.removeChild(form);
+  try {
+    await axios.post(
+      RD_API_URL,
+      {
+        event_type: 'CONVERSION',
+        payload: {
+          email,
+          // adicione mais campos se quiser (nome, telefone, etc.)
+        },
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${RD_ACCESS_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+  } catch (error) {
+    console.error('Erro ao enviar para RD Station:', error);
+    throw error;
+  }
 }
-
-// export async function submitToRDStation(email: string): Promise<'success' | 'failed'> {
-//   const RD_TOKEN = 'SEU_TOKEN_PUBLICO_RD'; // Substitua pelo token público
-//   const IDENTIFIER = 'newsletter_site';    // Nome do evento configurado no RD
-
-//   try {
-//     const response = await fetch('https://api.rd.services/platform/conversions', {
-//       method: 'POST',
-//       headers: {
-//         'Content-Type': 'application/json',
-//         Authorization: `Bearer ${RD_TOKEN}`,
-//       },
-//       body: JSON.stringify({
-//         event_type: 'CONVERSION',
-//         event_family: 'CDP',
-//         payload: {
-//           conversion_identifier: IDENTIFIER,
-//           email: email,
-//         },
-//       }),
-//     });
-
-//     if (response.ok) {
-//       return 'success';
-//     } else {
-//       return 'failed';
-//     }
-//   } catch (error) {
-//     console.error('Erro ao enviar lead para RD Station:', error);
-//     return 'failed';
-//   }
-// }

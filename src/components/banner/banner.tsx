@@ -9,6 +9,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
 import Link from 'next/link';
+import Image from 'next/image';
 
 // Agora cada imagem tem um link associado a ela
 const mobileImages = [
@@ -73,10 +74,12 @@ function BannerComponent() {
               target={image.isTarget ? '_blank' : undefined}
               rel="noopener noreferrer"
             >
-              <img
+              <Image
                 src={image.src}
                 alt={`Banner ${idx + 1}`}
                 className={styles.image}
+                width={1300}
+                height={700}
               />
             </Link>
           </SwiperSlide>

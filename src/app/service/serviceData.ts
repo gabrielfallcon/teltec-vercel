@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-
 export interface ServiceDetails {
   id: string;
   backgroundColor: string;

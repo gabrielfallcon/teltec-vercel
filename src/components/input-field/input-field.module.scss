@@ -24,7 +24,7 @@
   }
 
   &:focus {
-    border-color: lighten(color(border, light), 10%);
+    border-color: color(text, tertiary);
   }
 }
 

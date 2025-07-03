@@ -2,7 +2,7 @@
 import styles from './card.module.scss';
 import { useState } from 'react';
 
-import { FiCheck } from 'react-icons/fi';
+import { TrendingUp } from '@mui/icons-material';
 
 interface ICardProps {
   id: string;
@@ -36,7 +36,7 @@ function CardComponent({
       }}
     >
       <div className={styles.circleCardLogo}>
-        <FiCheck size={18} color="#121212" />
+        <TrendingUp />
       </div>
 
       <div className={styles.contentTextCard}>

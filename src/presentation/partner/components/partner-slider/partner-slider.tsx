@@ -5,6 +5,7 @@ import styles from './partner-slider.module.scss';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { FiArrowUpRight } from 'react-icons/fi';
+import Link from 'next/link';
 
 export type Partner = {
   id: string;
@@ -36,10 +37,9 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
         }}
       >
         {shuffledPartners.map(partner => (
-          <a
+          <Link
             key={partner.id}
             href={partner.link}
-            target="_blank"
             rel="noopener noreferrer"
             className={styles.partnerCard}
           >
@@ -56,7 +56,7 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
               <span>{partner.name}</span>
               <FiArrowUpRight size={16} />
             </div>
-          </a>
+          </Link>
         ))}
       </motion.div>
       <motion.div
@@ -69,10 +69,9 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
         }}
       >
         {shuffledPartners.map(partner => (
-          <a
+          <Link
             key={partner.id}
             href={partner.link}
-            target="_blank"
             rel="noopener noreferrer"
             className={styles.partnerCard}
           >
@@ -89,7 +88,7 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
               <span>{partner.name}</span>
               <FiArrowUpRight size={16} />
             </div>
-          </a>
+          </Link>
         ))}
       </motion.div>
     </div>

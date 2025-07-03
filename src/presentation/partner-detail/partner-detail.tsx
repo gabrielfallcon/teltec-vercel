@@ -52,7 +52,12 @@ function PartnerDetailComponent() {
           Conheça seu cliente e <strong>potencialize</strong> sua operação
         </h2>
 
-        <ButtonTag label="Falar com especialista" size="md" variant="primary" />
+        <ButtonTag
+          label="Falar com especialista"
+          size="md"
+          variant="primary"
+          path="https://web.whatsapp.com/send?phone=+5511972087666"
+        />
       </section>
       <section></section>
       <section>
