@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-const RD_API_URL = 'https://api.rd.services/platform/conversions';
-const RD_ACCESS_TOKEN = process.env.NEXT_PUBLIC_RD_ACCESS_TOKEN || '';
+const RD_API_URL =
+  'https://api.rd.services/platform/conversions?api_key=d5b8a8bc97ad5fb1472313d25cec3a56';
 
 export async function submitToRDStation(email: string): Promise<void> {
   try {
@@ -11,13 +11,12 @@ export async function submitToRDStation(email: string): Promise<void> {
         event_type: 'CONVERSION',
         payload: {
           email,
-          // adicione mais campos se quiser (nome, telefone, etc.)
         },
       },
       {
         headers: {
-          Authorization: `Bearer ${RD_ACCESS_TOKEN}`,
           'Content-Type': 'application/json',
+          Accept: 'application/json',
         },
       }
     );
