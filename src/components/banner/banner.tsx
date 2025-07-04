@@ -9,26 +9,48 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
 import Link from 'next/link';
-import Image from 'next/image';
+import { BannerPMSTag, BannerCMSTag, BannerPorscheTag } from './components';
 
 // Agora cada imagem tem um link associado a ela
 const mobileImages = [
-  { src: 'assets/svg/mobile-2.svg', link: '/service/cms', isTarget: false },
-  { src: 'assets/svg/mobile-3.svg', link: '/service/pms', isTarget: false },
   {
-    src: 'assets/svg/mobile-4.svg',
+    src: 'assets/svg/CMS-background-mobile.svg',
+    link: '/service/cms',
+    isTarget: false,
+    contentBanner: <BannerCMSTag />,
+  },
+  {
+    src: 'assets/svg/PMS-background-mobile.svg',
+    link: '/service/pms',
+    isTarget: false,
+    contentBanner: <BannerPMSTag />,
+  },
+  {
+    src: 'assets/svg/PORSHE-background-mobile.svg',
     link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
     isTarget: true,
+    contentBanner: <BannerPorscheTag />,
   },
 ];
 
 const desktopImages = [
-  { src: 'assets/svg/2.svg', link: '/service/cms', isTarget: false },
-  { src: 'assets/svg/3.svg', link: '/service/pms', isTarget: false },
   {
-    src: 'assets/svg/Porsche.svg',
+    src: 'assets/svg/CMS-background-desktop.svg',
+    link: '/service/cms',
+    isTarget: false,
+    contentBanner: <BannerCMSTag />,
+  },
+  {
+    src: 'assets/svg/PMS-background-desktop.svg',
+    link: '/service/pms',
+    isTarget: false,
+    contentBanner: <BannerPMSTag />,
+  },
+  {
+    src: 'assets/svg/PORSHE-background-desktop.svg',
     link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
     isTarget: true,
+    contentBanner: <BannerPorscheTag />,
   },
 ];
 
@@ -62,26 +84,25 @@ function BannerComponent() {
       <Swiper
         modules={[Navigation, Autoplay]}
         loop
-        autoplay={{ delay: 4000 }}
+        // autoplay={{ delay: 4000 }}
         onSwiper={swiper => (swiperRef.current = swiper)}
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
       >
         {images.map((image, idx) => (
           <SwiperSlide key={idx}>
-            <Link
-              href={image.link}
-              target={image.isTarget ? '_blank' : undefined}
-              rel="noopener noreferrer"
+            <div
+              className={styles.backgroundBanner}
+              style={{ backgroundImage: `url(${image.src})` }}
             >
-              <Image
-                src={image.src}
-                alt={`Banner ${idx + 1}`}
-                className={styles.image}
-                width={1300}
-                height={700}
-              />
-            </Link>
+              <Link
+                href={image.link}
+                target={image.isTarget ? '_blank' : undefined}
+                rel="noopener noreferrer"
+              >
+                {image.contentBanner}
+              </Link>
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>
