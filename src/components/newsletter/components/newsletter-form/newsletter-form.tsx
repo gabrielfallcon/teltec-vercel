@@ -43,6 +43,7 @@ function NewsletterFormComponent() {
         <InputFieldTag
           placeholder="Digite seu e-mail"
           type="email"
+          name="email"
           register={register('email', {
             required: 'O e-mail é obrigatório',
             pattern: {

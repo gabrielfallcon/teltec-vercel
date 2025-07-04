@@ -4,7 +4,7 @@ import React from 'react';
 import styles from './input-field.module.scss';
 import { UseFormRegisterReturn } from 'react-hook-form';
 
-interface InputFieldProps {
+interface InputFieldProps extends React.InputHTMLAttributes<HTMLInputElement> {
   placeholder?: string;
   type?: 'text' | 'email' | 'password';
   error?: string;
