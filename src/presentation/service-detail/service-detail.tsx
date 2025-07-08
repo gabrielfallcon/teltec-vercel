@@ -7,7 +7,6 @@ interface IServiceProps {
 }
 
 function ServiceDetailComponente({ serviceList }: IServiceProps) {
-  console.log(serviceList);
   return (
     <main>
       <BannerStaticTag

@@ -1,8 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
-  /* config options here */
+  images: {
+    domains: ['abundant-diamond-dbc23c137e.media.strapiapp.com'],
+  },
 };
 
 export default nextConfig;

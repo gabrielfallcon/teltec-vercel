@@ -19,8 +19,6 @@ const routesToPrefetch = [
 function PrefetchRoutesComponent() {
   const router = useRouter();
 
-  console.log('prefetch done!');
-
   useEffect(() => {
     routesToPrefetch.forEach(route => {
       router.prefetch(route);

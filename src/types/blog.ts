@@ -1,5 +1,3 @@
-import { ReactNode } from 'react';
-
 export interface Author {
   name: string;
   photo: string;
@@ -14,9 +12,6 @@ export interface Post {
   title: string;
 }
 
-export type Category = 'blog' | 'cases' | 'materials';
-
-export interface MenuBlogProps {
-  icon: ReactNode;
-  label: string;
+export interface IBlog {
+  posts: Post[];
 }

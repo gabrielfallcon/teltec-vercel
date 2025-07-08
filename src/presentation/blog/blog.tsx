@@ -1,70 +1,65 @@
 'use client';
 
-import { BannerStaticTag } from '@/components';
-import styles from './blog.module.scss';
-import { BlogPostCardTag } from './components';
-import { posts } from './__mocks__/post.mock';
-import { FaTrophy, FaFolder } from 'react-icons/fa';
-import { FaPerson } from 'react-icons/fa6';
 import { useState, useEffect } from 'react';
 import clsx from 'clsx';
-import { Category, MenuBlogProps } from '@/types';
+import { FaTrophy, FaFolder } from 'react-icons/fa';
+import { FaPerson } from 'react-icons/fa6';
 
-function BlogComponent() {
+import { BannerStaticTag } from '@/components';
+import { BlogPostCardTag } from './components';
+
+import { Category, MenuBlogProps, Post } from '@/interfaces/post';
+
+import styles from './blog.module.scss';
+
+interface BlogClientProps {
+  posts: Post[];
+}
+
+const MENU_ITEMS: MenuBlogProps[] = [
+  { icon: <FaPerson />, label: 'Blog', type: 'blog' },
+  { icon: <FaTrophy />, label: 'Cases', type: 'case' },
+  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material ' },
+];
+
+export default function BlogClient({ posts }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
 
   useEffect(() => {
-    const queryParams = new URLSearchParams(window.location.search);
-    const tab = queryParams.get('tab') as Category;
-
-    if (tab) {
-      setCategory(tab);
-    }
+    const tab = new URLSearchParams(window.location.search).get(
+      'tab'
+    ) as Category;
+    if (tab) setCategory(tab);
   }, []);
 
-  const categoryPosts = posts[activeCategory] || [];
-  const latestPost = categoryPosts[0] || [];
-  const olderPosts = categoryPosts.slice(1) || [];
-
-  const listMenuBlog: MenuBlogProps[] = [
-    { icon: <FaPerson />, label: 'blog' },
-    { icon: <FaTrophy />, label: 'cases' },
-    { icon: <FaFolder />, label: 'materials' },
-  ];
+  const filteredPosts = posts?.filter(post => post.type === activeCategory);
 
   return (
     <main>
       <BannerStaticTag backgroundColor="#1947B8" title="Blog" />
+
       <section>
-        <div className={styles.menuBlog}>
-          {listMenuBlog.map((item, index) => (
-            <div
-              key={index}
-              onClick={() => setCategory(item.label as Category)}
-              className={clsx(
-                styles.itemMenu,
-                activeCategory === item.label && styles.activeItemMenu
-              )}
+        <nav className={styles.menuBlog}>
+          {MENU_ITEMS.map(({ icon, type, label }) => (
+            <button
+              key={type}
+              onClick={() => setCategory(type as Category)}
+              className={clsx(styles.itemMenu, {
+                [styles.activeItemMenu]: activeCategory === type,
+              })}
             >
-              {item.icon}
-              {item.label}
-            </div>
+              {icon}
+              {label}
+            </button>
           ))}
-        </div>
+        </nav>
+
         <div className={styles.gridPosts}>
-          {olderPosts.slice(0, 3).map(post => (
-            <BlogPostCardTag key={post.id} post={post} />
-          ))}
-
-          <BlogPostCardTag post={latestPost} highlight />
-
-          {olderPosts.slice(3).map(post => (
-            <BlogPostCardTag key={post.id} post={post} />
+          {filteredPosts?.map((post, i) => (
+            <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
           ))}
         </div>
       </section>
     </main>
   );
 }
-
-export default BlogComponent;
