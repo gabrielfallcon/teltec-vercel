@@ -54,41 +54,57 @@
   }
 }
 
+// .gridPosts {
+//   display: grid;
+//   gap: 24px;
+//   max-width: 1140px;
+//   margin: 0 auto;
+//   padding: 48px 16px;
+//   grid-template-columns: 1fr;
+
+//   @include respond-to('md') {
+//     grid-template-columns: repeat(3, 1fr);
+//     grid-template-areas:
+//       'a b c'
+//       'd b e'
+//       '. f .'; // o post central se repete na linha 2
+
+//     div:nth-child(1) {
+//       grid-area: a;
+//     }
+//     div:nth-child(2) {
+//       grid-area: d;
+//     }
+//     div:nth-child(3) {
+//       grid-area: c;
+//     }
+//     div:nth-child(4) {
+//       grid-area: b;
+//     }
+//     div:nth-child(5) {
+//       grid-area: e;
+//     }
+//     div:nth-child(6) {
+//       grid-area: f;
+
+//       transform: translateY(-170px);
+//     }
+//   }
+// }
+
 .gridPosts {
   display: grid;
   gap: 24px;
   max-width: 1140px;
   margin: 0 auto;
   padding: 48px 16px;
-  grid-template-columns: 1fr;
+
+  /* Define quantas colunas cabem, com largura mínima de 280px */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
   @include respond-to('md') {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-areas:
-      'a b c'
-      'd b e'
-      '. f .'; // o post central se repete na linha 2
-
-    div:nth-child(1) {
-      grid-area: a;
-    }
-    div:nth-child(2) {
-      grid-area: d;
-    }
-    div:nth-child(3) {
-      grid-area: c;
-    }
-    div:nth-child(4) {
-      grid-area: b;
-    }
-    div:nth-child(5) {
-      grid-area: e;
-    }
-    div:nth-child(6) {
-      grid-area: f;
-
-      transform: translateY(-170px);
-    }
+    /* Você pode aumentar o tamanho mínimo para telas maiores */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
 }
 

@@ -1,5 +1,8 @@
 import axios from 'axios';
 
 export const api = axios.create({
-  baseURL: process.env.STRAPI_API_URL || 'https://api.teltec.com.br',
+  baseURL: 'https://abundant-diamond-dbc23c137e.strapiapp.com/api/',
+  headers: {
+    'Content-Type': 'application/json',
+  },
 });

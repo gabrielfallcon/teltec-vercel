@@ -1,5 +1,8 @@
 import { BlogTag } from '@/presentation';
+import { fetchPosts } from '@/services/strapi';
 
-export default function Blog() {
-  return <BlogTag />;
+export default async function Blog() {
+  const posts = await fetchPosts();
+
+  return <BlogTag posts={posts} />;
 }

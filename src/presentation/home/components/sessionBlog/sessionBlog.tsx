@@ -1,90 +1,36 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import styles from './sessionBlog.module.scss';
-import { ButtonTag, ContentTag } from '@/components';
 import clsx from 'clsx';
 import { FaPerson, FaTrophy, FaFolder } from 'react-icons/fa6';
-import { Category, MenuBlogProps, Post } from '@/types';
+
+import { ButtonTag, ContentTag } from '@/components';
+import { Category, MenuBlogProps, Post } from '@/interfaces/post';
+import { fetchPosts } from '@/services/strapi';
+
+import styles from './sessionBlog.module.scss';
 
 const listMenuBlog: MenuBlogProps[] = [
-  { icon: <FaPerson />, label: 'blog' },
-  { icon: <FaTrophy />, label: 'cases' },
-  { icon: <FaFolder />, label: 'materials' },
+  { icon: <FaPerson />, label: 'Blog', type: 'blog' },
+  { icon: <FaTrophy />, label: 'Cases', type: 'case' },
+  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material ' },
 ];
-
-const posts: Record<Category, Post[]> = {
-  blog: [
-    {
-      id: 1,
-      author: { name: 'Teltec Data', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-    {
-      id: 2,
-      author: { name: 'Teltec Data', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-  ],
-  cases: [
-    {
-      id: 1,
-      author: { name: 'Thigo', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-    {
-      id: 2,
-      author: { name: 'Thigo', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-  ],
-  materials: [
-    {
-      id: 1,
-      author: { name: 'Douglas', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-    {
-      id: 2,
-      author: { name: 'Douglas', photo: '/assets/png/img-example.png' },
-      publishedAt: '28 de Junho, 2025',
-      readingTime: '8 minutos de leitura',
-      summary:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-      title:
-        'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
-    },
-  ],
-};
 
 function SessionBlogComponent() {
   const [activeCategory, setCategory] = useState<Category>('blog');
+  const [posts, setPosts] = useState<Post[]>([]);
+
+  useEffect(() => {
+    const loadPosts = async () => {
+      const allPosts = await fetchPosts();
+      setPosts(allPosts);
+    };
+
+    loadPosts();
+  }, []);
+
+  const filteredPosts = posts?.filter(post => post.type === activeCategory);
 
   return (
     <section id="blog" className={styles.sessionBlog}>
@@ -104,10 +50,10 @@ function SessionBlogComponent() {
             {listMenuBlog.map((item, index) => (
               <div
                 key={index}
-                onClick={() => setCategory(item.label as Category)}
+                onClick={() => setCategory(item.type as Category)}
                 className={clsx(
                   styles.itemMenu,
-                  activeCategory === item.label && styles.activeItemMenu
+                  activeCategory === item.type && styles.activeItemMenu
                 )}
               >
                 {item.icon}
@@ -117,26 +63,39 @@ function SessionBlogComponent() {
           </div>
 
           <div className={styles.postBlog}>
-            {posts[activeCategory].map(post => (
-              <div key={post.id} className={styles.itemBlog}>
-                <span>{post.readingTime}</span>
+            {filteredPosts.slice(0, 2).map((post, index) => (
+              <div
+                key={post.id}
+                className={clsx(
+                  styles.itemBlog,
+                  index % 2 !== 0 &&
+                    index !== 0 &&
+                    index !== 2 &&
+                    styles.itemBlogRaised
+                )}
+              >
+                <span>{post.readingTime} minutos de leitura</span>
 
-                <h3>{post.title}</h3>
-
-                <p>{post.summary}</p>
+                <h3>{post?.title}</h3>
+                <p>{post?.summary}</p>
 
                 <div className={styles.profileBlog}>
                   <Image
-                    alt="Foto de Perfil"
-                    src={post.author.photo}
+                    alt={post.author?.name}
+                    src={post.author?.photo?.url}
                     width={56}
                     height={56}
                     className={styles.imgProfileBlog}
                   />
-
                   <div className={styles.profileInfo}>
-                    <strong>{post.author.name}</strong>
-                    <p>{post.publishedAt}</p>
+                    <strong>{post.author?.name}</strong>
+                    <p>
+                      {new Date(post.publishedAt).toLocaleDateString('pt-BR', {
+                        day: '2-digit',
+                        month: 'long',
+                        year: 'numeric',
+                      })}
+                    </p>
                   </div>
                 </div>
               </div>

@@ -18,6 +18,17 @@
 
   @include respond-to('md') {
     gap: 32px;
+
+    &:nth-child(4),
+    &:nth-child(6),
+    &:nth-child(7),
+    &:nth-child(9),
+    &:nth-child(10),
+    &:nth-child(12),
+    &:nth-child(13),
+    &:nth-child(15) {
+      transform: translateY(-210px);
+    }
   }
 }
 
