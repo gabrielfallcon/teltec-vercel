@@ -6,3 +6,10 @@ export async function fetchPosts(): Promise<Post[]> {
   const { data } = await api.get(`posts?populate[author][populate]=photo`);
   return data.data as Post[];
 }
+
+export async function fetchPostById(id: string | number): Promise<Post> {
+  const { data } = await api.get(
+    `posts/${id}?populate[author][populate]=photo`
+  );
+  return data.data as Post;
+}

@@ -3,6 +3,7 @@
 import { Post } from '@/interfaces/post';
 import styles from './blog-post-card.module.scss';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface BlogPostCardProps {
   post: Post;
@@ -16,7 +17,10 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
     '/default-profile.png'; // fallback
 
   return (
-    <div className={`${styles.card} ${highlight ? styles.highlight : ''}`}>
+    <Link
+      className={`${styles.card} ${highlight ? styles.highlight : ''}`}
+      href={`/blog/${post.documentId}`}
+    >
       <span className={styles?.readingTime}>
         {post.readingTime} min de leitura
       </span>
@@ -41,7 +45,7 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
