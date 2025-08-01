@@ -1,0 +1,48 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentBlog {
+  padding: 0 16px;
+}
+.imgBlog {
+  width: 100% !important;
+  height: 350px !important;
+  border-radius: 20px;
+  margin: 24px 0;
+
+  @include respond-to('md') {
+    height: 400px !important;
+
+    margin: 64px 0;
+  }
+}
+
+.subtitle {
+  width: 100%;
+  max-width: 751px;
+  margin-bottom: 24px;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 24px;
+  line-height: 150%;
+  color: color(text, primary);
+
+  @include respond-to('md') {
+    font-size: 32px;
+  }
+}
+
+.description {
+  width: 100%;
+  max-width: 751px;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 16px;
+  line-height: 150%;
+  color: color(text, secondary);
+  margin-bottom: 48px;
+
+  @include respond-to('md') {
+    font-size: 18px;
+  }
+}

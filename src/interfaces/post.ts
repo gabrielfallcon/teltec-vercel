@@ -32,6 +32,13 @@ export interface Post {
   updatedAt: string;
   publishedAt: string;
   author: Author;
+  url: string;
+  subtitle01: string;
+  subtitle02: string;
+  subtitle03: string;
+  description01: string;
+  description02: string;
+  description03: string;
 }
 export type Category = 'blog' | 'case' | 'rich_material ';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';
