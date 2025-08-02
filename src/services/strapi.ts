@@ -9,7 +9,7 @@ export async function fetchPosts(): Promise<Post[]> {
 
 export async function fetchPostById(id: string | number): Promise<Post> {
   const { data } = await api.get(
-    `posts/${id}?populate[author][populate]=photo`
+    `posts/${id}?populate[author][populate]=photo&populate=image`
   );
   return data.data as Post;
 }
