@@ -19,7 +19,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
         <div className={styles.contentBlog}>
           <Image
             alt={post.title}
-            src={post.url}
+            src={post.image.formats.large?.url || ''}
             className={styles.imgBlog}
             height={400}
             width={500}

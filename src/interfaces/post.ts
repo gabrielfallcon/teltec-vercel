@@ -4,6 +4,9 @@ export interface ImageFormats {
   thumbnail?: {
     url: string;
   };
+  large?: {
+    url: string;
+  };
   small?: {
     url: string;
   };
@@ -32,7 +35,9 @@ export interface Post {
   updatedAt: string;
   publishedAt: string;
   author: Author;
-  url: string;
+  image: {
+    formats: ImageFormats;
+  };
   subtitle01: string;
   subtitle02: string;
   subtitle03: string;
