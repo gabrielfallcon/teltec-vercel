@@ -11,6 +11,7 @@ import { BlogPostCardTag } from './components';
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 
 import styles from './blog.module.scss';
+import { FiPlus } from 'react-icons/fi';
 
 interface BlogClientProps {
   posts: Post[];
@@ -53,6 +54,18 @@ export default function BlogClient({ posts }: BlogClientProps) {
             </button>
           ))}
         </nav>
+
+        <div className={styles.contentFilter}>
+          <div className={styles.itemFilter}>Transformação Na Prática</div>
+          <div className={styles.itemFilter}>Teltec Data Explica</div>
+          <div className={styles.itemFilter}>VozDoComercial</div>
+          <div className={styles.itemFilter}>VozDoComercial</div>
+          <div className={styles.itemFilter}>VozDoComercial</div>
+          <div className={styles.itemFilter}>
+            <FiPlus size={18} color="#13294B" />
+            Ver mais
+          </div>
+        </div>
 
         <div className={styles.gridPosts}>
           {filteredPosts?.map((post, i) => (

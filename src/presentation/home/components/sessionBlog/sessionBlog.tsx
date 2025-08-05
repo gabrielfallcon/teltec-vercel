@@ -43,7 +43,12 @@ function SessionBlogComponent() {
               Fique por dentro de tudo que acontece no mercado de Soluções em TI
             </p>
 
-            <ButtonTag label="Ver todas" size="sm" variant="secondary" />
+            <ButtonTag
+              label="Ver todas"
+              size="sm"
+              variant="secondary"
+              path="/blog"
+            />
           </div>
 
           <div className={styles.menuBlog}>
