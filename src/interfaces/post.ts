@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { Topic } from './topic';
 
 export interface ImageFormats {
   thumbnail?: {
@@ -38,12 +39,16 @@ export interface Post {
   image: {
     formats: ImageFormats;
   };
+  imageMobile: {
+    formats: ImageFormats;
+  };
   subtitle01: string;
   subtitle02: string;
   subtitle03: string;
   description01: string;
   description02: string;
   description03: string;
+  topic: Topic;
 }
 export type Category = 'blog' | 'case' | 'rich_material ';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';

@@ -12,6 +12,8 @@ import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 
 import styles from './blog.module.scss';
 import { FiPlus } from 'react-icons/fi';
+import { Topic } from '@/interfaces/topic';
+import { fetchTopics } from '@/services/strapi';
 
 interface BlogClientProps {
   posts: Post[];
@@ -25,15 +27,26 @@ const MENU_ITEMS: MenuBlogProps[] = [
 
 export default function BlogClient({ posts }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
+  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [allVisible, setVisible] = useState(false);
 
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get(
       'tab'
     ) as Category;
     if (tab) setCategory(tab);
+
+    fetchTopics().then(setTopics);
   }, []);
 
-  const filteredPosts = posts?.filter(post => post.type === activeCategory);
+  const filteredPosts = posts.filter(post => {
+    const matchesType = post.type === activeCategory;
+
+    const matchesTopic = post?.topic?.id === selectedTopicId;
+
+    return matchesType && matchesTopic;
+  });
 
   return (
     <main>
@@ -56,14 +69,16 @@ export default function BlogClient({ posts }: BlogClientProps) {
         </nav>
 
         <div className={styles.contentFilter}>
-          <div className={styles.itemFilter}>Transformação Na Prática</div>
-          <div className={styles.itemFilter}>Teltec Data Explica</div>
-          <div className={styles.itemFilter}>VozDoComercial</div>
-          <div className={styles.itemFilter}>VozDoComercial</div>
-          <div className={styles.itemFilter}>VozDoComercial</div>
-          <div className={styles.itemFilter}>
+          {topics.map(topic => (
+            <div className={styles.itemFilter}>{topic.name}</div>
+          ))}
+
+          <div
+            className={styles.itemFilter}
+            onClick={() => setVisible(!allVisible)}
+          >
             <FiPlus size={18} color="#13294B" />
-            Ver mais
+            {allVisible ? 'Ver menos' : 'Ver mais'}
           </div>
         </div>
 

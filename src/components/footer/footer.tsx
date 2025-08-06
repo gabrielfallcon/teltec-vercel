@@ -11,6 +11,7 @@ import {
 } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
 import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from 'react-icons/fa';
+import Image from 'next/image';
 
 const accordionData = [
   {
@@ -168,7 +169,14 @@ function FooterComponent() {
                 label=""
                 size="sm"
                 variant="inverse"
-                icon={<FaWhatsapp size={30} color="#121212" />}
+                icon={
+                  <Image
+                    alt="whatsapp"
+                    src="/assets/png/whatsapp.png"
+                    width={22}
+                    height={22}
+                  />
+                }
                 onClick={() => redirectToSocial('whatsapp')}
               />
             </li>
@@ -177,7 +185,14 @@ function FooterComponent() {
                 label=""
                 size="sm"
                 variant="inverse"
-                icon={<FaLinkedin size={30} color="#121212" />}
+                icon={
+                  <Image
+                    alt="linkedin"
+                    src="/assets/png/linkedin.png"
+                    width={22}
+                    height={22}
+                  />
+                }
                 onClick={() => redirectToSocial('linkedin')}
               />
             </li>
@@ -186,7 +201,14 @@ function FooterComponent() {
                 label=""
                 size="sm"
                 variant="inverse"
-                icon={<FaYoutube size={30} color="#121212" />}
+                icon={
+                  <Image
+                    alt="youtube"
+                    src="/assets/png/youtube.png"
+                    width={22}
+                    height={22}
+                  />
+                }
                 onClick={() => redirectToSocial('youtube')}
               />
             </li>
@@ -195,7 +217,14 @@ function FooterComponent() {
                 label=""
                 size="sm"
                 variant="inverse"
-                icon={<FaInstagram size={30} color="#121212" />}
+                icon={
+                  <Image
+                    alt="instagram"
+                    src="/assets/png/instagram.png"
+                    width={22}
+                    height={22}
+                  />
+                }
                 onClick={() => redirectToSocial('instagram')}
               />
             </li>
