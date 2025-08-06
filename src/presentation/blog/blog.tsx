@@ -27,7 +27,7 @@ const MENU_ITEMS: MenuBlogProps[] = [
 
 export default function BlogClient({ posts }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
-  const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [allVisible, setVisible] = useState(false);
 
@@ -43,9 +43,18 @@ export default function BlogClient({ posts }: BlogClientProps) {
   const filteredPosts = posts.filter(post => {
     const matchesType = post.type === activeCategory;
 
-    const matchesTopic = post?.topic?.id === selectedTopicId;
+    const matchesTopic = post?.topic?.documentId === selectedTopicId;
+
+    if (selectedTopicId === null) return matchesType;
 
     return matchesType && matchesTopic;
+  });
+
+  const topicsMapped = topics.filter((_, index) => {
+    if (!allVisible) {
+      return index < 3;
+    }
+    return true;
   });
 
   return (
@@ -69,15 +78,26 @@ export default function BlogClient({ posts }: BlogClientProps) {
         </nav>
 
         <div className={styles.contentFilter}>
-          {topics.map(topic => (
-            <div className={styles.itemFilter}>{topic.name}</div>
+          {topicsMapped.map(topic => (
+            <div
+              key={topic.documentId}
+              className={styles.itemFilter}
+              onClick={() =>
+                setSelectedTopicId(prev =>
+                  prev === topic.documentId ? null : topic.documentId
+                )
+              }
+            >
+              {topic.name}
+            </div>
           ))}
 
           <div
             className={styles.itemFilter}
             onClick={() => setVisible(!allVisible)}
           >
-            <FiPlus size={18} color="#13294B" />
+            {allVisible ? '- ' : <FiPlus size={18} color="#13294B" />}
+
             {allVisible ? 'Ver menos' : 'Ver mais'}
           </div>
         </div>

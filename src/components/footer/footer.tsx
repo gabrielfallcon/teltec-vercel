@@ -10,7 +10,6 @@ import {
   FiChevronUp,
 } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
-import { FaInstagram, FaLinkedin, FaWhatsapp, FaYoutube } from 'react-icons/fa';
 import Image from 'next/image';
 
 const accordionData = [

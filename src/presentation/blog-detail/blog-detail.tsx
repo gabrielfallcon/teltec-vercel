@@ -4,7 +4,7 @@ import { BannerStaticTag, ContentTag } from '@/components';
 import { Post } from '@/interfaces/post';
 import Image from 'next/image';
 import styles from './blog-detail.module.scss';
-import { formatDate, getShareUrls } from '@/utils/utils';
+import { formatDate, getShareUrls, richTextToHTML } from '@/utils/utils';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -22,6 +22,10 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
     postUrl,
     postTitle
   );
+
+  const htmlDesc01 = richTextToHTML(post.description01);
+  const htmlDesc02 = richTextToHTML(post.description02);
+  const htmlDesc03 = richTextToHTML(post.description03);
 
   const handleCopy = async () => {
     try {
@@ -130,7 +134,9 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
           )}
 
           {post.description01 && (
-            <p className={styles.description}>{post.description01}</p>
+            <p className={styles.description}>
+              <div dangerouslySetInnerHTML={{ __html: htmlDesc01 }} />
+            </p>
           )}
 
           {post.subtitle02 && (
@@ -138,7 +144,9 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
           )}
 
           {post.description02 && (
-            <p className={styles.description}>{post.description02}</p>
+            <p className={styles.description}>
+              <div dangerouslySetInnerHTML={{ __html: htmlDesc02 }} />
+            </p>
           )}
 
           {post.subtitle03 && (
@@ -146,7 +154,9 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
           )}
 
           {post.description03 && (
-            <p className={styles.description}>{post.description03}</p>
+            <p className={styles.description}>
+              <div dangerouslySetInnerHTML={{ __html: htmlDesc03 }} />
+            </p>
           )}
         </div>
       </ContentTag>
