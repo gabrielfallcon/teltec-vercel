@@ -11,6 +11,9 @@ import { BlogPostCardTag } from './components';
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 
 import styles from './blog.module.scss';
+import { FiPlus } from 'react-icons/fi';
+import { Topic } from '@/interfaces/topic';
+import { fetchTopics } from '@/services/strapi';
 
 interface BlogClientProps {
   posts: Post[];
@@ -24,15 +27,35 @@ const MENU_ITEMS: MenuBlogProps[] = [
 
 export default function BlogClient({ posts }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
+  const [topics, setTopics] = useState<Topic[]>([]);
+  const [allVisible, setVisible] = useState(false);
 
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get(
       'tab'
     ) as Category;
     if (tab) setCategory(tab);
+
+    fetchTopics().then(setTopics);
   }, []);
 
-  const filteredPosts = posts?.filter(post => post.type === activeCategory);
+  const filteredPosts = posts.filter(post => {
+    const matchesType = post.type === activeCategory;
+
+    const matchesTopic = post?.topic?.documentId === selectedTopicId;
+
+    if (selectedTopicId === null) return matchesType;
+
+    return matchesType && matchesTopic;
+  });
+
+  const topicsMapped = topics.filter((_, index) => {
+    if (!allVisible) {
+      return index < 3;
+    }
+    return true;
+  });
 
   return (
     <main>
@@ -53,6 +76,31 @@ export default function BlogClient({ posts }: BlogClientProps) {
             </button>
           ))}
         </nav>
+
+        <div className={styles.contentFilter}>
+          {topicsMapped.map(topic => (
+            <div
+              key={topic.documentId}
+              className={styles.itemFilter}
+              onClick={() =>
+                setSelectedTopicId(prev =>
+                  prev === topic.documentId ? null : topic.documentId
+                )
+              }
+            >
+              {topic.name}
+            </div>
+          ))}
+
+          <div
+            className={styles.itemFilter}
+            onClick={() => setVisible(!allVisible)}
+          >
+            {allVisible ? '- ' : <FiPlus size={18} color="#13294B" />}
+
+            {allVisible ? 'Ver menos' : 'Ver mais'}
+          </div>
+        </div>
 
         <div className={styles.gridPosts}>
           {filteredPosts?.map((post, i) => (

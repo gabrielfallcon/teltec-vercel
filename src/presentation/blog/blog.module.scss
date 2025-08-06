@@ -54,6 +54,48 @@
   }
 }
 
+.contentFilter {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8;
+  margin: 32px auto 0;
+
+  @include respond-to('md') {
+    justify-content: center;
+    max-width: 950px;
+    gap: 16px;
+    padding: 0 46px;
+  }
+
+  .itemFilter {
+    height: 48px;
+    padding: 0 22px;
+    border: 1px solid color(pallete, primary);
+    color: color(pallete, primary);
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    line-height: 150%;
+    border-radius: 16px;
+    background: transparent;
+    transition: 0.2s linear;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    &:focus,
+    &:hover {
+      background: color(pallete, secondary);
+      border: 1px solid color(pallete, secondary);
+      color: white;
+    }
+  }
+}
+
 // .gridPosts {
 //   display: grid;
 //   gap: 24px;

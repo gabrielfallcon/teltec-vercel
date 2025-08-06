@@ -34,7 +34,7 @@ const menuItems = [
     label: 'Mundo Teltec',
     href: '/blog',
     subItems: [
-      { id: '/blog?tab=blog', label: 'Blog' },
+      { id: '/blog?tab=blog', label: 'Mundo teltec' },
       { id: '/blog?tab=cases', label: 'Cases' },
       { id: '/blog?tab=materials', label: 'Materiais ricos' },
     ],
