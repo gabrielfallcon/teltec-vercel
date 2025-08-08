@@ -24,10 +24,27 @@ export interface Author {
   photo: AuthorPhoto;
 }
 
-export type RichTextBlock = {
-  type: string;
-  children: { text: string; type?: string; code?: boolean }[];
-};
+export interface RichTextMark {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  code?: boolean;
+}
+
+export interface RichTextLink {
+  type: 'link';
+  url: string;
+  children: RichTextNode[];
+}
+
+export interface RichTextBlock {
+  type: string; // paragraph, heading, list, etc.
+  level: number;
+  children: RichTextNode[];
+}
+
+export type RichTextNode = RichTextMark | RichTextLink | RichTextBlock;
 
 export interface Post {
   id: number;
@@ -47,13 +64,9 @@ export interface Post {
   imageMobile: {
     formats: ImageFormats;
   };
-  subtitle01: string;
-  subtitle02: string;
-  subtitle03: string;
-  description01: RichTextBlock[] | string;
-  description02: RichTextBlock[] | string;
-  description03: RichTextBlock[] | string;
+  content: RichTextBlock[] | string;
   topic: Topic;
+  videoUrl: string;
 }
 export type Category = 'blog' | 'case' | 'rich_material ';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';

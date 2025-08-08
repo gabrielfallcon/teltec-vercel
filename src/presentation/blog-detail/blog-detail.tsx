@@ -4,10 +4,10 @@ import { BannerStaticTag, ContentTag } from '@/components';
 import { Post } from '@/interfaces/post';
 import Image from 'next/image';
 import styles from './blog-detail.module.scss';
-import { formatDate, getShareUrls, richTextToHTML } from '@/utils/utils';
+import { formatDate, getShareUrls } from '@/utils/utils';
 import { useState } from 'react';
 import Link from 'next/link';
-
+import { richTextToHTML } from '@/utils/format';
 interface IBlogDetailProps {
   post: Post;
 }
@@ -23,9 +23,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
     postTitle
   );
 
-  const htmlDesc01 = richTextToHTML(post.description01);
-  const htmlDesc02 = richTextToHTML(post.description02);
-  const htmlDesc03 = richTextToHTML(post.description03);
+  const htmlContent = richTextToHTML(post.content ?? '');
 
   const handleCopy = async () => {
     try {
@@ -123,40 +121,40 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
             <Image
               alt={post.title}
               src={post?.image?.formats?.large?.url || ''}
-              className={styles.imgBlog}
+              className={styles.imgBlogDesk}
               height={400}
               width={500}
             />
           )}
 
-          {post.subtitle01 && (
-            <h2 className={styles.subtitle}>{post.subtitle01}</h2>
+          {post.imageMobile && (
+            <Image
+              alt={post.title}
+              src={post?.imageMobile?.formats?.large?.url || ''}
+              className={styles.imgBlogMobile}
+              height={400}
+              width={500}
+            />
           )}
 
-          {post.description01 && (
-            <p className={styles.description}>
-              <div dangerouslySetInnerHTML={{ __html: htmlDesc01 }} />
-            </p>
+          {post.content && (
+            <div className={styles.description}>
+              <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
+            </div>
           )}
 
-          {post.subtitle02 && (
-            <h2 className={styles.subtitle}>{post.subtitle02}</h2>
-          )}
-
-          {post.description02 && (
-            <p className={styles.description}>
-              <div dangerouslySetInnerHTML={{ __html: htmlDesc02 }} />
-            </p>
-          )}
-
-          {post.subtitle03 && (
-            <h2 className={styles.subtitle}>{post.subtitle03}</h2>
-          )}
-
-          {post.description03 && (
-            <p className={styles.description}>
-              <div dangerouslySetInnerHTML={{ __html: htmlDesc03 }} />
-            </p>
+          {post.videoUrl && (
+            <div className={styles.contentVideo}>
+              <iframe
+                width="800"
+                height="500"
+                src={`https://www.youtube.com/embed/${post.videoUrl}`}
+                title="YouTube video player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
           )}
         </div>
       </ContentTag>
