@@ -130,16 +130,26 @@
     }
   }
 }
-.imgBlog {
+.imgBlogDesk {
+  width: 100% !important;
+  border-radius: 20px;
+  display: none;
+
+  @include respond-to('md') {
+    height: 400px !important;
+    display: block;
+    margin: 16px 0 64px;
+  }
+}
+
+.imgBlogMobile {
   width: 100% !important;
   height: 350px !important;
   border-radius: 20px;
   margin: 24px 0;
 
   @include respond-to('md') {
-    height: 400px !important;
-
-    margin: 16px 0 64px;
+    display: none;
   }
 }
 
@@ -170,5 +180,65 @@
 
   @include respond-to('md') {
     font-size: 18px;
+  }
+
+  // code {
+  //   width: 100%;
+  //   padding: 24px;
+  //   background: color(background, secondary);
+  //   border-radius: 20px;
+  //   border: 1px solid color(neutrals, gray-100);
+  // }
+
+  h1,
+  h2,
+  h3 {
+    width: 100%;
+    max-width: 751px;
+    margin-bottom: 24px;
+    font-weight: 700;
+    font-style: Bold;
+    line-height: 150%;
+    color: color(text, primary);
+
+    @include respond-to('md') {
+      font-size: 32px;
+    }
+  }
+
+  h1 {
+    font-size: 28px;
+    @include respond-to('md') {
+      font-size: 36px;
+    }
+  }
+  h2 {
+    font-size: 24px;
+    @include respond-to('md') {
+      font-size: 32px;
+    }
+  }
+  h3 {
+    font-size: 20px;
+    @include respond-to('md') {
+      font-size: 28px;
+    }
+  }
+
+  u {
+    text-decoration-color: color(pallete, tertiary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+}
+
+.contentVideo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 24px auto 64px;
+
+  @include respond-to('md') {
+    margin: 64px auto;
   }
 }
