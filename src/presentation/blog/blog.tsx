@@ -88,7 +88,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
                 )
               }
             >
-              {topic.name}
+              {topic?.name}
             </div>
           ))}
 

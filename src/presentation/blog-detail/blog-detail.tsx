@@ -5,7 +5,7 @@ import { Post } from '@/interfaces/post';
 import Image from 'next/image';
 import styles from './blog-detail.module.scss';
 import { formatDate, getShareUrls } from '@/utils/utils';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { richTextToHTML } from '@/utils/format';
 interface IBlogDetailProps {
@@ -13,9 +13,9 @@ interface IBlogDetailProps {
 }
 
 function BlogDetailComponent({ post }: IBlogDetailProps) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<boolean>(false);
+  const [postUrl, setPostUrl] = useState<string>('');
 
-  const postUrl = window.location.href;
   const postTitle = post.title;
 
   const { copy, instagram, linkedin, whatsapp } = getShareUrls(
@@ -35,6 +35,9 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
     }
   };
 
+  useEffect(() => {
+    setPostUrl(window.location.href);
+  }, []);
   return (
     <>
       <BannerStaticTag
@@ -58,7 +61,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                 {post.readingTime} min de leitura
               </span>
               <span>Publicado em {formatDate(post.createdAt)}</span>
-              <span>Por {post.author.name}</span>
+              <span>Por {post?.author?.name}</span>
             </div>
 
             <div className={styles.boxMidia}>

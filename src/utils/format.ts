@@ -29,7 +29,7 @@ export function richTextToHTML(
       if (node.bold) text = `<strong>${text}</strong>`;
       if (node.italic) text = `<em>${text}</em>`;
       if (node.underline) text = `<u>${text}</u>`;
-      if (node.code) text = `<code>${text}</code>`;
+      if (node.code) text = `<article>${text}</article>`;
 
       if (!text.length) text = '<br/>';
       return text;
