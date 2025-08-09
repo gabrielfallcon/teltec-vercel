@@ -85,13 +85,15 @@ function SessionBlogComponent() {
                 <p>{post?.summary}</p>
 
                 <div className={styles.profileBlog}>
-                  <Image
-                    alt={post.author?.name}
-                    src={post.author?.photo?.url}
-                    width={56}
-                    height={56}
-                    className={styles.imgProfileBlog}
-                  />
+                  {post?.author?.photo && (
+                    <Image
+                      alt={post.author?.name}
+                      src={post?.author?.photo?.url}
+                      width={56}
+                      height={56}
+                      className={styles.imgProfileBlog}
+                    />
+                  )}
                   <div className={styles.profileInfo}>
                     <strong>{post.author?.name}</strong>
                     <p>
