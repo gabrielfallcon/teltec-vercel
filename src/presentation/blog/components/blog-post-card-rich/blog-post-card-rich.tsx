@@ -1,0 +1,25 @@
+import { ButtonTag } from '@/components';
+import { Post } from '@/interfaces/post';
+import Link from 'next/link';
+import styles from './blog-post-card-rich.module.scss';
+
+interface BlogPostCardRichProps {
+  post: Post;
+}
+
+function BlogPostCardRichComponent({ post }: BlogPostCardRichProps) {
+  return (
+    <Link
+      className={styles.cardRich}
+      href={`/blog/${post.documentId}`}
+      target="_blank"
+    >
+      <h3 className={styles.title}>{post?.title}</h3>
+      <p className={styles.subtitle}>{post?.summary}</p>
+
+      <ButtonTag label="Saiba mais" size="sm" variant="primary" />
+    </Link>
+  );
+}
+
+export default BlogPostCardRichComponent;

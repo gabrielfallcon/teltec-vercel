@@ -6,7 +6,7 @@ import { FaTrophy, FaFolder } from 'react-icons/fa';
 import { FaPerson } from 'react-icons/fa6';
 
 import { BannerStaticTag } from '@/components';
-import { BlogPostCardTag } from './components';
+import { BlogPostCardRichTag, BlogPostCardTag } from './components';
 
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 
@@ -106,9 +106,13 @@ export default function BlogClient({ posts }: BlogClientProps) {
         </div>
 
         <div className={styles.gridPosts}>
-          {filteredPosts?.map((post, i) => (
-            <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
-          ))}
+          {filteredPosts?.map((post, i) =>
+            post.type === 'rich_material ' ? (
+              <BlogPostCardRichTag key={i} post={post} />
+            ) : (
+              <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
+            )
+          )}
         </div>
       </section>
     </main>
