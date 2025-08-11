@@ -53,7 +53,7 @@ export interface Post {
   slug: string;
   summary: string;
   readingTime: number;
-  type: 'blog' | 'case' | 'rich_material';
+  type: 'blog' | 'case' | 'rich_material ';
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
