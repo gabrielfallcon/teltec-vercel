@@ -7,7 +7,7 @@ import styles from './newsletter.module.scss';
 
 function NewsletterComponent() {
   return (
-    <div className={styles.newsletterWrapper}>
+    <div id="contato" className={styles.newsletterWrapper}>
       <ContentTag>
         <div className={styles.contentNewsletter}>
           <div className={styles.descriptionNewsletter}>

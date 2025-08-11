@@ -31,7 +31,7 @@ function SessionWhoWeAreComponent() {
       >
         <Image
           alt="Quem somos"
-          src="/assets/svg/QuemSomos.svg"
+          src="/assets/jpg/QuemSomos.jpg"
           width={671}
           height={100}
           className={styles.imgWhoWeAre}

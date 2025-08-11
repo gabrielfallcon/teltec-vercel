@@ -11,14 +11,15 @@ import {
 } from 'react-icons/fi';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 
 const accordionData = [
   {
     title: 'Teltec Data',
     links: [
-      { label: 'Início', path: '/' },
-      { label: 'Quem somos', path: '/' },
-      { label: 'Fale conosco', path: '/' },
+      { label: 'Início', sectionId: 'home' },
+      { label: 'Quem somos', sectionId: 'sobre' },
+      { label: 'Fale conosco', sectionId: 'contato' },
     ],
   },
   {
@@ -58,15 +59,22 @@ export function redirectToSocial(media: keyof typeof socialLinks) {
 function FooterComponent() {
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
   const [isMobile, setIsMobile] = useState(false);
+  const router = useRouter();
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const scrollToSection = (id: string) => {
+    if (window.location.pathname === '/') {
+      // Já está na home → rola direto
+      const section = document.getElementById(id);
+      if (section) {
+        const offset = 100;
+        const top = section.offsetTop - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    } else {
+      // Vai para a home e adiciona hash
+      router.push(`/#${id}`);
+    }
+  };
 
   const toggleAccordion = (index: number) => {
     if (!isMobile) return;
@@ -78,6 +86,15 @@ function FooterComponent() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   return (
     <footer className={styles.footer}>
@@ -107,12 +124,32 @@ function FooterComponent() {
                     openIndexes.includes(index) &&
                     section.links.map((link, linkIdx) => (
                       <li key={linkIdx}>
-                        <Link href={link.path}>{link.label}</Link>
+                        {link.sectionId ? (
+                          <button
+                            type="button"
+                            onClick={() => scrollToSection(link.sectionId)}
+                            className={styles.linkButton}
+                          >
+                            {link.label}
+                          </button>
+                        ) : (
+                          <Link href={link.path || ''}>{link.label}</Link>
+                        )}
                       </li>
                     ))
                   : section.links.map((link, linkIdx) => (
                       <li key={linkIdx}>
-                        <Link href={link.path}>{link.label}</Link>
+                        {link.sectionId ? (
+                          <button
+                            type="button"
+                            onClick={() => scrollToSection(link.sectionId)}
+                            className={styles.linkButton}
+                          >
+                            {link.label}
+                          </button>
+                        ) : (
+                          <Link href={link.path || ''}>{link.label}</Link>
+                        )}
                       </li>
                     ))}
               </ul>
@@ -156,9 +193,11 @@ function FooterComponent() {
         </div>
 
         <div className={styles.copyright}>
-          <p>© 2025 Teltec Data 2025. Todos os direitos reservados.</p>
-          <p>Política de Privacidade</p>{' '}
-          <p>Política de Segurança da Informação</p>
+          <Link href="/policy-security">
+            <p>© 2025 Teltec Data 2025. Todos os direitos reservados.</p>
+            <p>Política de Privacidade</p>{' '}
+            <p>Política de Segurança da Informação</p>
+          </Link>
         </div>
 
         <div className={styles.listButtons}>

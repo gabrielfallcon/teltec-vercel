@@ -8,6 +8,7 @@
 
 .menuBlog {
   width: fit-content;
+  max-width: 98vw;
   margin: 48px auto 0;
   height: 59px;
   display: flex;
@@ -18,7 +19,7 @@
   border-radius: 999px;
   margin-bottom: 40px;
   white-space: nowrap;
-  overflow-x: auto;
+  overflow-x: scroll;
 
   @include respond-to('md') {
     white-space: unset;
@@ -60,11 +61,13 @@
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 8;
-  margin: 32px auto 0;
+  margin: 32px 16px 0;
 
   @include respond-to('md') {
     justify-content: center;
     max-width: 950px;
+    margin: 32px auto 0;
+
     gap: 16px;
     padding: 0 46px;
   }
@@ -93,6 +96,11 @@
       border: 1px solid color(pallete, secondary);
       color: white;
     }
+  }
+
+  .topicActive {
+    background: color(pallete, secondary);
+    color: color(text, tertiary);
   }
 }
 
