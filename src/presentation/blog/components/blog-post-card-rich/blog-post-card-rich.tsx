@@ -11,7 +11,7 @@ function BlogPostCardRichComponent({ post }: BlogPostCardRichProps) {
   return (
     <Link
       className={styles.cardRich}
-      href={post.richMaterialUrl}
+      href={post?.richMaterialUrl || ''}
       target="_blank"
     >
       <h3 className={styles.title}>{post?.title}</h3>
