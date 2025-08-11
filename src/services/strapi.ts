@@ -5,7 +5,7 @@ import { Topic } from '@/interfaces/topic';
 
 export async function fetchPosts(): Promise<Post[]> {
   const { data } = await api.get(
-    `posts?populate[author][populate]=photo&populate=topic`
+    `posts?populate[author][populate]=photo&populate=topic&populate=richMaterialUrl`
   );
   return data.data as Post[];
 }

@@ -67,6 +67,7 @@ export interface Post {
   content: RichTextBlock[] | string;
   topic: Topic;
   videoUrl: string;
+  richMaterialUrl: string;
 }
 export type Category = 'blog' | 'case' | 'rich_material ';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';
