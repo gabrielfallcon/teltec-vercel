@@ -4,6 +4,7 @@ import { Post } from '@/interfaces/post';
 import styles from './blog-post-card.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 interface BlogPostCardProps {
   post: Post;
@@ -21,9 +22,11 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
       className={`${styles.card} ${highlight ? styles.highlight : ''}`}
       href={`/blog/${post.documentId}`}
     >
-      <span className={styles?.readingTime}>
-        {post.readingTime} min de leitura
-      </span>
+      <div className={styles?.readingTime}>
+        <span>{post.type}</span>
+
+        <p>{post.readingTime} min de leitura</p>
+      </div>
 
       <div>
         <h3 className={styles.title}>{post?.title}</h3>
@@ -44,6 +47,17 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
             {new Date(post?.publishedAt).toLocaleDateString('pt-BR')}
           </span>
         </div>
+      </div>
+
+      <div className={styles.contentHover}>
+        <span className={styles.tag}>{post.type}</span>
+
+        <h3 className={styles.title}>{post?.title}</h3>
+        <p className={styles.subtitle}>{post?.summary}</p>
+
+        <p className={styles.linkText}>
+          Acessar Notícia <FiArrowUpRight color="#fafafa" size={18} />{' '}
+        </p>
       </div>
     </Link>
   );

@@ -1,4 +1,3 @@
-import { ReactNode } from 'react';
 export interface ServiceDetails {
   id: string;
   backgroundColor: string;
@@ -14,7 +13,7 @@ export interface ServiceDetails {
   benefits: {
     title: string;
     description: string;
-    icon?: ReactNode;
+    icon: string;
   }[];
 }
 
@@ -36,21 +35,25 @@ export const serviceList: ServiceDetails[] = [
       'Conheça os principais benefícios que oferecemos em Teltec Cloud Managed Services (CMS)',
     benefits: [
       {
+        icon: '/assets/icon/pms01.png',
         title: 'Redução de custos',
         description:
           'Diminua gastos com infraestrutura e manutenção, otimizando investimentos em TI',
       },
       {
+        icon: '/assets/icon/pms02.png',
         title: 'Segurança e Conformidade',
         description:
           'Processos auditados e conformidade com os principais padrões do mercado',
       },
       {
+        icon: '/assets/icon/cms01.png',
         title: 'Monitoramento 24/7',
         description:
           'Ferramentas avançadas para identificação e resolução de falhas em tempo real',
       },
       {
+        icon: '/assets/icon/cms02.png',
         title: 'Suporte especializado',
         description:
           'Conte com uma equipe de especialistas para atuar em diversas situações do seu ambiente',
@@ -73,31 +76,37 @@ export const serviceList: ServiceDetails[] = [
       'Conheça os principais benefícios que oferecemos em Productivity Managed Services (PMS)',
     benefits: [
       {
+        icon: '/assets/icon/pms01.png',
         title: 'Redução de custos',
         description:
           'Diminua gastos com infraestrutura, contratação de especialistas internos e suporte técnico',
       },
       {
+        icon: '/assets/icon/pms02.png',
         title: 'Segurança e Conformidade',
         description:
           'Aplique as melhores práticas de segurança e conformidade para proteger dados e acessos',
       },
       {
+        icon: '/assets/icon/pms03.png',
         title: 'Eficiência Operacional',
         description:
           'Otimize processos para melhor desempenho e menos tempo gasto com administração e suporte',
       },
       {
+        icon: '/assets/icon/pms04.png',
         title: 'Suporte especializado',
         description:
           'Atendimento contínuo através de uma equipe altamente qualificada para suas operações',
       },
       {
+        icon: '/assets/icon/pms05.png',
         title: 'Adoção e Treinamento',
         description:
           'Capacitação contínua para maximizar o uso das ferramentas Microsoft 365 e aumentar a produtividade da equipe',
       },
       {
+        icon: '/assets/icon/pms06.png',
         title: 'Gestão Proativa',
         description:
           'Monitoramento e manutenção constantes para antecipar problemas e garantir alto desempenho.',
@@ -122,21 +131,25 @@ export const serviceList: ServiceDetails[] = [
       'Conheça os principais benefícios que oferecemos com o Programa de ISV',
     benefits: [
       {
+        icon: '/assets/icon/pms01.png',
         title: 'Redução de custos',
         description:
           'Diminua gastos com infraestrutura e manutenção, otimizando investimentos em TI',
       },
       {
+        icon: '/assets/icon/pms02.png',
         title: 'Go to market',
         description:
           'Ações para apoiar sua marca a crescer ainda mais no ecossistema',
       },
       {
+        icon: '/assets/icon/isv01.png',
         title: 'Ecossistema de startup',
         description:
           'Acesso facilitado a espaços, parceiros e empresas que fazem sentido para seu negócio',
       },
       {
+        icon: '/assets/icon/isv02.png',
         title: 'Suporte especializado',
         description:
           'Atendimento diferenciado e ágil, menor tempo de espera e contato direto com a Microsoft',

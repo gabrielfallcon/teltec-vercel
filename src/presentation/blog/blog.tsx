@@ -81,7 +81,10 @@ export default function BlogClient({ posts }: BlogClientProps) {
           {topicsMapped.map(topic => (
             <div
               key={topic.documentId}
-              className={styles.itemFilter}
+              className={clsx(
+                styles.itemFilter,
+                topic.documentId === selectedTopicId && styles.topicActive
+              )}
               onClick={() =>
                 setSelectedTopicId(prev =>
                   prev === topic.documentId ? null : topic.documentId

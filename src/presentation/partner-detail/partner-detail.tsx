@@ -5,7 +5,7 @@ import BannerStaticComponent from '@/components/banner-static/banner-static';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import clsx from 'clsx';
 import Image from 'next/image';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight, FiPlus } from 'react-icons/fi';
 import styles from './partner-detail.module.scss';
 
 // interface IPartnerDetailProps {
@@ -25,7 +25,27 @@ function PartnerDetailComponent() {
       <section className={styles.contentStrategy}>
         <ContentTag>
           <div>
-            <div></div>
+            <div className={styles.contentIcons}>
+              <div className={styles.itemIcon}>
+                <Image
+                  alt="Parceiro"
+                  src="/assets/png/microsoft-logo.png"
+                  width={16}
+                  height={16}
+                />
+              </div>
+              <div className={styles.itemIcon}>
+                <FiPlus color="#121212" size={20} />
+              </div>
+              <div className={styles.itemIcon}>
+                <Image
+                  alt="Teltec Data"
+                  src="/assets/png/t-logo.png"
+                  width={22}
+                  height={15}
+                />
+              </div>
+            </div>
 
             <h2 className={styles.titleStrategy}>Nossa parceira estratégica</h2>
           </div>

@@ -1,8 +1,7 @@
 'use client';
 import styles from './card.module.scss';
 import { useState } from 'react';
-
-import { TrendingUp } from '@mui/icons-material';
+import Image from 'next/image';
 
 interface ICardProps {
   id: string;
@@ -17,6 +16,7 @@ interface ICardProps {
 function CardComponent({
   id,
   title,
+  logo,
   description,
   backgroundColor = '',
   hoverCardColor = '',
@@ -36,7 +36,7 @@ function CardComponent({
       }}
     >
       <div className={styles.circleCardLogo}>
-        <TrendingUp />
+        <Image alt="icon" src={logo} width={20} height={20} />
       </div>
 
       <div className={styles.contentTextCard}>

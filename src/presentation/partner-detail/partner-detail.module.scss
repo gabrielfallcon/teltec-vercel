@@ -21,6 +21,36 @@
       justify-content: space-between;
     }
 
+    .contentIcons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .itemIcon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border-radius: 50%;
+        border: 1px solid color(background, secondary);
+
+        &:nth-child(1) {
+        }
+        &:nth-child(2) {
+          transform: translateX(-10px);
+        }
+        &:nth-child(3) {
+          transform: translateX(-20px);
+        }
+      }
+
+      @include respond-to('md') {
+        justify-content: flex-start;
+      }
+    }
+
     .titleStrategy {
       font-weight: 300;
       font-size: 24px;
