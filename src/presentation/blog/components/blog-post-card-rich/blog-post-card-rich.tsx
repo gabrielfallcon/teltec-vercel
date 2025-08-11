@@ -17,7 +17,12 @@ function BlogPostCardRichComponent({ post }: BlogPostCardRichProps) {
       <h3 className={styles.title}>{post?.title}</h3>
       <p className={styles.subtitle}>{post?.summary}</p>
 
-      <ButtonTag label="Saiba mais" size="sm" variant="primary" />
+      <ButtonTag
+        label="Saiba mais"
+        size="sm"
+        variant="primary"
+        path={undefined}
+      />
     </Link>
   );
 }
