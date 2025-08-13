@@ -1,6 +1,5 @@
 # Azure DevOps Pipeline para teltec-data-site
 # Build e Deploy para AKS (Produção)
-
 # Executar apenas no merge para main (após PR aprovado)
 # Desabilita push direto para forçar uso de PRs
 trigger:
@@ -41,6 +40,37 @@ stages:
     pool:
       name: $(agentPoolName)
     steps:
+    - task: Bash@3
+      displayName: 'Docker System Cleanup'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "=== Docker System Cleanup ==="
+          echo "Espaço em disco antes da limpeza:"
+          df -h
+          
+          echo "Removendo containers parados..."
+          docker container prune -f || true
+          
+          echo "Removendo imagens não utilizadas..."
+          docker image prune -f || true
+          
+          echo "Removendo volumes órfãos..."
+          docker volume prune -f || true
+          
+          echo "Removendo networks não utilizadas..."
+          docker network prune -f || true
+          
+          echo "Limpeza completa do sistema Docker (remover tudo não utilizado)..."
+          docker system prune -a -f --volumes || true
+          
+          echo "Espaço em disco após a limpeza:"
+          df -h
+          
+          echo "Imagens Docker restantes:"
+          docker images || true
+      continueOnError: true
+
     - task: AzureCLI@2
       displayName: 'Build and push image to ACR'
       inputs:
@@ -57,6 +87,23 @@ stages:
           
           docker push $(containerRegistry)/$(imageRepository):$(tag)
           docker push $(containerRegistry)/$(imageRepository):latest
+    
+    - task: Bash@3
+      displayName: 'Post-build Docker Cleanup'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "=== Limpeza pós-build ==="
+          # Remove as imagens locais que acabamos de fazer push
+          docker rmi $(containerRegistry)/$(imageRepository):$(tag) || true
+          docker rmi $(containerRegistry)/$(imageRepository):latest || true
+          
+          # Limpeza adicional de imagens órfãs
+          docker image prune -f || true
+          
+          echo "Espaço em disco final:"
+          df -h
+      continueOnError: true
     
     - task: PublishPipelineArtifact@1
       displayName: 'Publish Kubernetes manifests'
