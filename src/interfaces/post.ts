@@ -53,7 +53,7 @@ export interface Post {
   slug: string;
   summary: string;
   readingTime: number;
-  type: 'blog' | 'case' | 'rich_material ';
+  type: Category;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
@@ -69,7 +69,7 @@ export interface Post {
   videoUrl: string;
   richMaterialUrl: string;
 }
-export type Category = 'blog' | 'case' | 'rich_material ';
+export type Category = 'blog' | 'case' | 'rich_material';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';
 
 export interface MenuBlogProps {

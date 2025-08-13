@@ -22,7 +22,7 @@ interface BlogClientProps {
 const MENU_ITEMS: MenuBlogProps[] = [
   { icon: <FaPerson />, label: 'Blog', type: 'blog' },
   { icon: <FaTrophy />, label: 'Cases', type: 'case' },
-  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material ' },
+  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material' },
 ];
 
 export default function BlogClient({ posts }: BlogClientProps) {
@@ -107,7 +107,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
 
         <div className={styles.gridPosts}>
           {filteredPosts?.map((post, i) =>
-            post.type === 'rich_material ' ? (
+            post.type === 'rich_material' ? (
               <BlogPostCardRichTag key={i} post={post} />
             ) : (
               <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
