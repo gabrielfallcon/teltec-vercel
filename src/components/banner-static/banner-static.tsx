@@ -55,7 +55,7 @@ function BannerStaticComponent({ ...props }: IBannerStaticProps) {
         </div>
       )}
       <h1>{props.title}</h1>
-      {props.description && <p>{props.title}</p>}
+      {props.description && <p>{props.description}</p>}
 
       <Image
         alt="branding"

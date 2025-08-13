@@ -14,7 +14,7 @@ import styles from './sessionBlog.module.scss';
 const listMenuBlog: MenuBlogProps[] = [
   { icon: <FaPerson />, label: 'Blog', type: 'blog' },
   { icon: <FaTrophy />, label: 'Cases', type: 'case' },
-  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material ' },
+  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material' },
 ];
 
 function SessionBlogComponent() {
