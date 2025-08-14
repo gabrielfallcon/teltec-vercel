@@ -5,7 +5,7 @@ import Link from 'next/link';
 function ButtonWhatsappComponent() {
   return (
     <Link
-      href="https://web.whatsapp.com/send?phone=+5511972087666"
+      href="https://web.whatsapp.com/send?phone=+554891853696"
       target="_blank"
       rel="noopener noreferrer"
       className={styles.circleWhats}

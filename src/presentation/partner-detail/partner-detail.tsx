@@ -76,7 +76,7 @@ function PartnerDetailComponent() {
           label="Falar com especialista"
           size="md"
           variant="primary"
-          path="https://web.whatsapp.com/send?phone=+5511972087666"
+          path="https://web.whatsapp.com/send?phone=+554891853696"
         />
       </section>
       <section></section>
