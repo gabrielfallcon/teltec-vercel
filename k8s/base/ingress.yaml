@@ -9,13 +9,13 @@ metadata:
 spec:
   tls:
   - hosts:
-    # - teltecdata.com.br
-    # secretName: teltec-data-site-tls
-    - test-newsite.teltecsolutions.com.br
-    secretName: teltec-sc-tls
+    - teltecdata.com.br
+    secretName: teltec-data-site-tls
+    #- test-newsite.teltecsolutions.com.br
+    #secretName: teltec-sc-tls
   rules:
-  # - host: teltecdata.com.br
-  - host: test-newsite.teltecsolutions.com.br
+  # - host: test-newsite.teltecsolutions.com.br
+  - host: teltecdata.com.br
     http:
       paths:
       - path: /
