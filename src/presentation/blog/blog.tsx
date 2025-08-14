@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { FaTrophy, FaFolder } from 'react-icons/fa';
 import { FaPerson } from 'react-icons/fa6';
 
-import { BannerStaticTag } from '@/components';
+import { BannerStaticTag, ButtonTag } from '@/components';
 import { BlogPostCardRichTag, BlogPostCardTag } from './components';
 
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
@@ -30,6 +30,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [topics, setTopics] = useState<Topic[]>([]);
   const [allVisible, setVisible] = useState(false);
+  const [showAllPosts, setShowAllPosts] = useState(false);
 
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get(
@@ -57,6 +58,22 @@ export default function BlogClient({ posts }: BlogClientProps) {
     return true;
   });
 
+  const visiblePosts = showAllPosts ? filteredPosts : filteredPosts.slice(0, 6);
+
+  const handleChangeCategory = (type: Category) => {
+    setSelectedTopicId(null);
+    setCategory(type as Category);
+    setShowAllPosts(false);
+  };
+
+  const handleLoading = () => {
+    if (showAllPosts) {
+      setShowAllPosts(false);
+    }
+    {
+      setShowAllPosts(true);
+    }
+  };
   return (
     <main>
       <BannerStaticTag backgroundColor="#1947B8" title="Blog" />
@@ -66,7 +83,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
           {MENU_ITEMS.map(({ icon, type, label }) => (
             <button
               key={type}
-              onClick={() => setCategory(type as Category)}
+              onClick={() => handleChangeCategory(type)}
               className={clsx(styles.itemMenu, {
                 [styles.activeItemMenu]: activeCategory === type,
               })}
@@ -106,7 +123,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
         </div>
 
         <div className={styles.gridPosts}>
-          {filteredPosts?.map((post, i) =>
+          {visiblePosts?.map((post, i) =>
             post.type === 'rich_material' ? (
               <BlogPostCardRichTag key={i} post={post} />
             ) : (
@@ -114,6 +131,15 @@ export default function BlogClient({ posts }: BlogClientProps) {
             )
           )}
         </div>
+
+        {filteredPosts.length > 6 && !showAllPosts && (
+          <ButtonTag
+            label={showAllPosts ? 'Carregue menos' : 'Carregue mais'}
+            size="sm"
+            variant="secondary"
+            onClick={handleLoading}
+          />
+        )}
       </section>
     </main>
   );
