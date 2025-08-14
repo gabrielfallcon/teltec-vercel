@@ -337,3 +337,64 @@
     }
   }
 }
+
+.contentModal {
+  display: flex;
+  flex-direction: column;
+
+  h2 {
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 18px;
+    line-height: 150%;
+    color: color(text, primary);
+    margin-bottom: 8px;
+
+    @include respond-to('md') {
+      font-size: 28px;
+    }
+  }
+
+  span {
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    line-height: 150%;
+    color: color(text, secondary);
+    margin-bottom: 24px;
+
+    @include respond-to('md') {
+      font-size: 18px;
+    }
+  }
+
+  .itemContent {
+    padding: 16px;
+    background: color(background, secondary);
+    border-radius: 16px;
+
+    & + .itemContent {
+      margin-top: 8px;
+    }
+
+    @include respond-to('md') {
+      padding: 20px 24px;
+    }
+
+    p {
+      font-weight: 400;
+      font-style: Bold;
+      font-size: 16px;
+      line-height: 150%;
+      color: color(text, primary);
+
+      @include respond-to('md') {
+        font-size: 18px;
+      }
+
+      strong {
+        font-weight: 700;
+      }
+    }
+  }
+}

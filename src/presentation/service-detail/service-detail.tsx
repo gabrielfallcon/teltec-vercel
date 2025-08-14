@@ -1,13 +1,133 @@
-import { BannerStaticTag, ButtonTag, CardTag, ContentTag } from '@/components';
+'use client';
+
+import {
+  BannerStaticTag,
+  ButtonTag,
+  CardTag,
+  ContentTag,
+  ModalTag,
+} from '@/components';
 import styles from './service-detail.module.scss';
 import Image from 'next/image';
 import { ServiceDetails } from '@/app/service/serviceData';
+import { useState } from 'react';
 
 interface IServiceProps {
   serviceList: ServiceDetails;
 }
 
+type TypeModalContent = 'consulting' | 'goToMarket' | 'suport';
+
+const ContentModalConsulting = () => {
+  return (
+    <div className={styles.contentModal}>
+      <h2>Consultoria Técnica</h2>
+      <span>
+        Conte com um time acessível, prestativo e altamente qualificado. Nossa
+        atuação técnica inclui:
+      </span>
+
+      <div className={styles.itemContent}>
+        <p>
+          <strong>ATSC | Advisor</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Plano de migração e revisão de arquitetura</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Assessments de segurança, custos e adoção</strong>
+        </p>
+      </div>
+      <br />
+      <span>
+        E você ainda tem acesso direto aos nossos especialistas, com sessões
+        personalizadas:
+      </span>
+
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Teltec Day:</strong> sessões técnicas para planejamento e
+          evolução
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Ask The Expert:</strong> atividades hands-on de pós-vendas e
+          suporte técnico
+        </p>
+      </div>
+    </div>
+  );
+};
+
+const ContentModalGoToMarket = () => {
+  return (
+    <div className={styles.contentModal}>
+      <h2>Go to Market</h2>
+      <span>
+        Seu crescimento também passa pela visibilidade. Por isso, apoiamos você
+        com:
+      </span>
+
+      <div className={styles.itemContent}>
+        <p>
+          <strong>
+            Divulgação de cases de sucesso nos canais da Microsoft, Teltec Data
+            e imprensa
+          </strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Publicações no blog e redes sociais Teltec Data</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Envios à base de clientes e leads estratégicos</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Apoio para entrada no Marketplace Microsoft</strong>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+const ContentModalSuport = () => {
+  return (
+    <div className={styles.contentModal}>
+      <h2>Suporte Especializado</h2>
+      <span>Nosso suporte vai além do atendimento padrão. Aqui você tem:</span>
+
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Mais agilidade e menos tempo de espera</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Resolução rápida com contato direto com especialistas</strong>
+        </p>
+      </div>
+      <div className={styles.itemContent}>
+        <p>
+          <strong>Integração com a Microsoft para casos críticos</strong>
+        </p>
+      </div>
+    </div>
+  );
+};
+
 function ServiceDetailComponente({ serviceList }: IServiceProps) {
+  const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
+
   return (
     <main>
       <BannerStaticTag
@@ -57,7 +177,10 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
             </span>
 
             <div className={styles.listPilar}>
-              <div className={styles.itemPilar}>
+              <div
+                className={styles.itemPilar}
+                onClick={() => setModalOpen('consulting')}
+              >
                 <div className={styles.iconPilar}>
                   <Image
                     alt="icon"
@@ -78,7 +201,10 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
                 <ButtonTag label="Mais Detalhes" size="sm" variant="inverse" />
               </div>
 
-              <div className={styles.itemPilar}>
+              <div
+                className={styles.itemPilar}
+                onClick={() => setModalOpen('goToMarket')}
+              >
                 <div className={styles.iconPilar}>
                   <Image
                     alt="icon"
@@ -100,7 +226,10 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
                 <ButtonTag label="Mais Detalhes" size="sm" variant="inverse" />
               </div>
 
-              <div className={styles.itemPilar}>
+              <div
+                className={styles.itemPilar}
+                onClick={() => setModalOpen('suport')}
+              >
                 <div className={styles.iconPilar}>
                   <Image
                     alt="icon"
@@ -163,6 +292,18 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
           </div>
         </ContentTag>
       </section>
+
+      {modal && (
+        <ModalTag onClose={() => setModalOpen(null)}>
+          {modal === 'consulting' ? (
+            <ContentModalConsulting />
+          ) : modal === 'goToMarket' ? (
+            <ContentModalGoToMarket />
+          ) : modal === 'suport' ? (
+            <ContentModalSuport />
+          ) : null}
+        </ModalTag>
+      )}
     </main>
   );
 }

@@ -8,3 +8,4 @@ export * from './newsletter';
 export * from './input-field';
 export * from './banner-static';
 export * from './card';
+export * from './modal';
