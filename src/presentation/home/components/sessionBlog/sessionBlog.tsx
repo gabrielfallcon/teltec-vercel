@@ -10,6 +10,7 @@ import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 import { fetchPosts } from '@/services/strapi';
 
 import styles from './sessionBlog.module.scss';
+import Link from 'next/link';
 
 const listMenuBlog: MenuBlogProps[] = [
   { icon: <FaPerson />, label: 'Blog', type: 'blog' },
@@ -69,7 +70,8 @@ function SessionBlogComponent() {
 
           <div className={styles.postBlog}>
             {filteredPosts.slice(0, 2).map((post, index) => (
-              <div
+              <Link
+                href={`blog/${post.documentId}`}
                 key={post.id}
                 className={clsx(
                   styles.itemBlog,
@@ -105,7 +107,7 @@ function SessionBlogComponent() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
 
