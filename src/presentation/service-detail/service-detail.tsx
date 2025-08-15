@@ -259,7 +259,7 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
           label="Falar com especialista"
           size="md"
           variant="inverse"
-          path="https://web.whatsapp.com/send?phone=+554891853696"
+          path="hhttps://wa.me/554891853696"
         />
 
         <Image

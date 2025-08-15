@@ -47,7 +47,7 @@ const accordionData = [
 const socialLinks = {
   instagram: 'https://www.instagram.com/teltecdata/',
   linkedin: 'https://www.linkedin.com/company/teltec-data',
-  whatsapp: 'https://web.whatsapp.com/send?phone=+554891853696',
+  whatsapp: 'https://wa.me/554891853696',
   youtube: 'https://www.youtube.com/@teltecdata',
 };
 
