@@ -10,11 +10,12 @@ export async function fetchPosts(): Promise<Post[]> {
   return data.data as Post[];
 }
 
-export async function fetchPostById(id: string | number): Promise<Post> {
+export async function fetchPostBySlug(slug: string): Promise<Post | null> {
   const { data } = await api.get(
-    `posts/${id}?populate[author][populate]=photo&populate[image][populate]=*&populate[imageMobile][populate]=*`
+    `posts?filters[slug][$eq]=${slug}&populate[author][populate]=photo&populate[image][populate]=*&populate[imageMobile][populate]=*`
   );
-  return data.data as Post;
+
+  return data.data.length > 0 ? (data.data[0] as Post) : null;
 }
 
 export async function fetchTopics(): Promise<Topic[]> {

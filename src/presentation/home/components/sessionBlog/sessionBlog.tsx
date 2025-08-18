@@ -75,7 +75,7 @@ function SessionBlogComponent() {
                 <BlogPostCardRichTag key={index} post={post} />
               ) : (
                 <Link
-                  href={`blog/${post.documentId}`}
+                  href={`blog/${post.slugId}`}
                   key={post.id}
                   className={clsx(
                     styles.itemBlog,
