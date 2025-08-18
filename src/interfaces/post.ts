@@ -61,9 +61,11 @@ export interface Post {
   author: Author;
   image: {
     formats: ImageFormats;
+    url: string;
   };
   imageMobile: {
     formats: ImageFormats;
+    url: string;
   };
   content: RichTextBlock[] | string;
   topic: Topic;
