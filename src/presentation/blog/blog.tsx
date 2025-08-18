@@ -41,9 +41,14 @@ export default function BlogClient({ posts }: BlogClientProps) {
     fetchTopics().then(setTopics);
   }, []);
 
-  const filteredPosts = posts.filter(post => {
-    const matchesType = post.type === activeCategory;
+  const sortedPosts = [...posts].sort((a, b) => {
+    return (
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+    );
+  });
 
+  const filteredPosts = sortedPosts.filter(post => {
+    const matchesType = post.type === activeCategory;
     const matchesTopic = post?.topic?.documentId === selectedTopicId;
 
     if (selectedTopicId === null) return matchesType;
