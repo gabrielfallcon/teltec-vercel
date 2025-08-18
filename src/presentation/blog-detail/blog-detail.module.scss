@@ -234,6 +234,13 @@
   a {
     color: color(pallete, tertiary);
   }
+
+  blockquote {
+    padding-left: 16px;
+    border-left: 4px solid color(border, default);
+    background: transparent;
+    font-style: italic;
+  }
 }
 
 .contentVideo {

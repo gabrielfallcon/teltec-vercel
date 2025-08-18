@@ -121,22 +121,18 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
           </div>
 
           {post.image && (
-            <Image
+            <img
               alt={post.title}
-              src={post?.image?.formats?.large?.url || ''}
+              src={post?.image?.url || ''}
               className={styles.imgBlogDesk}
-              height={400}
-              width={500}
             />
           )}
 
           {post.imageMobile && (
-            <Image
+            <img
               alt={post.title}
-              src={post?.imageMobile?.formats?.large?.url || ''}
+              src={post?.imageMobile?.url || ''}
               className={styles.imgBlogMobile}
-              height={400}
-              width={500}
             />
           )}
 
