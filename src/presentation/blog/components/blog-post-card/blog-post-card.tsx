@@ -20,7 +20,7 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
   return (
     <Link
       className={`${styles.card} ${highlight ? styles.highlight : ''}`}
-      href={`/blog/${post.documentId}`}
+      href={`/blog/${post.slugId}`}
     >
       <div className={styles?.readingTime}>
         <span>{post.type}</span>

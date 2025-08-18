@@ -51,6 +51,7 @@ export interface Post {
   documentId: string;
   title: string;
   slug: string;
+  slugId: string;
   summary: string;
   readingTime: number;
   type: Category;
