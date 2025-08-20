@@ -32,6 +32,21 @@ export default function RootLayout({
           src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/82d6304e-7bac-46b1-85e6-6f6864449f7f-loader.js"
         />
 
+        {/* Google Analytics */}
+        <Script
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-JH4K10ZPHH"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-JH4K10ZPHH');
+        `}
+        </Script>
+
         <script
           dangerouslySetInnerHTML={{
             __html: `
