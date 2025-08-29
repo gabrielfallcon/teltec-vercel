@@ -3,6 +3,7 @@ import { DM_Sans } from 'next/font/google';
 import '../styles/base/_global.scss';
 import { LayoutTag } from '@/components/layout';
 import Script from 'next/script';
+import { ServiceProvider } from '@/context/ServiceContext';
 
 export const metadata: Metadata = {
   title: 'Teltec Data',
@@ -74,7 +75,9 @@ export default function RootLayout({
         {/* End Meta Pixel Code */}
       </head>
       <body className={dmSans.className}>
-        <LayoutTag>{children}</LayoutTag>
+        <ServiceProvider>
+          <LayoutTag>{children}</LayoutTag>
+        </ServiceProvider>
       </body>
     </html>
   );

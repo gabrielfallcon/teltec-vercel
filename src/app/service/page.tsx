@@ -1,5 +1,8 @@
 import { ServiceTag } from '@/presentation';
+import { fetchServices } from '@/services/strapi';
 
-export default function Service() {
-  return <ServiceTag />;
+export default async function Service() {
+  const services = await fetchServices();
+
+  return <ServiceTag serviceList={services ? services : []} />;
 }

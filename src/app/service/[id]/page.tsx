@@ -1,6 +1,6 @@
 import { ServiceDetailTag } from '@/presentation';
-import { serviceList } from '../serviceData';
-import { notFound } from 'next/navigation';
+import { fetchServices } from '@/services/strapi';
+import { TypeService } from '@/interfaces/service';
 
 export default async function Page({
   params,
@@ -9,9 +9,7 @@ export default async function Page({
 }) {
   const { id } = await params;
 
-  const service = serviceList.find(s => s.id === id);
+  const services = await fetchServices();
 
-  if (!service) return notFound();
-
-  return <ServiceDetailTag serviceList={service} />;
+  return <ServiceDetailTag serviceList={services} id={id as TypeService} />;
 }

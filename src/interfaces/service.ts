@@ -6,13 +6,10 @@ export interface ServiceItemFromAPI {
   id: number;
   documentId: string;
   corDeFundo: string;
-  corDoTexto: string;
+  corEfeitoDoTexto: string;
   corDeEfeito: string;
   botaoCTA: string;
-  imageCard: {
-    formats: ImageFormats;
-    url: string;
-  };
+  imageCardPath: string;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
@@ -33,6 +30,7 @@ export interface ServiceItemFromAPI {
     | null;
   tipoDeServico: TypeService | null;
   embedYoutube: string;
+  videoDescription: string;
 }
 
 export interface ServiceListResponse {

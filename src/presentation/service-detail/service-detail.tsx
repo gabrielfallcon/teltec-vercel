@@ -9,11 +9,13 @@ import {
 } from '@/components';
 import styles from './service-detail.module.scss';
 import Image from 'next/image';
-import { ServiceDetails } from '@/app/service/serviceData';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useServiceContext } from '@/context/ServiceContext';
+import { ServiceItemFromAPI, TypeService } from '@/interfaces/service';
 
 interface IServiceProps {
-  serviceList: ServiceDetails;
+  serviceList: ServiceItemFromAPI[];
+  id: TypeService;
 }
 
 type TypeModalContent = 'consulting' | 'goToMarket' | 'suport';
@@ -125,36 +127,44 @@ const ContentModalSuport = () => {
   );
 };
 
-function ServiceDetailComponente({ serviceList }: IServiceProps) {
+function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
+  const { loadServices, getServiceByType, services } = useServiceContext();
+
+  useEffect(() => {
+    loadServices(serviceList);
+    console.log(services, 'services');
+  }, []);
+
+  const serviceItem = getServiceByType(id);
 
   return (
     <main>
       <BannerStaticTag
-        backgroundColor={serviceList.backgroundColor}
-        title={serviceList.title}
+        backgroundColor={serviceItem?.corDeFundo || ''}
+        title={serviceItem?.titulo || ''}
       />
       <section className={styles.contentServiceInternal}>
         <ContentTag>
           <h2 className={styles.titleServiceInternal}>
-            {serviceList.subtitle}
+            {serviceItem?.bloco01Titulo}
           </h2>
 
           <div className={styles.descriptionServiceInternal}>
-            <p>{serviceList.description1}</p>
+            <p>{serviceItem?.bloco01Descricao}</p>
 
-            <p>{serviceList.description2}</p>
+            <p>{serviceItem?.bloco01Descricao}</p>
           </div>
         </ContentTag>
       </section>
 
-      {serviceList.id === 'isv' && (
+      {serviceItem?.tipoDeServico === 'isv' && (
         <ContentTag>
           <section className={styles.contentVideo}>
             <iframe
               width="700"
               height="400"
-              src="https://www.youtube.com/embed/cA1QKL-vdoQ?si=7WBKaiNdHuhxcczs"
+              src={serviceItem.embedYoutube}
               title="YouTube video player"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
@@ -272,21 +282,21 @@ function ServiceDetailComponente({ serviceList }: IServiceProps) {
       </section>
 
       <section className={styles.contentApresentation}>
-        <h2>{serviceList.benefitsTitle}</h2>
+        <h2>{serviceItem?.listaDeServicoTitulo}</h2>
       </section>
 
       <section className={styles.contentBenefitList}>
         <ContentTag>
           <div className={styles.contentWrapCards}>
-            {serviceList.benefits.map((benefit, index) => (
+            {serviceItem?.listaDeServicos?.map((benefit, index) => (
               <CardTag
                 key={index}
                 title={benefit.title}
-                description={benefit.description}
-                id={`${serviceList.id}-${index}`}
-                logo={benefit.icon}
-                hoverCardColor={serviceList.hoverCardColor}
-                hoverTextColor={serviceList.hoverTextColor}
+                description={benefit.subtitle}
+                id={`${serviceItem.tipoDeServico}-${index}`}
+                logo={benefit?.icon?.url}
+                hoverCardColor={serviceItem.corDeEfeito}
+                hoverTextColor={serviceItem.corEfeitoDoTexto}
               />
             ))}
           </div>
