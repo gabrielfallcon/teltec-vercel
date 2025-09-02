@@ -12,6 +12,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useServiceContext } from '@/context/ServiceContext';
 import { ServiceItemFromAPI, TypeService } from '@/interfaces/service';
+import { richTextToHTML } from '@/utils/format';
 
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
@@ -129,14 +130,15 @@ const ContentModalSuport = () => {
 
 function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
-  const { loadServices, getServiceByType, services } = useServiceContext();
+  const { loadServices, getServiceByType } = useServiceContext();
 
   useEffect(() => {
     loadServices(serviceList);
-    console.log(services, 'services');
   }, []);
 
   const serviceItem = getServiceByType(id);
+
+  const htmlContent = richTextToHTML(serviceItem?.bloco01Descricao ?? '');
 
   return (
     <main>
@@ -151,9 +153,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
           </h2>
 
           <div className={styles.descriptionServiceInternal}>
-            <p>{serviceItem?.bloco01Descricao}</p>
-
-            <p>{serviceItem?.bloco01Descricao}</p>
+            <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
           </div>
         </ContentTag>
       </section>
@@ -294,7 +294,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                 title={benefit.title}
                 description={benefit.subtitle}
                 id={`${serviceItem.tipoDeServico}-${index}`}
-                logo={benefit?.icon?.url}
+                logo={benefit?.icon}
                 hoverCardColor={serviceItem.corDeEfeito}
                 hoverTextColor={serviceItem.corEfeitoDoTexto}
               />

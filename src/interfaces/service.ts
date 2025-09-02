@@ -1,5 +1,3 @@
-import { ImageFormats } from './post';
-
 export type TypeService = 'cms' | 'pms' | 'isv';
 
 export interface ServiceItemFromAPI {
@@ -22,10 +20,7 @@ export interface ServiceItemFromAPI {
     | {
         title: string;
         subtitle: string;
-        icon: {
-          formats: ImageFormats;
-          url: string;
-        };
+        icon: string;
       }[]
     | null;
   tipoDeServico: TypeService | null;
