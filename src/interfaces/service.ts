@@ -1,18 +1,13 @@
-import { ImageFormats } from './post';
-
 export type TypeService = 'cms' | 'pms' | 'isv';
 
 export interface ServiceItemFromAPI {
   id: number;
   documentId: string;
   corDeFundo: string;
-  corDoTexto: string;
+  corEfeitoDoTexto: string;
   corDeEfeito: string;
   botaoCTA: string;
-  imageCard: {
-    formats: ImageFormats;
-    url: string;
-  };
+  imageCardPath: string;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
@@ -25,14 +20,12 @@ export interface ServiceItemFromAPI {
     | {
         title: string;
         subtitle: string;
-        icon: {
-          formats: ImageFormats;
-          url: string;
-        };
+        icon: string;
       }[]
     | null;
   tipoDeServico: TypeService | null;
   embedYoutube: string;
+  videoDescription: string;
 }
 
 export interface ServiceListResponse {

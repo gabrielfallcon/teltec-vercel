@@ -1,8 +1,22 @@
+'use client';
+
 import { BannerStaticTag, ContentTag } from '@/components';
 import styles from './service.module.scss';
 import { CardServiceTag } from './components';
+import { ServiceItemFromAPI } from '@/interfaces/service';
+import { useEffect } from 'react';
+import { useServiceContext } from '@/context/ServiceContext';
 
-function ServiceComponent() {
+interface ServiceProps {
+  serviceList: ServiceItemFromAPI[] | [];
+}
+
+function ServiceComponent({ serviceList }: ServiceProps) {
+  const { loadServices } = useServiceContext();
+
+  useEffect(() => {
+    loadServices(serviceList);
+  }, []);
   return (
     <>
       <BannerStaticTag backgroundColor="#1947B8" title="Serviços" />

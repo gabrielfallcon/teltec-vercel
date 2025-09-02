@@ -1,5 +1,7 @@
+import { TypeService } from '@/interfaces/service';
+
 export interface ServiceDetails {
-  id: string;
+  id: TypeService;
   backgroundColor: string;
   hoverCardColor: string;
   hoverTextColor: string;
