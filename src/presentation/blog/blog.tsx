@@ -74,8 +74,7 @@ export default function BlogClient({ posts }: BlogClientProps) {
   const handleLoading = () => {
     if (showAllPosts) {
       setShowAllPosts(false);
-    }
-    {
+    } else {
       setShowAllPosts(true);
     }
   };
@@ -137,14 +136,14 @@ export default function BlogClient({ posts }: BlogClientProps) {
           )}
         </div>
 
-        {filteredPosts.length > 6 && !showAllPosts && (
+        <div className={styles.contentBtn}>
           <ButtonTag
             label={showAllPosts ? 'Carregue menos' : 'Carregue mais'}
             size="sm"
             variant="secondary"
             onClick={handleLoading}
           />
-        )}
+        </div>
       </section>
     </main>
   );
