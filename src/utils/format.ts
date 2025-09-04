@@ -65,6 +65,9 @@ export function richTextToHTML(
         case 'quote':
           return `<blockquote>${children}</blockquote>`;
 
+        case 'image':
+          return `<img alt="Image Blog" src="${node.image.url}"/>`;
+
         default:
           return children;
       }
