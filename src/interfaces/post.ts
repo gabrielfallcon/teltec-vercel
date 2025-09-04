@@ -38,10 +38,15 @@ export interface RichTextLink {
   children: RichTextNode[];
 }
 
+export interface ImageRichText {
+  url: string;
+}
+
 export interface RichTextBlock {
   type: string; // paragraph, heading, list, etc.
   level: number;
   children: RichTextNode[];
+  image: ImageRichText;
 }
 
 export type RichTextNode = RichTextMark | RichTextLink | RichTextBlock;

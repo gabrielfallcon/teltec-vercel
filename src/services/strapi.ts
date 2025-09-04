@@ -5,18 +5,37 @@ import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
 
 export async function fetchPosts(): Promise<Post[]> {
-  const { data } = await api.get(
-    `posts?populate[author][populate]=photo&populate=topic`
+  const res = await fetch(
+    `https://abundant-diamond-dbc23c137e.strapiapp.com/api/posts?populate[author][populate]=photo&populate=topic`,
+    {
+      next: { revalidate: 60 }, // ISR de 60s
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
   );
-  return data.data as Post[];
+
+  if (!res.ok) throw new Error('Erro ao buscar posts');
+
+  const { data } = await res.json();
+  return data as Post[];
 }
 
 export async function fetchPostBySlug(slug: string): Promise<Post | null> {
-  const { data } = await api.get(
-    `posts?filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][populate]=*&populate[imageMobile][populate]=*`
+  const res = await fetch(
+    `https://abundant-diamond-dbc23c137e.strapiapp.com/api/posts?filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][populate]=*&populate[imageMobile][populate]=*`,
+    {
+      next: { revalidate: 60 }, // ISR de 60s
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
   );
 
-  return data.data.length > 0 ? (data.data[0] as Post) : null;
+  if (!res.ok) throw new Error('Erro ao buscar post');
+
+  const { data } = await res.json();
+  return data[0];
 }
 
 export async function fetchTopics(): Promise<Topic[]> {
