@@ -7,19 +7,33 @@ import clsx from 'clsx';
 import Image from 'next/image';
 import { FiArrowRight, FiPlus } from 'react-icons/fi';
 import styles from './partner-detail.module.scss';
+import { PartnerItemFromAPI } from '@/interfaces/partner';
+import { getPartnerByType } from '@/utils/mappers';
+import { richTextToHTML } from '@/utils/format';
 
-// interface IPartnerDetailProps {
-//   partners: Partner[];
-// }
+interface IPartnerDetailProps {
+  partners: PartnerItemFromAPI[];
+  partnerName: string;
+}
 
-function PartnerDetailComponent() {
+function PartnerDetailComponent({
+  partnerName,
+  partners,
+}: IPartnerDetailProps) {
   const { isMobile } = useBreakpoint();
+
+  const partnerItem = getPartnerByType(partnerName, partners);
+
+  const htmlContent01 = richTextToHTML(partnerItem?.bloco01Descricao ?? '');
+  const htmlContent02 = richTextToHTML(
+    partnerItem?.nossosServicosDescricao ?? ''
+  );
 
   return (
     <main className={styles.detailWrapper}>
       <BannerStaticComponent
         backgroundColor="#F1511B"
-        title="Microsoft"
+        title={partnerItem?.titulo || ''}
         logo="/assets/png/microsoft-logo.png"
       />
       <section className={styles.contentStrategy}>
@@ -47,22 +61,13 @@ function PartnerDetailComponent() {
               </div>
             </div>
 
-            <h2 className={styles.titleStrategy}>Nossa parceira estratégica</h2>
+            <h2 className={styles.titleStrategy}>
+              {partnerItem?.bloco01Titulo}
+            </h2>
           </div>
 
           <div className={styles.descriptionStrategy}>
-            <p>
-              Uma união que traz confiabilidade e um ecossistema robusto de
-              soluções que impulsionam a colaboração, a conectividade e a
-              transformação digital
-            </p>
-
-            <p>
-              Com uma visão voltada para a nuvem e para a borda inteligente,
-              compartilha do nosso compromisso de empoderar pessoas e empresas a
-              fazerem mais, com tecnologia que se adapta, evolui e acompanha o
-              ritmo de cada negócio
-            </p>
+            <div dangerouslySetInnerHTML={{ __html: htmlContent01 }} />
           </div>
         </ContentTag>
       </section>
@@ -94,22 +99,9 @@ function PartnerDetailComponent() {
             <div className={styles.serviceDescription}>
               <Tag>O que oferecemos</Tag>
 
-              <h2>
-                Nossos <strong>serviços</strong>
-              </h2>
+              <h2>{partnerItem?.nossosServicosTitulo}</h2>
 
-              <p>
-                Na Teltec Data, acreditamos que toda empresa carrega grandes
-                possibilidades, e que a tecnologia certa, aplicada com
-                inteligência, pode desbloquear esse potencial.
-              </p>
-
-              <p>
-                Mais do que oferecer serviços no campo da tecnologia da
-                informação, ajudamos organizações a romper limites antigos,
-                ganhar velocidade, tomar decisões mais claras e responder ao
-                novo com agilidade.
-              </p>
+              <div dangerouslySetInnerHTML={{ __html: htmlContent02 }} />
 
               <ButtonTag
                 label="Conhecer serviços"

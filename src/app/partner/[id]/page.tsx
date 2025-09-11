@@ -1,15 +1,14 @@
-// import { partners } from '../partnerData';
-// import { notFound } from 'next/navigation';
 import { PartnerDetailTag } from '@/presentation';
+import { fetchPartners } from '@/services/strapi';
 
-// export async function generateStaticParams() {
-//   return partners.map(partner => ({ id: partner.id }));
-// }
-// { params }: { params: { id: string } }
-export default function PartnerPage() {
-  // const partner = partners.find(p => p.id === params.id);
+export default async function PartnerPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
 
-  // if (!partner) return notFound();
+  const partners = await fetchPartners();
 
-  return <PartnerDetailTag />;
+  return <PartnerDetailTag partnerName={id} partners={partners} />;
 }
