@@ -1,4 +1,5 @@
 // lib/strapi.ts
+import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { api } from './api';
 import { Post } from '@/interfaces/post';
 import { ServiceItemFromAPI } from '@/interfaces/service';
@@ -36,6 +37,23 @@ export async function fetchPostBySlug(slug: string): Promise<Post | null> {
 
   const { data } = await res.json();
   return data[0];
+}
+
+export async function fetchPartners(): Promise<PartnerItemFromAPI[]> {
+  const res = await fetch(
+    'https://abundant-diamond-dbc23c137e.strapiapp.com/api/partner-details',
+    {
+      next: { revalidate: 60 }, // ISR de 60s
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+
+  if (!res.ok) throw new Error('Erro ao buscar parceiros');
+
+  const { data } = await res.json();
+  return data as PartnerItemFromAPI[];
 }
 
 export async function fetchTopics(): Promise<Topic[]> {

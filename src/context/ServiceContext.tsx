@@ -43,7 +43,6 @@ export function ServiceProvider({ children }: { children: ReactNode }) {
   const getServiceByType = (
     type: TypeService
   ): ServiceItemFromAPI | undefined => {
-    console.log(type);
     return services.find(servico => servico.tipoDeServico === type);
   };
 
