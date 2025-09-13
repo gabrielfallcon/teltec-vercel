@@ -4,6 +4,7 @@ import { api } from './api';
 import { Post } from '@/interfaces/post';
 import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
+import { HomeItemFromAPI } from '@/interfaces/home';
 
 export async function fetchPosts(): Promise<Post[]> {
   const res = await fetch(
@@ -54,6 +55,24 @@ export async function fetchPartners(): Promise<PartnerItemFromAPI[]> {
 
   const { data } = await res.json();
   return data as PartnerItemFromAPI[];
+}
+
+export async function fetchHome(): Promise<HomeItemFromAPI> {
+  const res = await fetch(
+    'https://abundant-diamond-dbc23c137e.strapiapp.com/api/homes',
+    {
+      next: { revalidate: 60 }, //ISR de 60s
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+
+  if (!res.ok) throw new Error('Erro ao buscar parceiros');
+
+  const { data } = await res.json();
+
+  return data[0] as HomeItemFromAPI;
 }
 
 export async function fetchTopics(): Promise<Topic[]> {

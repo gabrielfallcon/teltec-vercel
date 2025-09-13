@@ -8,8 +8,13 @@ import {
   SessionWhoWeAreTag,
 } from './components';
 import { PrefetchRouteTag } from '@/components/prefetch-route';
+import { HomeItemFromAPI } from '@/interfaces/home';
 
-function HomeComponent() {
+interface HomeProps {
+  homeList: HomeItemFromAPI;
+}
+
+function HomeComponent({ homeList }: HomeProps) {
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
@@ -18,9 +23,15 @@ function HomeComponent() {
         <BannerTag />
       </section>
 
-      <SessionWhoWeAreTag />
-      <SessionClientsTag />
-      <SessionServiceTag />
+      <SessionWhoWeAreTag
+        description={homeList.quemSomosDescricao}
+        title={homeList?.quemSomosTitulo}
+      />
+      <SessionClientsTag clientList={homeList.clientes} />
+      <SessionServiceTag
+        description={homeList.nossosServicosDescricao}
+        title={homeList?.nossosServicosTitulo}
+      />
       <SessionBlogTag />
       <NewsletterTag />
 

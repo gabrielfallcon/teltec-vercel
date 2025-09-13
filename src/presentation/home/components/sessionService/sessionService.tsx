@@ -8,8 +8,15 @@ import styles from './sessionService.module.scss';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { RichTextBlock } from '@/interfaces/post';
+import { richTextToHTML } from '@/utils/format';
 
-function SessionService() {
+interface ServiceComponentProps {
+  title: string;
+  description: RichTextBlock[];
+}
+
+function SessionService({ description, title }: ServiceComponentProps) {
   const { isMobile } = useBreakpoint();
   const ref = useRef(null);
   const isInView = useInView(ref, { amount: 0.5 });
@@ -29,6 +36,8 @@ function SessionService() {
       opacity: 1,
     },
   };
+
+  const htmlContent = richTextToHTML(description ?? '');
 
   return (
     <section id="servicos" className={styles.sessionService} ref={ref}>
@@ -71,22 +80,9 @@ function SessionService() {
           >
             <Tag>O que oferecemos</Tag>
 
-            <h2>
-              Nossos <strong>serviços</strong>
-            </h2>
+            <h2>{title}</h2>
 
-            <p>
-              Na Teltec Data, acreditamos que toda empresa carrega grandes
-              possibilidades, e que a tecnologia certa, aplicada com
-              inteligência, pode desbloquear esse potencial.
-            </p>
-
-            <p>
-              Mais do que oferecer serviços no campo da tecnologia da
-              informação, ajudamos organizações a romper limites antigos, ganhar
-              velocidade, tomar decisões mais claras e responder ao novo com
-              agilidade.
-            </p>
+            <div dangerouslySetInnerHTML={{ __html: htmlContent }} />
 
             <ButtonTag
               label="Conhecer serviços"
