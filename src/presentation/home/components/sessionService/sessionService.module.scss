@@ -44,10 +44,6 @@
         line-height: 150%;
         letter-spacing: 0px;
         color: color(text, secondary);
-
-        & + p {
-          margin-top: 24px;
-        }
       }
 
       button {

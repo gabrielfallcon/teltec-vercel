@@ -12,6 +12,7 @@ import {
   animate,
 } from 'framer-motion';
 import { useEffect, useRef } from 'react';
+import { ClientProps } from '@/interfaces/home';
 
 function CountUp({ to }: { to: number }) {
   const count = useMotionValue(0);
@@ -39,64 +40,31 @@ function CountUp({ to }: { to: number }) {
   );
 }
 
-function SessionClientsComponents() {
+interface ClientsComponentProps {
+  clientList: ClientProps[];
+}
+
+function SessionClientsComponents({ clientList }: ClientsComponentProps) {
   return (
     <section id="partner" className={styles.sessionClients}>
       <ContentTag>
         <div className={clsx(styles.content, styles.clientsContent)}>
-          <div className={styles.sessionClientItem}>
-            <span>Clientes</span>
+          {clientList.map((client, index) => (
+            <div key={index} className={styles.sessionClientItem}>
+              <span>{client.titulo}</span>
 
-            <CountUp to={1000} />
+              <CountUp to={client.numeros} />
 
-            <p>
-              Time multidisciplinar formado por especialistas comprometidos com
-              a excelência em cada entrega.
-            </p>
+              <p>{client.info}</p>
 
-            <Image
-              alt="clientes"
-              src="/assets/svg/Clientes.svg"
-              width={100}
-              height={100}
-            />
-          </div>
-
-          <div className={styles.sessionClientItem}>
-            <span>Certificações</span>
-
-            <CountUp to={400} />
-
-            <p>
-              Time multidisciplinar formado por especialistas comprometidos com
-              a excelência em cada entrega.
-            </p>
-
-            <Image
-              alt="certificações"
-              src="/assets/svg/Certificacao.svg"
-              width={100}
-              height={100}
-            />
-          </div>
-
-          <div className={styles.sessionClientItem}>
-            <span>Horas de Projeto</span>
-
-            <CountUp to={180000} />
-
-            <p>
-              Time multidisciplinar formado por especialistas comprometidos com
-              a excelência em cada entrega.
-            </p>
-
-            <Image
-              alt="Horas de projeto"
-              src="/assets/svg/Projetos.svg"
-              width={100}
-              height={100}
-            />
-          </div>
+              <Image
+                alt={client.titulo}
+                src={client.path}
+                width={100}
+                height={100}
+              />
+            </div>
+          ))}
         </div>
       </ContentTag>
 

@@ -1,5 +1,8 @@
 import { HomeTag } from '@/presentation/home';
+import { fetchHome } from '@/services/strapi';
 
-export default function Home() {
-  return <HomeTag />;
+export default async function Home() {
+  const homeList = await fetchHome();
+
+  return <HomeTag homeList={homeList} />;
 }
