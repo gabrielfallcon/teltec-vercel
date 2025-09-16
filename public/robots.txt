@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://teltecdata.com.br/
+
+# Sitemaps
+Sitemap: https://teltecdata.com.br/sitemap.xml
