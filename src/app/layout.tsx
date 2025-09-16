@@ -27,6 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+
+        <meta name="google-site-verification" content="VHJriakZRX_8cGPKNpUG5m4hEMLWxw8_IoGiFz0kPJE" />
+
         <Script
           strategy="afterInteractive"
           async
