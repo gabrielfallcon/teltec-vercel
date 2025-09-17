@@ -35,7 +35,7 @@ export default function RootLayout({
         <meta property="og:type" content="website" />
         <meta property="og:description" content="Transformações digitais para empresas e instituições" />
 
-        
+        <title>Teltec Data | Soluções em Cloud, Cibersegurança e TI</title>
 
         <Script
           strategy="afterInteractive"
