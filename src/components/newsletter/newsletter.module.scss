@@ -28,12 +28,13 @@
 
       & > h2 {
         width: 100%;
-        max-width: 558px;
+        max-width: 580px;
         font-weight: 300;
         font-size: 24px;
-        line-height: 150%;
+        line-height: 120%;
         letter-spacing: 0px;
         color: color(text, tertiary);
+        font-style: italic;
 
         strong {
           position: relative;
@@ -79,7 +80,7 @@
         justify-content: flex-start;
 
         & > h2 {
-          font-size: 48px;
+          font-size: 38px;
         }
       }
     }
