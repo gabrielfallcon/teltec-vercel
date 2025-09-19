@@ -24,14 +24,21 @@ const menuItems = [
     label: 'Serviços',
     href: '/service',
     subItems: [
-      { id: '/service/cms', label: 'CMS' },
-      { id: '/service/pms', label: 'PMS' },
+      { id: '/service/cms', label: 'Gestão de Custos na Nuvem' },
+      { id: '/service/pms', label: 'Infraestrutura Cloud' },
+    ],
+  },
+  {
+    id: 'sturtups',
+    label: 'Startups',
+    href: '',
+    subItems: [
       { id: '/service/isv', label: 'ISV' },
     ],
   },
   {
     id: 'blog',
-    label: 'Mundo Teltec',
+    label: 'Mundo Data',
     href: '/blog',
     subItems: [
       { id: '/blog?tab=blog', label: 'Blog' },
