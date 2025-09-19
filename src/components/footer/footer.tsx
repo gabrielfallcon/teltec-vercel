@@ -25,13 +25,18 @@ const accordionData = [
   {
     title: 'Serviços',
     links: [
-      { label: 'ISV', path: '/service/isv' },
-      { label: 'CMS', path: '/service/cms' },
-      { label: 'PMS', path: '/service/pms' },
+      { label: 'Gestão de Custos na Nuvem', path: '/service/cms' },
+      { label: 'Infraestrutura Cloud', path: '/service/pms' },
     ],
   },
   {
-    title: 'Mundo Teltec',
+    title: 'Startup',
+    links: [
+      { label: 'ISV', path: '/service/isv' },
+    ],
+  },
+  {
+    title: 'Mundo Data',
     links: [
       { label: 'Blog', path: '/blog?tab=blog' },
       { label: 'Cases', path: '/blog?tab=cases' },

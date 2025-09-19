@@ -47,6 +47,9 @@
     }
 
     li {
+      width: 100%;
+      max-width: 150px;
+      
       & + li {
         margin-top: 12px;
       }
