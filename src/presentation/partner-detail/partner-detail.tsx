@@ -84,7 +84,27 @@ function PartnerDetailComponent({
           path="https://wa.me/554891853696"
         />
       </section>
-      <section></section>
+
+      {partnerName === 'microsoft' && (
+        <section className={styles.contentPartner}>
+          <img
+            src="/assets/jpg/microsoft-patner.jpg"
+            alt="Parceiro Mircrosoft"
+          />
+
+          <div className={styles.listPartners}>
+            <img src="/assets/jpg/infra.png" alt="Parceiro Mircrosoft" />
+            <img src="/assets/jpg/dados-ia.png" alt="Parceiro Mircrosoft" />
+            <img src="/assets/jpg/seguranca.png" alt="Parceiro Mircrosoft" />
+            <img src="/assets/jpg/modern.png" alt="Parceiro Mircrosoft" />
+            <img
+              src="/assets/jpg/modern-copilot.png"
+              alt="Parceiro Mircrosoft"
+            />
+          </div>
+        </section>
+      )}
+
       <section>
         <ContentTag>
           <div className={clsx(styles.content, styles.serviceContent)}>
