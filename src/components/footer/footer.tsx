@@ -31,9 +31,7 @@ const accordionData = [
   },
   {
     title: 'Startup',
-    links: [
-      { label: 'ISV', path: '/service/isv' },
-    ],
+    links: [{ label: 'ISV', path: '/service/isv' }],
   },
   {
     title: 'Mundo Data',
@@ -198,10 +196,12 @@ function FooterComponent() {
         </div>
 
         <div className={styles.copyright}>
-          <Link href="/policy-security">
+          <Link
+            target="_blank"
+            href="https://teltecsolutions.com.br/politica-corporativa-de-seguranca-da-informacao.pdf?v=4"
+          >
             <p>© 2025 Teltec Data 2025. Todos os direitos reservados.</p>
-            <p>Política de Privacidade</p>{' '}
-            <p>Política de Segurança da Informação</p>
+            <p>Política de Privacidade</p> <p>Política Corporativa</p>
           </Link>
         </div>
 
