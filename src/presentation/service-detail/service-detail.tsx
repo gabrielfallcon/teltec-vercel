@@ -5,6 +5,7 @@ import {
   ButtonTag,
   CardTag,
   ContentTag,
+  FormServiceTag,
   ModalTag,
 } from '@/components';
 import styles from './service-detail.module.scss';
@@ -302,6 +303,8 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
           </div>
         </ContentTag>
       </section>
+
+      <FormServiceTag />
 
       {modal && (
         <ModalTag onClose={() => setModalOpen(null)}>

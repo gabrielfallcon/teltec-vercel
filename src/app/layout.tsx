@@ -25,15 +25,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
-
-        <meta name="google-site-verification" content="VHJriakZRX_8cGPKNpUG5m4hEMLWxw8_IoGiFz0kPJE" />
-        <meta name="description" content="Transformações digitais para empresas e instituições" />
+        <meta
+          name="google-site-verification"
+          content="VHJriakZRX_8cGPKNpUG5m4hEMLWxw8_IoGiFz0kPJE"
+        />
+        <meta
+          name="description"
+          content="Transformações digitais para empresas e instituições"
+        />
         <meta property="og:site_name" content="Teltec Data" />
         <meta property="og:locale" content="pt_BR" />
         <meta property="og:type" content="website" />
-        <meta property="og:description" content="Transformações digitais para empresas e instituições" />
+        <meta
+          property="og:description"
+          content="Transformações digitais para empresas e instituições"
+        />
+        <meta
+          name="adopt-website-id"
+          content="866ab6ac-cb72-40f3-871b-660379e5ef93"
+        />
 
         <title>Teltec Data | Soluções em Cloud, Cibersegurança e TI</title>
 
@@ -47,6 +59,12 @@ export default function RootLayout({
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-JH4K10ZPHH"
+        />
+
+        <Script
+          src="//tag.goadopt.io/injector.js?website_code=866ab6ac-cb72-40f3-871b-660379e5ef93"
+          strategy="afterInteractive"
+          className="adopt-injector"
         />
 
         <Script id="google-analytics" strategy="afterInteractive">
