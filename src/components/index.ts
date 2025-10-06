@@ -9,3 +9,4 @@ export * from './input-field';
 export * from './banner-static';
 export * from './card';
 export * from './modal';
+export * from './form-service';

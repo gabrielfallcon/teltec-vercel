@@ -1,0 +1,65 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.form {
+  width: 100%;
+  max-width: 458px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  border-radius: 18px;
+  padding: 32px 40px;
+
+  .labelInput {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    color: color(text, primary);
+    margin-bottom: 8px;
+  }
+
+  input {
+    background: #f4f4f4;
+    color: color(text, primary);
+
+    &::placeholder {
+      color: color(text, primary);
+    }
+  }
+
+  button {
+    margin: 40px 0 34px;
+  }
+}
+
+.feedback {
+  & > h3 {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    color: color(text, tertiary);
+    margin-bottom: 8px;
+    text-align: left;
+
+    @include respond-to('md') {
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+  }
+
+  & > p {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    color: color(text, tertiary);
+    text-align: left;
+  }
+
+  button {
+    margin-top: 16px;
+  }
+}
