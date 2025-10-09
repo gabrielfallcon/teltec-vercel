@@ -48,23 +48,23 @@ function ServiceComponent({ serviceList }: ServiceProps) {
           description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
           image="/assets/svg/CMS.svg"
           imgLeftPosition
-          title="Teltec Cloud Managed Services (CMS)"
+          title="Gestão de Custos na Nuvem"
           id="cms"
         />
         <CardServiceTag
-          description="Gerencie suas soluções Microsoft 365 com segurança e eficiência"
+          description="Migre com segurança para a nuvem com a Teltec Data"
           image="/assets/svg/PMS.svg"
           imgLeftPosition={false}
-          title="Teltec Productivity Managed Services (PMS)"
+          title="Infraestrutura Cloud"
           id="pms"
         />
-        <CardServiceTag
+        {/* <CardServiceTag
           description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
           image="/assets/svg/ISV.svg"
           imgLeftPosition
           title="ISV Program da Teltec"
           id="isv"
-        />
+        /> */}
       </section>
     </>
   );

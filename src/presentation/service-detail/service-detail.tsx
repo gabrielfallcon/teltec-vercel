@@ -264,24 +264,6 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
         </ContentTag>
       )}
 
-      <section className={styles.contentCTA}>
-        <h2>Aprimore seu ecossistema digital</h2>
-        <ButtonTag
-          label="Falar com especialista"
-          size="md"
-          variant="inverse"
-          path="hhttps://wa.me/554891853696"
-        />
-
-        <Image
-          alt="animation"
-          src="/assets/png/branding-gray-form.png"
-          width={626}
-          height={438}
-          className={styles.imgBrandingForm}
-        />
-      </section>
-
       <section className={styles.contentApresentation}>
         <h2>{serviceItem?.listaDeServicoTitulo}</h2>
       </section>
