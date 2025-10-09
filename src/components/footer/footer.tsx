@@ -175,12 +175,11 @@ function FooterComponent() {
           <div className={styles.itemContact}>
             <p>Contato</p>
             <Link
-              href="mailto:contato@teltecsolutions.com.br"
+              href="mailto:dpo@teltecdata.com.br"
               target="_blank"
               rel="noopener noreferrer"
             >
-              contato@teltecsolutions.com.br{' '}
-              <FiArrowUpRight size={20} color="#fafafa" />
+              dpo@teltecdata.com.br <FiArrowUpRight size={20} color="#fafafa" />
             </Link>
           </div>
           <div className={styles.itemContact}>
