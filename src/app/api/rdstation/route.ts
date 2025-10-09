@@ -1,12 +1,10 @@
-import { ServiceFormData } from '@/hooks/useContactForm';
 import { NextResponse } from 'next/server';
+import { ServiceFormData } from '@/hooks/useContactForm';
 
-// Endpoint que será chamado via POST
 export async function POST(req: Request) {
   try {
     const data: ServiceFormData = await req.json();
 
-    // Verifica se os campos obrigatórios estão presentes
     if (!data.name || !data.email || !data.phone) {
       return NextResponse.json(
         { error: 'Campos obrigatórios ausentes.' },
@@ -14,34 +12,31 @@ export async function POST(req: Request) {
       );
     }
 
+    // // Token público do formulário RD Station (pegue no painel do formulário)
+    // const RD_TOKEN = 'd5b8a8bc97ad5fb1472313d25eec3a56';
+
+    // // Nome EXATO do formulário que aparece no painel da RD Station
+    // const formIdentifier = 'teste-site'; // sem espaços e sem acentos
+
+    // ⚠️ Token público do formulário da aba "Formulários"
     const RD_TOKEN = 'd5b8a8bc97ad5fb1472313d25eec3a56';
+    // ⚠️ Identificador do formulário (veja instruções abaixo)
+    const FORM_IDENTIFIER = 'teste-site-cbd4788b8536b832ce7e-site'; // use o ID exato do formulário criado
 
-    if (!RD_TOKEN) {
-      console.error('RD_TOKEN_PUBLIC não configurado.');
-      return NextResponse.json(
-        { error: 'Token da RD Station não configurado no servidor.' },
-        { status: 500 }
-      );
-    }
-
-    // Corpo do evento que a RD Station espera
+    // Corpo esperado pela RD Station
     const payload = {
-      event_type: 'CONVERSION',
-      event_family: 'CDP',
-      payload: {
-        conversion_identifier: 'formulario_de_servico_site', // nome do evento de conversão
-        name: data.name,
-        email: data.email,
-        personal_phone: data.phone,
-        company_name: data.enterprise,
-        message: data.message,
-        cf_origem: 'site',
-      },
+      token_rdstation: RD_TOKEN,
+      identificador: FORM_IDENTIFIER,
+      nome: data.name,
+      email: data.email,
+      telefone: data.phone,
+      empresa: data.enterprise,
+      mensagem: data.message,
+      origem: 'site',
     };
 
-    // Faz a requisição para a RD Station
     const response = await fetch(
-      `https://api.rd.services/platform/conversions?api_key=${RD_TOKEN}`,
+      'https://www.rdstation.com.br/api/1.3/conversions',
       {
         method: 'POST',
         headers: {
@@ -65,7 +60,7 @@ export async function POST(req: Request) {
   } catch (error) {
     console.error('Erro interno na rota RD Station:', error);
     return NextResponse.json(
-      { error: 'Erro interno no servidor' },
+      { error: 'Erro interno no servidor', details: String(error) },
       { status: 500 }
     );
   }

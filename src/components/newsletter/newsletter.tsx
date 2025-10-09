@@ -13,7 +13,8 @@ function NewsletterComponent() {
           <div className={styles.descriptionNewsletter}>
             <Tag>Fale conosco</Tag>
             <h2>
-              Receba <strong>insights</strong>, tendências e conteúdos que te auxiliarão a enriquecer seu conhecimento sobre o mercado
+              Assine nossa <strong>newsletter</strong>, e receba insights,
+              conteúdos e tendências!
             </h2>
           </div>
 

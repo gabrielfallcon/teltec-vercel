@@ -56,7 +56,7 @@ function NewsletterFormComponent() {
 
         <ButtonTag
           type="submit"
-          label="Entrar em contato"
+          label="Quero Receber!"
           size="lg"
           variant="inverse"
         />

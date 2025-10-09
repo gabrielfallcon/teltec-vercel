@@ -196,10 +196,7 @@ function FooterComponent() {
         </div>
 
         <div className={styles.copyright}>
-          <Link
-            target="_blank"
-            href="https://teltecsolutions.com.br/politica-corporativa-de-seguranca-da-informacao.pdf?v=4"
-          >
+          <Link target="_blank" href="/policy-security">
             <p>© 2025 Teltec Data 2025. Todos os direitos reservados.</p>
             <p>Política de Privacidade</p> <p>Política Corporativa</p>
           </Link>
