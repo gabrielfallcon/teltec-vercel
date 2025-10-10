@@ -9,7 +9,8 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
 import Link from 'next/link';
-import { BannerPMSTag, BannerCMSTag, BannerPorscheTag } from './components';
+import { BannerPMSTag, BannerCMSTag } from './components';
+import { BannerIATag } from './components/banner-ia';
 
 // Agora cada imagem tem um link associado a ela
 const mobileImages = [
@@ -26,10 +27,11 @@ const mobileImages = [
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/svg/PORSHE-background-mobile.svg',
+    src: 'assets/svg/CMS-background-mobile.svg',
+
     link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
     isTarget: true,
-    contentBanner: <BannerPorscheTag />,
+    contentBanner: <BannerIATag />,
   },
 ];
 
@@ -47,10 +49,10 @@ const desktopImages = [
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/svg/PORSHE-background-desktop.svg',
-    link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
+    src: 'assets/svg/CMS-background-desktop.svg',
+    link: '',
     isTarget: true,
-    contentBanner: <BannerPorscheTag />,
+    contentBanner: <BannerIATag />,
   },
 ];
 

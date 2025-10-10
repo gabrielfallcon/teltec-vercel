@@ -110,7 +110,7 @@ function NewsletterFormComponent() {
 
         <ButtonTag
           type="submit"
-          label="Conhecer serviços"
+          label="Falar com especialista"
           size="lg"
           variant="primary"
         />
