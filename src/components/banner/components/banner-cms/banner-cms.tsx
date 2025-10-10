@@ -4,13 +4,10 @@ import styles from './banner-cms.module.scss';
 function BannerCMSComponent() {
   return (
     <div className={styles.bannerContentCSM}>
-      <h1>
-        Transforme sua gestão em nuvem com segurança, eficiência e redução de
-        custos
-      </h1>
+      <h1>Controle seus custos na nuvem com inteligência e estratégia</h1>
 
       <div className={styles.buttonBannerCMS}>
-        <span>Conheça o Teltec (CMS) </span>
+        <span>Conheça </span>
         <FiArrowRight size={18} color="#ffffff" />
       </div>
     </div>

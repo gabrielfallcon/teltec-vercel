@@ -11,11 +11,10 @@ function FormServiceComponent() {
         <div className={styles.contentFormService}>
           <div className={styles.descriptionFormService}>
             <h2>
-              Fale com um <strong>especialista</strong> e entenda como
-              implementar esse serviço no seu negocio
+              Fale com nossos <strong>especialistas</strong> e impulsione sua
+              empresa com tecnologia!
             </h2>
           </div>
-
           <ServiceFormTag />
         </div>
       </ContentTag>
