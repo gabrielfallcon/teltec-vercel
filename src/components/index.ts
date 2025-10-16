@@ -10,3 +10,4 @@ export * from './banner-static';
 export * from './card';
 export * from './modal';
 export * from './form-service';
+export * from './rdStationForm';

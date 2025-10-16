@@ -1,0 +1,50 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentForm {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+
+  #rd-section-mgl68de7 {
+    border-radius: 16px;
+  }
+
+  section div div section {
+    border-radius: 16px !important;
+  }
+}
+
+.formHide {
+  display: none !important;
+}
+
+.feedback {
+  & > h3 {
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    color: color(text, tertiary);
+    margin-bottom: 8px;
+    text-align: left;
+
+    @include respond-to('md') {
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+  }
+
+  & > p {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0px;
+    color: color(text, tertiary);
+    text-align: left;
+  }
+
+  button {
+    margin-top: 16px;
+  }
+}

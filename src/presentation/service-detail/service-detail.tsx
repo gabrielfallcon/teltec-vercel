@@ -287,6 +287,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
       </section>
 
       <FormServiceTag />
+      {/* <RDStationForm /> */}
 
       {modal && (
         <ModalTag onClose={() => setModalOpen(null)}>
