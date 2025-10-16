@@ -1,8 +1,8 @@
 'use client';
 import Image from 'next/image';
 import { ContentTag } from '../content';
-import { ServiceFormTag } from './components';
 import styles from './form-service.module.scss';
+import { RDStationFormTag } from '../rdStationForm';
 
 function FormServiceComponent() {
   return (
@@ -15,7 +15,7 @@ function FormServiceComponent() {
               empresa com tecnologia!
             </h2>
           </div>
-          <ServiceFormTag />
+          <RDStationFormTag />
         </div>
       </ContentTag>
 
