@@ -1,7 +1,7 @@
 'use client';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import styles from './rdStationForm.module.scss';
 
 declare global {
@@ -11,7 +11,6 @@ declare global {
 }
 
 export default function RDStationForm() {
-  const [showModal, setShowModal] = useState(false);
   const formRef = useRef<HTMLFormElement | null>(null);
   const originalAlertRef = useRef<typeof window.alert | null>(null);
   const restoreTimerRef = useRef<number | null>(null);
@@ -83,7 +82,6 @@ export default function RDStationForm() {
 
   function handleSubmitCapture(e: Event) {
     // mostra mensagem imediatamente
-    setShowModal(true);
     console.log(e);
     // desabilita alert do RD
     if (!originalAlertRef.current) {
@@ -99,6 +97,7 @@ export default function RDStationForm() {
     }, 6000);
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   function onOkClick() {
     const f = formRef.current;
     if (f) {
@@ -126,7 +125,6 @@ export default function RDStationForm() {
       window.clearTimeout(restoreTimerRef.current);
       restoreTimerRef.current = null;
     }
-    setShowModal(false);
   }
 
   return (
