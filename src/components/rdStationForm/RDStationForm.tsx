@@ -84,17 +84,17 @@ export default function RDStationForm() {
     // mostra mensagem imediatamente
     console.log(e);
     // desabilita alert do RD
-    if (!originalAlertRef.current) {
-      originalAlertRef.current = window.alert.bind(window);
-      window.alert = (() => {}) as typeof window.alert;
-    }
+    // if (!originalAlertRef.current) {
+    //   originalAlertRef.current = window.alert.bind(window);
+    //   window.alert = (() => {}) as typeof window.alert;
+    // }
 
     // restaura alert depois de 6s
-    if (restoreTimerRef.current) window.clearTimeout(restoreTimerRef.current);
-    restoreTimerRef.current = window.setTimeout(() => {
-      restoreAlert();
-      restoreTimerRef.current = null;
-    }, 6000);
+    // if (restoreTimerRef.current) window.clearTimeout(restoreTimerRef.current);
+    // restoreTimerRef.current = window.setTimeout(() => {
+    //   restoreAlert();
+    //   restoreTimerRef.current = null;
+    // }, 6000);
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
