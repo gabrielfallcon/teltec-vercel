@@ -8,19 +8,21 @@ import {
   SessionWhoWeAreTag,
 } from './components';
 import { PrefetchRouteTag } from '@/components/prefetch-route';
-import { HomeItemFromAPI } from '@/interfaces/home';
+import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
+import { BannerData } from '@/components/banner/banner';
 
 interface HomeProps {
   homeList: HomeItemFromAPI;
+  banners: BannerFromAPI[];
 }
 
-function HomeComponent({ homeList }: HomeProps) {
+function HomeComponent({ homeList, banners }: HomeProps) {
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
       <HeaderTag />
       <section id="home" className={styles.sessionBanner}>
-        <BannerTag />
+        <BannerTag banners={banners} />
       </section>
 
       <SessionWhoWeAreTag

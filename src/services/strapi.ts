@@ -4,7 +4,7 @@ import { api } from './api';
 import { Post } from '@/interfaces/post';
 import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
-import { HomeItemFromAPI } from '@/interfaces/home';
+import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 
 export async function fetchPosts(): Promise<Post[]> {
   const res = await fetch(
@@ -73,6 +73,24 @@ export async function fetchHome(): Promise<HomeItemFromAPI> {
   const { data } = await res.json();
 
   return data[0] as HomeItemFromAPI;
+}
+
+export async function fetchBannersHome(): Promise<BannerFromAPI[]> {
+  const res = await fetch(
+    'https://abundant-diamond-dbc23c137e.strapiapp.com/api/content-banner-homes?populate[imageDesktop][populate]=*&populate[imageMobile][populate]=*',
+    {
+      next: { revalidate: 60 }, // ISR de 60s
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    }
+  );
+
+  if (!res.ok) throw new Error('Erro ao buscar banners');
+
+  const { data } = await res.json();
+
+  return data as BannerFromAPI[];
 }
 
 export async function fetchTopics(): Promise<Topic[]> {

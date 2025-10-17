@@ -5,108 +5,87 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
 import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import Link from 'next/link';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
-import Link from 'next/link';
-import { BannerPMSTag, BannerCMSTag } from './components';
-import { BannerIATag } from './components/banner-ia';
+import { BannerFromAPI } from '@/interfaces/home';
 
-// Agora cada imagem tem um link associado a ela
-const mobileImages = [
-  {
-    src: 'assets/svg/CMS-background-mobile.svg',
-    link: '/service/cms',
-    isTarget: false,
-    contentBanner: <BannerCMSTag />,
-  },
-  {
-    src: 'assets/svg/PMS-background-mobile.svg',
-    link: '/service/pms',
-    isTarget: false,
-    contentBanner: <BannerPMSTag />,
-  },
-  {
-    src: 'assets/svg/CMS-background-mobile.svg',
+export interface BannerData {
+  imageDesktop: string;
+  imageMobile: string;
+  title: string;
+  buttonName: string;
+  buttonPath: string;
+  colorText: string;
+  position: 'left' | 'center' | 'right';
+}
 
-    link: 'https://materiais.teltecsolutions.com.br/porsche-cup_teltec_2025',
-    isTarget: true,
-    contentBanner: <BannerIATag />,
-  },
-];
+interface BannerComponentProps {
+  banners: BannerFromAPI[];
+}
 
-const desktopImages = [
-  {
-    src: 'assets/svg/CMS-background-desktop.svg',
-    link: '/service/cms',
-    isTarget: false,
-    contentBanner: <BannerCMSTag />,
-  },
-  {
-    src: 'assets/svg/PMS-background-desktop.svg',
-    link: '/service/pms',
-    isTarget: false,
-    contentBanner: <BannerPMSTag />,
-  },
-  {
-    src: 'assets/svg/CMS-background-desktop.svg',
-    link: '',
-    isTarget: true,
-    contentBanner: <BannerIATag />,
-  },
-];
-
-function BannerComponent() {
+export default function BannerComponent({ banners }: BannerComponentProps) {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
-  // Função para detectar se é mobile ou não
+  // Detecta se é mobile
   const checkMobile = () => {
-    if (window.innerWidth <= 768) {
-      setIsMobile(true);
-    } else {
-      setIsMobile(false);
-    }
+    setIsMobile(window.innerWidth <= 768);
   };
 
   useEffect(() => {
     checkMobile();
     window.addEventListener('resize', checkMobile);
-
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-    };
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
-
-  const images = isMobile ? mobileImages : desktopImages;
 
   return (
     <div className={styles.bannerWrapper}>
       <Swiper
         modules={[Navigation, Autoplay]}
         loop
-        // autoplay={{ delay: 4000 }}
+        autoplay={{ delay: 5000 }}
         onSwiper={swiper => (swiperRef.current = swiper)}
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
       >
-        {images.map((image, idx) => (
-          <SwiperSlide key={idx}>
-            <div
-              className={styles.backgroundBanner}
-              style={{ backgroundImage: `url(${image.src})` }}
-            >
-              <Link
-                href={image.link}
-                target={image.isTarget ? '_blank' : undefined}
-                rel="noopener noreferrer"
+        {banners.map((banner, idx) => {
+          const backgroundImage = isMobile
+            ? banner.imageMobile.url
+            : banner.imageDesktop.url;
+
+          return (
+            <SwiperSlide key={idx}>
+              <div
+                className={styles.backgroundBanner}
+                style={{ backgroundImage: `url(${backgroundImage})` }}
               >
-                {image.contentBanner}
-              </Link>
-            </div>
-          </SwiperSlide>
-        ))}
+                <div
+                  className={`
+                    ${styles.bannerContent} 
+                    ${styles[`position${banner.position}`]}
+                  `}
+                  style={{ color: banner.colorText }}
+                >
+                  <h2 style={{ color: banner.colorText }}>{banner.title}</h2>
+
+                  {banner.buttonName && banner.buttonPath && (
+                    <Link href={banner.buttonPath}>
+                      <button
+                        className={styles.bannerButton}
+                        style={{ color: banner.colorText }}
+                      >
+                        {banner.buttonName}
+                      </button>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
 
       <div className={styles.controls}>
@@ -122,7 +101,7 @@ function BannerComponent() {
           <div className={styles.pagination}>
             <span>
               {String(activeIndex + 1).padStart(2, '0')} de{' '}
-              {String(images.length).padStart(2, '0')}
+              {String(banners.length).padStart(2, '0')}
             </span>
           </div>
         </div>
@@ -130,5 +109,3 @@ function BannerComponent() {
     </div>
   );
 }
-
-export default BannerComponent;
