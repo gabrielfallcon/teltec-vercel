@@ -10,6 +10,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
 import { BannerFromAPI } from '@/interfaces/home';
+import clsx from 'clsx';
 
 export interface BannerData {
   imageDesktop: string;
@@ -41,6 +42,22 @@ export default function BannerComponent({ banners }: BannerComponentProps) {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  const varPositionCenter: React.CSSProperties = {
+    textAlign: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  };
+  const varPositionLeft: React.CSSProperties = {
+    textAlign: 'left',
+    alignItems: 'fcenter',
+    justifyContent: 'flex-start',
+  };
+  const varPositionRight: React.CSSProperties = {
+    textAlign: 'right',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  };
+
   return (
     <div className={styles.bannerWrapper}>
       <Swiper
@@ -56,6 +73,15 @@ export default function BannerComponent({ banners }: BannerComponentProps) {
             ? banner.imageMobile.url
             : banner.imageDesktop.url;
 
+          const positionCurrent =
+            banner.position === 'center'
+              ? varPositionCenter
+              : banner.position === 'left'
+              ? varPositionLeft
+              : banner.position === 'right'
+              ? varPositionRight
+              : varPositionLeft;
+
           return (
             <SwiperSlide key={idx}>
               <div
@@ -63,19 +89,16 @@ export default function BannerComponent({ banners }: BannerComponentProps) {
                 style={{ backgroundImage: `url(${backgroundImage})` }}
               >
                 <div
-                  className={`
-                    ${styles.bannerContent} 
-                    ${styles[`position${banner.position}`]}
-                  `}
-                  style={{ color: banner.colorText }}
+                  className={clsx(styles.bannerContent)}
+                  style={{ ...positionCurrent, color: banner.textColor }}
                 >
-                  <h2 style={{ color: banner.colorText }}>{banner.title}</h2>
+                  <h2>{banner.title}</h2>
 
                   {banner.buttonName && banner.buttonPath && (
                     <Link href={banner.buttonPath}>
                       <button
                         className={styles.bannerButton}
-                        style={{ color: banner.colorText }}
+                        style={{ color: banner.textColor }}
                       >
                         {banner.buttonName}
                       </button>

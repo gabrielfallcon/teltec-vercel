@@ -104,11 +104,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .bannerContent {
-  max-width: 600px;
+  max-width: 448px;
   text-align: center;
 
   h2 {
@@ -119,33 +119,29 @@
 
   .bannerButton {
     background: transparent;
-    border: 2px solid currentColor;
+    border: 1.5px solid currentColor;
     padding: 0.75rem 1.5rem;
-    border-radius: 9999px;
+    border-radius: 12px 16px;
     font-weight: 600;
     transition: 0.3s;
-
-    &:hover {
-      background-color: currentColor;
-      color: #fff;
-    }
+    cursor: pointer;
   }
 }
 
 /* Alinhamentos dinâmicos */
-.positionleft {
+.positionLeft {
   text-align: left;
   align-items: flex-start;
   justify-content: flex-start;
 }
 
-.positioncenter {
+.positionCenter {
   text-align: center;
   align-items: center;
   justify-content: center;
 }
 
-.positionright {
+.positionRight {
   text-align: right;
   align-items: flex-end;
   justify-content: flex-end;

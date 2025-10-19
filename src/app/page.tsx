@@ -32,7 +32,7 @@ export default async function Home() {
     title: b.title,
     buttonName: b.buttonName,
     buttonPath: b.buttonPath,
-    colorText: b.colorText,
+    textColor: b.textColor,
     position: b.position,
   }));
 
