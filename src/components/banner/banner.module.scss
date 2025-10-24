@@ -100,7 +100,6 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,11 +107,13 @@
 }
 
 .bannerContent {
-  max-width: 448px;
-  text-align: center;
+  width: 100%;
+  display: flex;
 
   h2 {
-    font-size: 2rem;
+    width: 100%;
+    max-width: 700px;
+    font-size: 48px;
     font-weight: 700;
     margin-bottom: 1rem;
   }
@@ -123,6 +124,7 @@
     padding: 0.75rem 1.5rem;
     border-radius: 12px 16px;
     font-weight: 600;
+    font-size: 16px;
     transition: 0.3s;
     cursor: pointer;
   }

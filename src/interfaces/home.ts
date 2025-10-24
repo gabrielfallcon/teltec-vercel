@@ -43,7 +43,8 @@ export interface BannerFromAPI {
   buttonName: string;
   buttonPath: string;
   textColor: string;
-  position: 'left' | 'center' | 'right';
+  position: 'left' | 'center' | 'rigth';
   imageDesktop: ImageFormats;
   imageMobile: ImageFormats;
+  fontSize: number;
 }

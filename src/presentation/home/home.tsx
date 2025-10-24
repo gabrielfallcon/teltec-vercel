@@ -9,7 +9,6 @@ import {
 } from './components';
 import { PrefetchRouteTag } from '@/components/prefetch-route';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
-import { BannerData } from '@/components/banner/banner';
 
 interface HomeProps {
   homeList: HomeItemFromAPI;
