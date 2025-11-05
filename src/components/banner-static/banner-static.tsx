@@ -6,6 +6,7 @@ interface IBannerStaticProps {
   logo?: string;
   title: string;
   description?: string;
+  content?: React.ReactNode;
   backgroundColor: string;
 }
 
@@ -15,48 +16,52 @@ function BannerStaticComponent({ ...props }: IBannerStaticProps) {
       style={{ backgroundColor: props.backgroundColor }}
       className={styles.contentBanner}
     >
-      {props.logo && (
-        <div className={styles.imgBoxIcons}>
-          <div>
-            <Image
-              alt={props.title}
-              src={props.logo as string}
-              width={18}
-              height={18}
-            />
+      <div className={styles.blockText}>
+        {props.logo && (
+          <div className={styles.imgBoxIcons}>
+            <div>
+              <Image
+                alt={props.title}
+                src={props.logo as string}
+                width={18}
+                height={18}
+              />
+            </div>
+            <div>
+              <Image
+                alt={props.title}
+                src={props.logo as string}
+                width={18}
+                height={18}
+              />
+            </div>
+            <div>
+              <Image
+                alt={props.title}
+                src={props.logo as string}
+                width={18}
+                height={18}
+              />
+            </div>
+            <div>
+              <Image
+                alt={props.title}
+                src={props.logo as string}
+                width={18}
+                height={18}
+              />
+            </div>
+            <div>
+              <FiPlus />
+            </div>
           </div>
-          <div>
-            <Image
-              alt={props.title}
-              src={props.logo as string}
-              width={18}
-              height={18}
-            />
-          </div>
-          <div>
-            <Image
-              alt={props.title}
-              src={props.logo as string}
-              width={18}
-              height={18}
-            />
-          </div>
-          <div>
-            <Image
-              alt={props.title}
-              src={props.logo as string}
-              width={18}
-              height={18}
-            />
-          </div>
-          <div>
-            <FiPlus />
-          </div>
-        </div>
-      )}
-      <h1>{props.title}</h1>
-      {props.description && <p>{props.description}</p>}
-
+        )}
+        <h1 className={styles.title}>{props.title}</h1>
+        {props.description && (
+          <p className={styles.description}>{props.description}</p>
+        )}
+      </div>
+      {props.content && <div className={styles.form}>{props.content}</div>}
       <Image
         alt="branding"
         src="/assets/png/branding-partner.png"

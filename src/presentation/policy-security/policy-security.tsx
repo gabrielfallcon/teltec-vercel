@@ -7,12 +7,12 @@ function PolicySecurityComponent() {
       <BannerStaticTag
         backgroundColor="#1947B8"
         title="Termos de Uso"
-        description="Versão 1.3 – 30/06/2025"
+        description="Versão 1.0 – 25/09/2025"
       />
 
       <ContentTag>
         <div className={styles.contentPolicy}>
-          <p>Obrigada por confiar na Teltec Solutions.</p>
+          <p>Obrigada por confiar na Teltec Data.</p>
           <p>
             Nós estamos comprometidos a manter a confiança depositada por você
             quando adquire nossos serviços e soluções. Entendemos que, ao se
@@ -46,7 +46,7 @@ function PolicySecurityComponent() {
             para a disponibilização de nossos serviços, caso você seja nosso
             cliente. Caso tenha dúvidas ou precise tratar de qualquer assunto
             relacionado a esta Política, entre em contato conosco através do
-            e-mail contato@teltecsolutions.com.br.
+            e-mail contato@teltecdata.com.br.
           </p>
 
           <p>
@@ -72,7 +72,7 @@ function PolicySecurityComponent() {
 
           <p>
             Dados de contato do Site. Se você fez contato por meio de nosso site
-            (www.teltecsolutions.com.br), você poderá nos fornecer seu nome,
+            (www.teltecdata.com.br), você poderá nos fornecer seu nome,
             sobrenome, telefone, e-mail, o conteúdo de sua mensagem, a empresa
             que você representa, seu ramo de atividade e seu cargo.
           </p>
@@ -102,16 +102,16 @@ function PolicySecurityComponent() {
 
           <p>
             Participação em eventos e feiras: Ao fornecer o seu contato para
-            Teltec Solutions através da presença em nossas ações, eventos,
-            feiras, palestras dentre outras, você será indagado e deverá
-            responder expressamente se concorda com a utilização de seus dados
-            para as finalidades indicadas abaixo. A partir desse momento você
-            será considerado um “lead” – um contato preenchido voluntariamente
-            pelo próprio usuário e que será considerado um potencial consumidor,
-            por ter demonstrado interesse. É um contato cadastrado na base de
-            dados da empresa – e receberá uma comunicação digital para a qual
-            você fará a escolha do(s) conteúdo(s) que deseja receber, expostos
-            no item 2.1.
+            Teltec Data através da presença em nossas ações, eventos, feiras,
+            palestras dentre outras, você será indagado e deverá responder
+            expressamente se concorda com a utilização de seus dados para as
+            finalidades indicadas abaixo. A partir desse momento você será
+            considerado um “lead” – um contato preenchido voluntariamente pelo
+            próprio usuário e que será considerado um potencial consumidor, por
+            ter demonstrado interesse. É um contato cadastrado na base de dados
+            da empresa – e receberá uma comunicação digital para a qual você
+            fará a escolha do(s) conteúdo(s) que deseja receber, expostos no
+            item 2.1.
           </p>
 
           <h3>1.2 Direitos do Titular dos Dados Pessoais</h3>
@@ -162,18 +162,18 @@ function PolicySecurityComponent() {
 
           <p>
             Para exercer tais diretos basta que você os requisite através do
-            e-mail politicadeprivacidade@teltecsolutions.com.br.
+            e-mail privacidade@teltecdata.com.br.
           </p>
 
           <h2>2. COMO UTILIZAMOS AS INFORMAÇÕES COLETADAS</h2>
 
           <p>
-            Na Teltec Solutions, todos os seus dados e informações são tratados
-            como confidenciais. Somente usaremos suas informações para as
-            finalidades descritas neste documento, com a sua prévia autorização.
-            Prezamos pela sua privacidade e o nosso intuito é que você consiga
-            utilizar nossas soluções com a melhor experiência possível, e que
-            nosso relacionamento seja assertivo.
+            Na Teltec Data, todos os seus dados e informações são tratados como
+            confidenciais. Somente usaremos suas informações para as finalidades
+            descritas neste documento, com a sua prévia autorização. Prezamos
+            pela sua privacidade e o nosso intuito é que você consiga utilizar
+            nossas soluções com a melhor experiência possível, e que nosso
+            relacionamento seja assertivo.
           </p>
 
           <h3>2.1 Usos autorizados</h3>
@@ -225,12 +225,12 @@ function PolicySecurityComponent() {
             relevantes para lhe oferecermos os nossos serviços, salvo se houver
             qualquer outra razão para a sua manutenção, como eventual obrigação
             legal de retenção de dados ou necessidade de preservação destes para
-            resguardo de direitos da Teltec Solutions. A qualquer momento você
-            poderá requisitar cópia, alteração ou exclusão dos seus dados
-            armazenados em nossos sistemas e bancos de dados. Para realizar tal
-            solicitação, basta enviar um e-mail para
-            politicadeprivacidade@teltecsolutions.com.br, informando quais dados
-            você deseja que sejam excluídos do nosso banco de dados.
+            resguardo de direitos da Teltec Data. A qualquer momento você poderá
+            requisitar cópia, alteração ou exclusão dos seus dados armazenados
+            em nossos sistemas e bancos de dados. Para realizar tal solicitação,
+            basta enviar um e-mail para privacidade@teltecdata.com.br,
+            informando quais dados você deseja que sejam excluídos do nosso
+            banco de dados.
           </p>
 
           <p>
@@ -246,18 +246,18 @@ function PolicySecurityComponent() {
           <h3>2.3 Monitoramento</h3>
 
           <p>
-            A Teltec Solutions se reserva no direito de monitorar a utilização
-            das soluções, principalmente para assegurar que as regras descritas
-            em nosso Contrato estão sendo observadas, ou ainda se não há
-            violação ou abuso das leis aplicáveis.
+            A Teltec Data se reserva no direito de monitorar a utilização das
+            soluções, principalmente para assegurar que as regras descritas em
+            nosso Contrato estão sendo observadas, ou ainda se não há violação
+            ou abuso das leis aplicáveis.
           </p>
 
           <h2>3. COMO, QUANDO E COM QUEM COMPARTILHAMOS SUAS INFORMAÇÕES</h2>
 
           <p>
             Suas informações pessoais apenas poderão ser acessadas pelos
-            funcionários da Teltec Solutions, e dentre estes, somente as pessoas
-            com as devidas autorizações. Eventualmente, caso a inserção das suas
+            funcionários da Teltec Data, e dentre estes, somente as pessoas com
+            as devidas autorizações. Eventualmente, caso a inserção das suas
             informações aconteça em ações criadas em parcerias, os parceiros
             explicitamente identificados também terão acesso à informação.
             Nenhum dado pessoal poderá ser divulgado publicamente.
@@ -266,18 +266,18 @@ function PolicySecurityComponent() {
           <p>
             Os dados que você nos fornece diretamente não serão compartilhados
             com terceiros, salvo casos autorizados ou de cumprimento legal e/ou
-            contratual. Ou seja, a Teltec Solutions se reserva no direito de
-            fornecer dados e informações sobre você, incluindo interações suas,
-            caso seja requisitado judicialmente para tanto, ato necessário para
-            que a empresa esteja em conformidade com as leis nacionais, ou caso
-            você autorize expressamente.
+            contratual. Ou seja, a Teltec Data se reserva no direito de fornecer
+            dados e informações sobre você, incluindo interações suas, caso seja
+            requisitado judicialmente para tanto, ato necessário para que a
+            empresa esteja em conformidade com as leis nacionais, ou caso você
+            autorize expressamente.
           </p>
 
           <p>
             Todos os dados, informações e conteúdos sobre você podem ser
-            considerados ativos no caso de negociações em que a Teltec Solutions
+            considerados ativos no caso de negociações em que a Teltec Data
             fizer parte. Portanto, nos reservamos no direito de, por exemplo,
-            incluir seus dados dentre os ativos da empresa caso esta venha a ser
+            incluir seus dados dentre os ativos da empresa caso está venha a ser
             vendida, adquirida ou fundida com outra. Por meio desta Política
             você concorda e está ciente desta possibilidade.
           </p>
@@ -302,20 +302,20 @@ function PolicySecurityComponent() {
             quando estas forem necessárias ou relevantes para as finalidades
             descritas nesta Política, ou em caso de períodos pré-determinados
             por lei, ou até quando estes forem necessários para a manutenção de
-            interesses legítimos da Teltec Solutions.
+            interesses legítimos da Teltec Data.
           </p>
 
           <h2>5. ATUALIZAÇÕES DESSA POLÍTICA DE PRIVACIDADE</h2>
 
           <p>
-            A Teltec Solutions se reserva no direito de alterar essa Política
-            quantas vezes forem necessárias, visando fornecer a você mais
-            segurança, conveniência, e melhorar cada vez mais a sua experiência.
-            É por isso que é muito importante acessar nossa Política
-            periodicamente. Para facilitar, indicamos no início do documento a
-            data da última atualização. Caso sejam feitas alterações relevantes
-            em que sejam necessárias novas autorizações suas, publicaremos uma
-            nova política de privacidade.
+            A Teltec Data se reserva no direito de alterar essa Política quantas
+            vezes forem necessárias, visando fornecer a você mais segurança,
+            conveniência, e melhorar cada vez mais a sua experiência. É por isso
+            que é muito importante acessar nossa Política periodicamente. Para
+            facilitar, indicamos no início do documento a data da última
+            atualização. Caso sejam feitas alterações relevantes em que sejam
+            necessárias novas autorizações suas, publicaremos uma nova política
+            de privacidade.
           </p>
 
           <p>
@@ -328,8 +328,8 @@ function PolicySecurityComponent() {
           <p>
             O tratamento dos dados coletados será feito pelo encarregado (Data
             Protection Officer - DPO) e você poderá entrar em contato pelo
-            e-mail politicadeprivacidade@teltecsolutions.com.br, informando o
-            teor de sua indagação /reclamação/dúvida/crítica/requerimento.
+            e-mail privacidade@teltecdata.com.br, informando o teor de sua
+            indagação/reclamação/dúvida/crítica/requerimento.
           </p>
 
           <h2>7. LEI APLICÁVEL</h2>

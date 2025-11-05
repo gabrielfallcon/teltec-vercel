@@ -1,0 +1,76 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentPrivacy {
+  display: flex;
+  flex-direction: column;
+  margin: 64px 0;
+  padding: 0 16px;
+  gap: 60px;
+
+  @include respond-to('md') {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 100px 0;
+    gap: 100px;
+  }
+}
+
+.myPrivacy {
+  width: 100%;
+  max-width: 509px;
+
+  h2 {
+    font-weight: 300;
+    font-style: Light;
+    font-size: 33px;
+    line-height: 150%;
+    color: color(text, primary);
+    margin-bottom: 24px;
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 16.78px;
+    line-height: 150%;
+    color: color(text, secondary);
+    margin-bottom: 12px;
+  }
+
+  @include respond-to('md') {
+    h2 {
+      font-size: 37px;
+    }
+  }
+}
+
+.signature {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  h2 {
+    font-weight: 300;
+    font-style: Light;
+    font-size: 33px;
+    line-height: 150%;
+    color: color(text, primary);
+    margin-bottom: 24px;
+  }
+  span {
+    font-weight: 400;
+    font-size: 16.78px;
+    line-height: 150%;
+    color: color(text, secondary);
+  }
+
+  @include respond-to('md') {
+    h2 {
+      font-size: 37px;
+    }
+  }
+}
+
+.link {
+  color: color(pallete, secondary);
+}

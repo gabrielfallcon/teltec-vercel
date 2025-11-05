@@ -14,6 +14,9 @@ import { useEffect, useState } from 'react';
 import { useServiceContext } from '@/context/ServiceContext';
 import { ServiceItemFromAPI, TypeService } from '@/interfaces/service';
 import { richTextToHTML } from '@/utils/format';
+import { RD_FORMS } from './constants/rdForms';
+import { usePathname } from 'next/navigation';
+import React from 'react';
 
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
@@ -133,6 +136,11 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
   const { loadServices, getServiceByType } = useServiceContext();
 
+  const pathname = usePathname();
+  const slug = pathname.split('/').pop() || ''; // pega o último segmento da URL
+
+  const formId = RD_FORMS[slug];
+
   useEffect(() => {
     loadServices(serviceList);
   }, []);
@@ -140,7 +148,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const serviceItem = getServiceByType(id);
 
   const htmlContent = richTextToHTML(serviceItem?.bloco01Descricao ?? '');
-
+  console.log(id, 'id');
   return (
     <main>
       <BannerStaticTag
@@ -286,7 +294,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
         </ContentTag>
       </section>
 
-      <FormServiceTag />
+      <FormServiceTag formId={formId} />
       {/* <RDStationForm /> */}
 
       {modal && (
@@ -304,4 +312,4 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   );
 }
 
-export default ServiceDetailComponente;
+export default React.memo(ServiceDetailComponente);

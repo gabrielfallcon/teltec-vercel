@@ -4,7 +4,11 @@ import { ContentTag } from '../content';
 import styles from './form-service.module.scss';
 import { RDStationFormTag } from '../rdStationForm';
 
-function FormServiceComponent() {
+interface FormServiceProps {
+  formId: string;
+}
+
+function FormServiceComponent({ formId }: FormServiceProps) {
   return (
     <div id="contato-service" className={styles.formServiceWrapper}>
       <ContentTag>
@@ -15,7 +19,7 @@ function FormServiceComponent() {
               empresa com tecnologia!
             </h2>
           </div>
-          <RDStationFormTag />
+          <RDStationFormTag formId={formId} />
         </div>
       </ContentTag>
 

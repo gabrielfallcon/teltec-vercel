@@ -1,4 +1,13 @@
-export type TypeService = 'cms' | 'pms' | 'isv';
+export type TypeService =
+  | 'cms'
+  | 'pms'
+  | 'isv'
+  | 'infraestrutura-cloud '
+  | 'gestao-de-custos-na-nuvem'
+  | 'seguranca-e-governanca'
+  | 'dados-e-ia'
+  | 'ambiente-de-trabalho-moderno'
+  | 'inovacao-de-aplicacoes';
 
 export interface ServiceItemFromAPI {
   id: number;

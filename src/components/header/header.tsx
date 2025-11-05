@@ -24,17 +24,31 @@ const menuItems = [
     label: 'Serviços',
     href: '/service',
     subItems: [
-      { id: '/service/cms', label: 'Gestão de Custos na Nuvem' },
-      { id: '/service/pms', label: 'Infraestrutura Cloud' },
+      {
+        id: '/service/gestao-de-custos-na-nuvem',
+        label: 'Gestão de Custos na Nuvem',
+      },
+      { id: '/service/infraestrutura-cloud ', label: 'Infraestrutura Cloud' },
+      {
+        id: '/service/seguranca-e-governanca',
+        label: 'Segurança e Governança',
+      },
+      { id: '/service/dados-e-ia', label: 'Dados e IA' },
+      {
+        id: '/service/ambiente-de-trabalho-moderno',
+        label: 'Ambiente de Trabalho Moderno',
+      },
+      {
+        id: '/service/inovacao-de-aplicacoes',
+        label: 'Inovação de Aplicações',
+      },
     ],
   },
   {
     id: 'sturtups',
     label: 'Startups',
     href: '',
-    subItems: [
-      { id: '/service/isv', label: 'ISV' },
-    ],
+    subItems: [{ id: '/service/isv', label: 'ISV' }],
   },
   {
     id: 'blog',

@@ -58,6 +58,34 @@ function ServiceComponent({ serviceList }: ServiceProps) {
           title="Infraestrutura Cloud"
           id="pms"
         />
+        <CardServiceTag
+          description="Proteja seus dados com inteligência e arquitetura Zero Trust"
+          image="/assets/svg/PMS.svg"
+          imgLeftPosition
+          title="Segurança e Governança"
+          id="seguranca-e-governanca"
+        />
+        <CardServiceTag
+          description="Decisões inteligentes com dados e inteligência artificial"
+          image="/assets/svg/PMS.svg"
+          imgLeftPosition={false}
+          title="Dados e IA"
+          id="dados-e-ia"
+        />
+        <CardServiceTag
+          description="Produtividade, colaboração e experiência digital com Microsoft 365"
+          image="/assets/svg/PMS.svg"
+          imgLeftPosition
+          title="Ambiente de Trabalho Moderno"
+          id="ambiente-de-trabalho-moderno"
+        />
+        <CardServiceTag
+          description="Agilidade e escalabilidade com desenvolvimento moderno no Azure"
+          image="/assets/svg/PMS.svg"
+          imgLeftPosition={false}
+          title="Inovação de Aplicações"
+          id="inovacao-de-aplicacoes"
+        />
         {/* <CardServiceTag
           description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
           image="/assets/svg/ISV.svg"

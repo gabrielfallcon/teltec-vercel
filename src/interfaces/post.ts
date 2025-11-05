@@ -11,6 +11,7 @@ export interface ImageFormats {
   small?: {
     url: string;
   };
+  url: string;
 }
 
 export interface AuthorPhoto {

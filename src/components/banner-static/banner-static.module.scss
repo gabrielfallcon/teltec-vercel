@@ -1,5 +1,6 @@
 @use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
+
 .contentBanner {
   position: relative;
   width: calc(100% - 32px);
@@ -11,6 +12,12 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+
+  .blockText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
   .imgBoxIcons {
     width: fit-content;
@@ -34,7 +41,7 @@
     }
   }
 
-  & > h1 {
+  .title {
     font-weight: 600;
     font-size: 18px;
     line-height: 150%;
@@ -44,7 +51,7 @@
     text-align: left;
   }
 
-  & > p {
+  .description {
     font-weight: 400;
     font-size: 16px;
     line-height: 150%;
@@ -61,20 +68,41 @@
     display: none;
   }
 
+  .form {
+    z-index: 500;
+    #rd-section-mgl68de7 {
+      border-radius: 16px;
+    }
+
+    #rd-static_text-mh1zrze2 {
+      font-size: 12px;
+    }
+
+    section div div section {
+      border-radius: 16px !important;
+    }
+  }
+
   @include respond-to('md') {
     padding: 64px 100px;
-    height: 500px;
+    min-height: 500px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 
-    & > h1 {
+    .title {
       width: 100%;
       max-width: 558px;
       font-size: 48px;
       margin-bottom: 24px;
     }
-    & > p {
+    .description {
       font-size: 18px;
       width: 100%;
       max-width: 558px;
+    }
+    .form {
+      align-self: flex-end;
     }
     .bannerBrandingPartner {
       display: block;

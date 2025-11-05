@@ -49,6 +49,7 @@ export default function RootLayout({
 
         <title>Teltec Data | Soluções em Cloud, Cibersegurança e TI</title>
 
+        {/* Scripts do RD Station */}
         <Script
           strategy="afterInteractive"
           async

@@ -1,4 +1,4 @@
-import { RichTextBlock } from './post';
+import { ImageFormats, RichTextBlock } from './post';
 
 export interface BannerProps {
   text: string;
@@ -35,4 +35,16 @@ export interface HomeListResponse {
       total: number;
     };
   };
+}
+
+export interface BannerFromAPI {
+  id: number;
+  title: string;
+  buttonName: string;
+  buttonPath: string;
+  textColor: string;
+  position: 'left' | 'center' | 'rigth';
+  imageDesktop: ImageFormats;
+  imageMobile: ImageFormats;
+  fontSize: number;
 }
