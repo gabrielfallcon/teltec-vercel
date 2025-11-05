@@ -68,7 +68,7 @@ const menuItems = [
   },
   {
     id: 'contact',
-    label: 'Fale Conosco',
+    label: 'Contato',
     href: '/contact',
   },
 ];
