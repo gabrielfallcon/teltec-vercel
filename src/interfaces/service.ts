@@ -2,7 +2,7 @@ export type TypeService =
   | 'cms'
   | 'pms'
   | 'isv'
-  | 'infraestrutura-cloud'
+  | 'infraestrutura-cloud '
   | 'gestao-de-custos-na-nuvem'
   | 'seguranca-e-governanca'
   | 'dados-e-ia'

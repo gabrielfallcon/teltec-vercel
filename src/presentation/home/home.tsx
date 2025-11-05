@@ -16,12 +16,13 @@ interface HomeProps {
 }
 
 function HomeComponent({ homeList, banners }: HomeProps) {
+  console.log(banners);
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
       <HeaderTag />
       <section id="home" className={styles.sessionBanner}>
-        <BannerTag banners={banners} />
+        <BannerTag />
       </section>
 
       <SessionWhoWeAreTag

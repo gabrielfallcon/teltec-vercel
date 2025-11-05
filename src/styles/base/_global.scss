@@ -2,6 +2,8 @@
 @use '@/styles/abstracts/breakpoints';
 @use '@/styles/abstracts/mixins';
 @use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
 // @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 
 *,
@@ -47,4 +49,35 @@ a {
 
 button {
   border: none;
+}
+
+.bricks--component {
+  width: 100% !important;
+  max-width: 449px;
+}
+
+#rd-button-mgl68deh {
+  width: 100% !important;
+  max-width: 343px !important;
+  height: 48px !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  line-height: 150% !important;
+  border-radius: 16px !important;
+  margin-top: 24px !important;
+}
+
+#rd-column-mgl68ded > div {
+  padding: 16px 24px;
+
+  @include respond-to('md') {
+    padding: 24px 36px;
+  }
+}
+
+.bricks-form__input {
+  border-radius: 8px !important;
+  height: 40px !important;
+  background-color: #f4f4f4 !important;
+  border: none !important;
 }

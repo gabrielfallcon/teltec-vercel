@@ -19,7 +19,7 @@ const accordionData = [
     links: [
       { label: 'Início', sectionId: 'home' },
       { label: 'Quem somos', sectionId: 'sobre' },
-      { label: 'Fale conosco', sectionId: 'contato' },
+      { label: 'Fale conosco', path: '/contact' },
     ],
   },
   {
@@ -207,9 +207,19 @@ function FooterComponent() {
 
         <div className={styles.copyright}>
           <Link target="_blank" href="/policy-security">
-            <p>© 2025 Teltec Data 2025. Todos os direitos reservados.</p>
-            <p>Política de Privacidade</p> <p>Política Corporativa</p>
+            © 2025 Teltec Data 2025. Todos os direitos reservados.
           </Link>
+          <div>
+            <Link target="_blank" href="/policy-security">
+              Política de Privacidade
+            </Link>
+            <Link
+              target="_blank"
+              href="https://teltecsolutions.com.br/politica-corporativa-de-seguranca-da-informacao.pdf?v=4"
+            >
+              Política Corporativa
+            </Link>
+          </div>
         </div>
 
         <div className={styles.listButtons}>

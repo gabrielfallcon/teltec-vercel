@@ -1,139 +1,66 @@
 'use client';
-
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import styles from './rdStationForm.module.scss';
 
 declare global {
   interface Window {
-    RDStationForms: any;
+    RDStationForms?: any;
   }
 }
 
-export default function RDStationForm() {
-  const formRef = useRef<HTMLFormElement | null>(null);
-  const originalAlertRef = useRef<typeof window.alert | null>(null);
-  const restoreTimerRef = useRef<number | null>(null);
+interface RDStationFormProps {
+  formId: string;
+  token?: string | null; // geralmente é 'null' mesmo
+  className?: string;
+}
 
+export default function RDStationForm({
+  formId,
+  token = null,
+  className,
+}: RDStationFormProps) {
   useEffect(() => {
-    // evita duplicar scripts
-    if (document.getElementById('rdstation-script')) {
-      attachSubmitListener();
-      return;
-    }
+    // evita duplicar o script do RD
+    const existingScript = document.getElementById('rdstation-script');
 
-    // Injeta script RD
-    const script = document.createElement('script');
-    script.id = 'rdstation-script';
-    script.src =
-      'https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js';
-    script.async = true;
+    const initializeForm = () => {
+      if (!window.RDStationForms) return;
 
-    script.onload = () => {
-      if (window.RDStationForms) {
-        const instance = new window.RDStationForms(
-          'site-c58504a6ec525ccbc058',
-          null
-        );
-        instance.createForm();
+      // previne inicialização duplicada
+      const container = document.getElementById(formId);
+      if (!container || container.dataset.loaded === 'true') return;
 
-        // Anexa listener de submit assim que possível
-        setTimeout(() => attachSubmitListener(), 600);
-      } else {
-        console.error('RDStationForms não disponível após onload');
-      }
+      new window.RDStationForms(formId, token).createForm();
+      container.dataset.loaded = 'true'; // marca como carregado
     };
 
-    document.body.appendChild(script);
+    if (existingScript) {
+      // script já existe, inicializa direto
+      initializeForm();
+    } else {
+      // injeta script RD
+      const script = document.createElement('script');
+      script.id = 'rdstation-script';
+      script.src =
+        'https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js';
+      script.async = true;
+      script.onload = () => initializeForm();
 
-    // cleanup
-    return () => {
-      if (restoreTimerRef.current) window.clearTimeout(restoreTimerRef.current);
-      restoreAlert();
-    };
-  }, []);
-
-  function restoreAlert() {
-    if (originalAlertRef.current) {
-      window.alert = originalAlertRef.current;
-      originalAlertRef.current = null;
-    }
-  }
-
-  function attachSubmitListener() {
-    const container = document.getElementById('site-c58504a6ec525ccbc058');
-    if (!container) {
-      setTimeout(attachSubmitListener, 400);
-      return;
+      document.body.appendChild(script);
     }
 
-    const form = container.querySelector('form') as HTMLFormElement | null;
-    if (!form) {
-      setTimeout(attachSubmitListener, 400);
-      return;
-    }
+    // segurança: se demorar pra carregar, tenta de novo
+    const retry = setTimeout(initializeForm, 1200);
 
-    formRef.current = form;
-    form.removeEventListener('submit', handleSubmitCapture as EventListener);
-    form.addEventListener('submit', handleSubmitCapture as EventListener, {
-      capture: true,
-    });
-  }
-
-  function handleSubmitCapture(e: Event) {
-    // mostra mensagem imediatamente
-    console.log(e);
-    // desabilita alert do RD
-    // if (!originalAlertRef.current) {
-    //   originalAlertRef.current = window.alert.bind(window);
-    //   window.alert = (() => {}) as typeof window.alert;
-    // }
-
-    // restaura alert depois de 6s
-    // if (restoreTimerRef.current) window.clearTimeout(restoreTimerRef.current);
-    // restoreTimerRef.current = window.setTimeout(() => {
-    //   restoreAlert();
-    //   restoreTimerRef.current = null;
-    // }, 6000);
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  function onOkClick() {
-    const f = formRef.current;
-    if (f) {
-      try {
-        f.reset();
-        (
-          f.querySelectorAll('input, textarea, select') as NodeListOf<
-            HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-          >
-        ).forEach(el => {
-          if (el.tagName.toLowerCase() === 'input')
-            (el as HTMLInputElement).value = '';
-          if (el.tagName.toLowerCase() === 'textarea')
-            (el as HTMLTextAreaElement).value = '';
-          if (el.tagName.toLowerCase() === 'select')
-            (el as HTMLSelectElement).selectedIndex = 0;
-        });
-      } catch (err) {
-        console.warn('Erro ao resetar o form', err);
-      }
-    }
-
-    restoreAlert();
-    if (restoreTimerRef.current) {
-      window.clearTimeout(restoreTimerRef.current);
-      restoreTimerRef.current = null;
-    }
-  }
+    return () => clearTimeout(retry);
+  }, [formId, token]);
 
   return (
-    <>
-      <div
-        className={styles.contentForm}
-        id="site-c58504a6ec525ccbc058"
-        role="main"
-      ></div>
-    </>
+    <div
+      id={formId}
+      role="main"
+      className={`${styles.contentForm} ${className || ''}`}
+    />
   );
 }

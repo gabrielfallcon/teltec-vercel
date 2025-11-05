@@ -9,9 +9,11 @@ import Link from 'next/link';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
-import { BannerFromAPI } from '@/interfaces/home';
-import clsx from 'clsx';
-import { ContentTag } from '../content';
+// import { BannerFromAPI } from '@/interfaces/home';
+// import clsx from 'clsx';
+// import { ContentTag } from '../content';
+import { BannerCMSTag, BannerPMSTag } from './components';
+import { BannerIATag } from './components/banner-ia';
 
 export interface BannerData {
   imageDesktop: string;
@@ -23,11 +25,54 @@ export interface BannerData {
   position: 'left' | 'center' | 'right';
 }
 
-interface BannerComponentProps {
-  banners: BannerFromAPI[];
-}
+// interface BannerComponentProps {
+//   banners: BannerFromAPI[];
+// }
 
-export default function BannerComponent({ banners }: BannerComponentProps) {
+const mobileImages = [
+  {
+    src: 'assets/svg/CMS-background-mobile.svg',
+    link: '/service/gestao-de-custos-na-nuvem',
+    isTarget: false,
+    contentBanner: <BannerCMSTag />,
+  },
+  {
+    src: 'assets/svg/PMS-background-mobile.svg',
+    link: '/service/infraestrutura-cloud',
+    isTarget: false,
+    contentBanner: <BannerPMSTag />,
+  },
+  {
+    src: 'assets/svg/CMS-background-mobile.svg',
+
+    link: '/service/dados-e-ia',
+    isTarget: true,
+    contentBanner: <BannerIATag />,
+  },
+];
+
+const desktopImages = [
+  {
+    src: 'assets/svg/CMS-background-desktop.svg',
+    link: '/service/gestao-de-custos-na-nuvem',
+    isTarget: false,
+    contentBanner: <BannerCMSTag />,
+  },
+  {
+    src: 'assets/svg/PMS-background-desktop.svg',
+    link: '/service/infraestrutura-cloud',
+    isTarget: false,
+    contentBanner: <BannerPMSTag />,
+  },
+  {
+    src: 'assets/svg/CMS-background-desktop.svg',
+    link: '/service/dados-e-ia',
+    isTarget: true,
+    contentBanner: <BannerIATag />,
+  },
+];
+
+export default function BannerComponent() {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -43,83 +88,50 @@ export default function BannerComponent({ banners }: BannerComponentProps) {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const varPositionCenter: React.CSSProperties = {
-    textAlign: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
-  };
-  const varPositionLeft: React.CSSProperties = {
-    textAlign: 'left',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-  };
-  const varPositionRight: React.CSSProperties = {
-    textAlign: 'right',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-  };
+  // const varPositionCenter: React.CSSProperties = {
+  //   textAlign: 'center',
+  //   alignItems: 'center',
+  //   justifyContent: 'center',
+  // };
+  // const varPositionLeft: React.CSSProperties = {
+  //   textAlign: 'left',
+  //   alignItems: 'center',
+  //   justifyContent: 'flex-start',
+  // };
+  // const varPositionRight: React.CSSProperties = {
+  //   textAlign: 'right',
+  //   alignItems: 'center',
+  //   justifyContent: 'flex-end',
+  // };
+
+  const images = isMobile ? mobileImages : desktopImages;
 
   return (
     <div className={styles.bannerWrapper}>
       <Swiper
         modules={[Navigation, Autoplay]}
         loop
-        autoplay={{ delay: 5000 }}
+        // autoplay={{ delay: 4000 }}
         onSwiper={swiper => (swiperRef.current = swiper)}
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
       >
-        {banners.map((banner, idx) => {
-          const backgroundImage = isMobile
-            ? banner.imageMobile.url
-            : banner.imageDesktop.url;
-
-          console.log(banner.position, 'inspoec');
-
-          const fontSize = banner.fontSize || 48;
-
-          const positionCurrent =
-            banner.position === 'center'
-              ? varPositionCenter
-              : banner.position === 'left'
-              ? varPositionLeft
-              : banner.position === 'rigth'
-              ? varPositionRight
-              : varPositionLeft;
-
-          return (
-            <SwiperSlide key={idx}>
-              <div
-                className={styles.backgroundBanner}
-                style={{
-                  backgroundImage: `url(${backgroundImage})`,
-                }}
+        {images.map((image, idx) => (
+          <SwiperSlide key={idx}>
+            <div
+              className={styles.backgroundBanner}
+              style={{ backgroundImage: `url(${image.src})` }}
+            >
+              <Link
+                href={image.link}
+                target={image.isTarget ? '_blank' : undefined}
+                rel="noopener noreferrer"
               >
-                <ContentTag>
-                  <div
-                    className={clsx(styles.bannerContent)}
-                    style={{ ...positionCurrent, color: banner.textColor }}
-                  >
-                    <div>
-                      <h2 style={{ fontSize: fontSize }}>{banner.title}</h2>
-
-                      {banner.buttonName && banner.buttonPath && (
-                        <Link href={banner.buttonPath}>
-                          <button
-                            className={styles.bannerButton}
-                            style={{ color: banner.textColor }}
-                          >
-                            {banner.buttonName}
-                          </button>
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                </ContentTag>
-              </div>
-            </SwiperSlide>
-          );
-        })}
+                {image.contentBanner}
+              </Link>
+            </div>
+          </SwiperSlide>
+        ))}
       </Swiper>
 
       <div className={styles.controls}>
@@ -135,7 +147,7 @@ export default function BannerComponent({ banners }: BannerComponentProps) {
           <div className={styles.pagination}>
             <span>
               {String(activeIndex + 1).padStart(2, '0')} de{' '}
-              {String(banners.length).padStart(2, '0')}
+              {String(images.length).padStart(2, '0')}
             </span>
           </div>
         </div>
