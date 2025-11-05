@@ -1,56 +1,22 @@
 'use client';
 
-import { BannerStaticTag, ButtonTag, ContentTag } from '@/components';
+import {
+  BannerStaticTag,
+  ButtonTag,
+  ContentTag,
+  RDStationFormTag,
+} from '@/components';
 import styles from './contact.module.scss';
 import Link from 'next/link';
-import Script from 'next/script';
-import { useEffect } from 'react';
 
 function ContactComponent() {
-  useEffect(() => {
-    const initForm = () => {
-      if (window.RDStationForms) {
-        new window.RDStationForms(
-          'formulario-contato-867fec0d8c9224278a10',
-          'null'
-        ).createForm();
-      }
-    };
-
-    // Caso o script já esteja disponível
-    if (window.RDStationForms) {
-      initForm();
-    } else {
-      // Garante que o evento rode após carregar o script
-      window.addEventListener('rdstationFormReady', initForm);
-    }
-
-    // Cleanup
-    return () => {
-      window.removeEventListener('rdformsubmit', () => {});
-      window.removeEventListener('rdstationFormReady', initForm);
-    };
-  }, []);
   return (
     <>
-      {/* Scripts do RD Station */}
-      <Script
-        src="https://d335luupugsy2.cloudfront.net/js/rdstation-forms/stable/rdstation-forms.min.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          // Garante que o RDStationForms só rode depois do script carregar
-          new window.RDStationForms(
-            'formulario-contato-867fec0d8c9224278a10',
-            'null'
-          ).createForm();
-        }}
-      />
-
       <BannerStaticTag
         backgroundColor="#1947B8"
         title="Fale Conosco"
         content={
-          <div role="main" id="formulario-contato-867fec0d8c9224278a10"></div>
+          <RDStationFormTag formId="formulario-contato-867fec0d8c9224278a10" />
         }
       />
       <ContentTag>

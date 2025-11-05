@@ -9,6 +9,7 @@ import {
 } from './components';
 import { PrefetchRouteTag } from '@/components/prefetch-route';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
+import React from 'react';
 
 interface HomeProps {
   homeList: HomeItemFromAPI;
@@ -42,4 +43,4 @@ function HomeComponent({ homeList, banners }: HomeProps) {
   );
 }
 
-export default HomeComponent;
+export default React.memo(HomeComponent);
