@@ -14,7 +14,6 @@ import styles from './banner.module.scss';
 // import { ContentTag } from '../content';
 import { BannerCMSTag, BannerPMSTag } from './components';
 import { BannerIATag } from './components/banner-ia';
-
 export interface BannerData {
   imageDesktop: string;
   imageMobile: string;
@@ -72,7 +71,7 @@ const desktopImages = [
   },
 ];
 
-export default function BannerComponent() {
+function BannerComponent() {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -155,3 +154,5 @@ export default function BannerComponent() {
     </div>
   );
 }
+
+export default BannerComponent

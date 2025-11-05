@@ -36,9 +36,9 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
           repeat: Infinity,
         }}
       >
-        {shuffledPartners.map(partner => (
+        {shuffledPartners.map((partner, i) => (
           <Link
-            key={partner.id}
+            key={i}
             href={partner.link}
             rel="noopener noreferrer"
             className={styles.partnerCard}
@@ -68,9 +68,9 @@ function PartnerSliderComponent({ partners }: PartnersSliderProps) {
           repeat: Infinity,
         }}
       >
-        {shuffledPartners.map(partner => (
+        {shuffledPartners.map((partner, i) => (
           <Link
-            key={partner.id}
+            key={i}
             href={partner.link}
             rel="noopener noreferrer"
             className={styles.partnerCard}

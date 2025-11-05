@@ -110,6 +110,10 @@
   .menuItemWrapper {
     display: flex;
     flex-direction: column;
+
+    & > button {
+      font-size: 14px !important;
+    }
   }
 
   &:hover .headerSubItems {

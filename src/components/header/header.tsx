@@ -28,7 +28,7 @@ const menuItems = [
         id: '/service/gestao-de-custos-na-nuvem',
         label: 'Gestão de Custos na Nuvem',
       },
-      { id: '/service/infraestrutura-cloud ', label: 'Infraestrutura Cloud' },
+      { id: '/service/infraestrutura-cloud', label: 'Infraestrutura Cloud' },
       {
         id: '/service/seguranca-e-governanca',
         label: 'Segurança e Governança',
@@ -65,6 +65,11 @@ const menuItems = [
     label: 'Parceiros',
     href: '/partner',
     subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
+  },
+  {
+    id: 'contact',
+    label: 'Fale Conosco',
+    href: '/contact',
   },
 ];
 
@@ -106,6 +111,12 @@ function HeaderComponent() {
   }, [pathname]);
 
   const handleClick = (item: (typeof menuItems)[number]) => {
+    // se o item tiver submenu e estiver no mobile, abre o submenu
+    if (isMobile && item.subItems) {
+      setActiveSubMenu(item.id);
+      return;
+    }
+
     if (pathname === '/' && (item.id === 'home' || item.id === 'sobre')) {
       scrollToSection(item.id);
     } else {

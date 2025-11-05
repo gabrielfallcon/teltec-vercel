@@ -25,8 +25,24 @@ const accordionData = [
   {
     title: 'Serviços',
     links: [
-      { label: 'Gestão de Custos na Nuvem', path: '/service/cms' },
-      { label: 'Infraestrutura Cloud', path: '/service/pms' },
+      {
+        label: 'Gestão de Custos na Nuvem',
+        path: '/service/gestao-de-custos-na-nuvem',
+      },
+      { label: 'Infraestrutura Cloud', path: '/service/infraestrutura-cloud' },
+      {
+        label: 'Segurança e Governança',
+        path: '/service/seguranca-e-governanca',
+      },
+      { label: 'Dados e IA', path: '/service/dados-e-ia' },
+      {
+        label: 'Ambiente de Trabalho Moderno',
+        path: '/service/ambiente-de-trabalho-moderno',
+      },
+      {
+        label: 'Inovação de Aplicações',
+        path: '/service/inovacao-de-aplicacoes',
+      },
     ],
   },
   {
