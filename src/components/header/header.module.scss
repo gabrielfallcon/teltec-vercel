@@ -155,6 +155,10 @@
       align-items: center;
       gap: 12px;
 
+      @include respond-to('md') {
+        justify-content: center;
+      }
+
       li a button {
         text-align: left;
       }

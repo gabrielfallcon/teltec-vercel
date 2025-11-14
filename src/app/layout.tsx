@@ -5,19 +5,34 @@ import { LayoutTag } from '@/components/layout';
 import Script from 'next/script';
 import { ServiceProvider } from '@/context/ServiceContext';
 
-export const metadata: Metadata = {
-  title: 'Teltec Data',
-  description: 'Transforme sua gestão em nuvem com segurança',
-  icons: {
-    icon: '/assets/teltec-logo.png',
-  },
-};
-
 const dmSans = DM_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-dm-sans',
 });
+
+export const metadata: Metadata = {
+  title: 'Teltec Data | Soluções em Cloud, Cibersegurança e TI',
+  description: 'Transformações digitais para empresas e instituições',
+  openGraph: {
+    title: 'Teltec Data',
+    description: 'Soluções em Cloud, Cibersegurança e TI',
+    url: 'https://teltecdata.com.br/',
+    siteName: 'Teltec Data',
+    images: [
+      {
+        url: 'https://abundant-diamond-dbc23c137e.media.strapiapp.com/Quem_Somos_f529574d43.jpg', // sua imagem OG
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: 'pt_BR',
+    type: 'website',
+  },
+  icons: {
+    icon: '/icon.png',
+  },
+};
 
 export default function RootLayout({
   children,
