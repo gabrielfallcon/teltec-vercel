@@ -68,6 +68,15 @@
     display: none;
   }
 
+  .bannerBrandingBlue {
+    position: absolute;
+    right: 10%;
+    bottom: 0;
+    width: auto !important;
+    height: auto !important;
+    display: none;
+  }
+
   .form {
     z-index: 500;
     #rd-section-mgl68de7 {
@@ -105,6 +114,9 @@
       align-self: flex-end;
     }
     .bannerBrandingPartner {
+      display: block;
+    }
+    .bannerBrandingBlue {
       display: block;
     }
   }
