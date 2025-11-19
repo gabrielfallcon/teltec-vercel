@@ -1,0 +1,196 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentProccess {
+  width: 100%;
+  padding: 64px 0 64px 16px;
+  margin-top: 64px;
+  background: linear-gradient(180deg, #00afd8 0%, #1947b8 100%);
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+
+    .proccessTitle {
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 100%;
+      color: color(text, tertiary);
+      margin-bottom: 36px;
+    }
+
+    .proccessList {
+      display: flex;
+      gap: 64px;
+      width: 100%;
+      max-width: 90vw;
+      overflow-x: auto;
+      align-self: flex-end;
+      padding-right: 64px;
+
+      .proccessContent {
+        position: relative;
+
+        .proccessItem {
+          width: 100%;
+          max-width: 247px;
+          height: 400px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 24px;
+          text-align: center;
+          padding: 42px 36px;
+          border-radius: 16px;
+          background-color: color(neutrals, white);
+
+          .proccessIcon {
+            width: auto;
+          }
+
+          .proccessSummary {
+            width: 100%;
+            font-weight: 400;
+            font-size: 16px;
+            line-height: 150%;
+            text-align: center;
+            color: color(text, secondary);
+            font-family: DM Sans;
+            font-weight: 400;
+            font-style: Regular;
+            font-size: 16px;
+            line-height: 150%;
+          }
+
+          .proccessInfo {
+            width: 100%;
+            max-width: 175px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: color(pallete, secondary);
+            font-weight: 500;
+            font-style: Medium;
+            font-size: 18px;
+            line-height: 100%;
+            color: color(text, tertiary);
+            padding: 8px 20px;
+          }
+        }
+
+        .proccessArrowCircle {
+          width: 27px;
+          height: 27px;
+          background-color: color(neutrals, white);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: absolute;
+          top: 50%;
+          right: -45px;
+          transform: translateY(-50%);
+        }
+      }
+
+      @include respond-to('md') {
+        max-width: unset;
+        overflow-x: unset;
+        align-self: unset;
+      }
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+    margin-top: 100px;
+  }
+}
+
+.contentTeltecValues {
+  width: 100%;
+  padding: 0 16px;
+  margin: 64px 0;
+
+  & > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-direction: column;
+
+    .itemValue {
+      width: 100%;
+      max-width: 370px;
+      height: auto;
+      padding: 32px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border-radius: 16px;
+      background-color: color(neutrals, white);
+      transition: 150ms linear;
+      cursor: pointer;
+
+      &:hover {
+        background-color: color(pallete, secondary);
+
+        .valuesIcon {
+          background-color: color(neutrals, white);
+
+          & > svg path {
+            fill: color(pallete, secondary);
+          }
+        }
+
+        .valuesTitle,
+        .valuesDesc {
+          color: color(text, tertiary);
+        }
+      }
+
+      .valuesIcon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background-color: color(pallete, secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+      }
+
+      .valuesTitle {
+        font-weight: 600;
+        font-size: 24px;
+        line-height: 150%;
+        color: color(text, primary);
+        margin-bottom: 24px;
+      }
+
+      .valuesDesc {
+        font-size: 18px;
+        line-height: 150%;
+        letter-spacing: 0px;
+        color: color(text, secondary);
+      }
+
+      @include respond-to('md') {
+        height: 579px;
+      }
+    }
+
+    @include respond-to('md') {
+      padding: 100px 16px;
+      margin: 100px 0;
+      flex-direction: row;
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 0 16px;
+    margin: 100px 0;
+  }
+}

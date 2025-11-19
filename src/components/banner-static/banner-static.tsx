@@ -8,9 +8,19 @@ interface IBannerStaticProps {
   description?: string;
   content?: React.ReactNode;
   backgroundColor: string;
+  colorTitle?: string;
+  colorDescription?: string;
+  grafismType?: 'blue' | 'default';
 }
 
 function BannerStaticComponent({ ...props }: IBannerStaticProps) {
+  const styleTitle = {
+    color: props.colorTitle,
+  };
+  const styleDesc = {
+    color: props.colorDescription,
+  };
+
   return (
     <section
       style={{ backgroundColor: props.backgroundColor }}
@@ -56,19 +66,34 @@ function BannerStaticComponent({ ...props }: IBannerStaticProps) {
             </div>
           </div>
         )}
-        <h1 className={styles.title}>{props.title}</h1>
+        <h1 className={styles.title} style={styleTitle}>
+          {props.title}
+        </h1>
         {props.description && (
-          <p className={styles.description}>{props.description}</p>
+          <p className={styles.description} style={styleDesc}>
+            {props.description}
+          </p>
         )}
       </div>
       {props.content && <div className={styles.form}>{props.content}</div>}
-      <Image
-        alt="branding"
-        src="/assets/png/branding-partner.png"
-        height={606}
-        width={788}
-        className={styles.bannerBrandingPartner}
-      />
+
+      {props.grafismType === 'blue' ? (
+        <Image
+          alt="branding"
+          src="/assets/png/grafism-teltec-blue.png"
+          height={545}
+          width={687}
+          className={styles.bannerBrandingBlue}
+        />
+      ) : (
+        <Image
+          alt="branding"
+          src="/assets/png/branding-partner.png"
+          height={606}
+          width={788}
+          className={styles.bannerBrandingPartner}
+        />
+      )}
     </section>
   );
 }
