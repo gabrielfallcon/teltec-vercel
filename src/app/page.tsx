@@ -1,6 +1,6 @@
 import { BannerFromAPI } from '@/interfaces/home';
 import { HomeTag } from '@/presentation/home';
-import { fetchBannersHome, fetchHome } from '@/services/strapi';
+import { fetchBannersHome } from '@/services/strapi';
 
 export const metadata = {
   title: 'Teltec Data',
@@ -16,8 +16,8 @@ export const metadata = {
 };
 
 export default async function Home() {
-  const homeList = await fetchHome();
+  // const homeList = await fetchHome();
   const bannerHome: BannerFromAPI[] = await fetchBannersHome();
 
-  return <HomeTag homeList={homeList} banners={bannerHome} />;
+  return <HomeTag banners={bannerHome} />;
 }

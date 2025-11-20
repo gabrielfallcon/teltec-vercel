@@ -1,70 +1,290 @@
 @use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
 
+// .sessionWhoWeAre {
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   gap: 40px;
+//   padding-bottom: 64px;
+//   padding-top: 100px;
+//   flex-direction: column;
+//   overflow: hidden;
+
+//   .imgWhoWeAre {
+//     width: 100% !important;
+//     max-width: 671px;
+//     height: auto !important;
+//     border-bottom-left-radius: 64px;
+//     border-bottom-right-radius: 64px;
+
+//     @include respond-to('md') {
+//       border-top-right-radius: 64px;
+//       border-bottom-left-radius: 0;
+//     }
+//   }
+
+//   &__content {
+//     width: 100%;
+//     max-width: 542px;
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     padding: 0 16px;
+
+//     & > span {
+//       margin-bottom: 8px;
+//     }
+//     & > h2 {
+//       font-family: DM Sans;
+//       font-weight: 400;
+//       font-size: 24px;
+//       line-height: 150%;
+//       letter-spacing: 0px;
+//       color: color(text, primary);
+//       margin-bottom: 24px;
+//     }
+//     p {
+//       font-family: DM Sans;
+//       font-weight: 400;
+//       font-size: 18px;
+//       line-height: 150%;
+//       letter-spacing: 0px;
+//       color: color(text, secondary);
+//     }
+//   }
+
+//   @include respond-to('md') {
+//     flex-direction: row;
+//     padding-bottom: 100px;
+
+//     &__content {
+//       align-items: flex-start;
+//       padding: 0;
+
+//       & > h2 {
+//         font-size: 48px;
+//       }
+//     }
+//   }
+// }
+
 .sessionWhoWeAre {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 40px;
-  padding-bottom: 64px;
-  padding-top: 100px;
-  flex-direction: column;
-  overflow: hidden;
+  margin: 64px 0;
+  padding: 0 16px;
 
-  .imgWhoWeAre {
-    width: 100% !important;
-    max-width: 671px;
-    height: auto !important;
-    border-bottom-left-radius: 64px;
-    border-bottom-right-radius: 64px;
+  & > div {
+    display: flex;
+    flex-direction: column;
+    position: relative;
 
-    @include respond-to('md') {
-      border-top-right-radius: 64px;
-      border-bottom-left-radius: 0;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 500px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: color(pallete, tertiary);
+      opacity: 0.7;
+      filter: blur(400px);
+      border-radius: 50%;
+      z-index: 10;
+      width: 800px;
+      height: 509px;
+
+      @include respond-to('md') {
+        top: 78px;
+      }
     }
   }
 
-  &__content {
-    width: 100%;
-    max-width: 542px;
+  .contentPartOne {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 0 16px;
+
+    @include respond-to('md') {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+  .contentDescription {
+    width: 100%;
+    max-width: 541px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 64px;
 
     & > span {
-      margin-bottom: 8px;
+      align-self: center;
+
+      @include respond-to('md') {
+        align-self: flex-start;
+      }
     }
-    & > h2 {
-      font-family: DM Sans;
-      font-weight: 400;
+
+    h2 {
+      font-weight: 300;
       font-size: 24px;
       line-height: 150%;
-      letter-spacing: 0px;
+      margin: 8px 0 24px;
+      color: color(text, primary);
+
+      strong {
+        font-weight: 700;
+      }
+
+      @include respond-to('md') {
+        font-size: 48px;
+      }
+    }
+
+    p {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 150%;
+      color: color(text, secondary);
+
+      & + p {
+        margin-top: 24px;
+      }
+    }
+
+    @include respond-to('md') {
+      text-align: left;
+      margin-bottom: 0;
+    }
+  }
+
+  .listBusinessResult {
+    width: 100%;
+    max-width: 536px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    .itemBusiness {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+
+      .boxText {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        span {
+          color: color(text, primary);
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 140%;
+          text-transform: uppercase;
+        }
+
+        h4 {
+          color: color(pallete, secondary);
+          font-weight: 500;
+          font-size: 35px;
+          line-height: 140%;
+          margin-bottom: 12px;
+        }
+        p {
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 150%;
+          color: color(text, secondary);
+        }
+      }
+    }
+  }
+
+  .contentValues {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 64px;
+    align-items: center;
+
+    p.info {
+      width: 100%;
+      max-width: 886px;
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 120%;
+      text-align: center;
       color: color(text, primary);
       margin-bottom: 24px;
+
+      @include respond-to('md') {
+        font-size: 30px;
+        margin-bottom: 32px;
+      }
     }
-    p {
-      font-family: DM Sans;
-      font-weight: 400;
-      font-size: 18px;
-      line-height: 150%;
-      letter-spacing: 0px;
-      color: color(text, secondary);
+
+    h3.subtitle {
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 100%;
+      text-align: center;
+      color: color(text, primary);
+      margin-bottom: 24px;
+
+      @include respond-to('md') {
+        font-size: 32px;
+        margin-bottom: 32px;
+      }
+    }
+
+    .listValues {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      .valueItem {
+        width: 100%;
+        max-width: 340px;
+        padding: 32px;
+        border-radius: 32px;
+        background-color: color(neutrals, gray-100);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        span {
+          font-weight: 600;
+          font-size: 24px;
+          line-height: 150%;
+          color: color(text, primary);
+          margin-bottom: 8px;
+        }
+
+        p {
+          font-weight: 400;
+          font-size: 18px;
+          line-height: 150%;
+          color: color(text, secondary);
+        }
+
+        @include respond-to('md') {
+          height: 423px;
+          max-width: 268px;
+          flex-wrap: wrap;
+        }
+      }
+
+      @include respond-to('md') {
+        flex-direction: row;
+      }
+    }
+
+    @include respond-to('md') {
+      margin-top: 100px;
     }
   }
 
   @include respond-to('md') {
-    flex-direction: row;
-    padding-bottom: 100px;
-
-    &__content {
-      align-items: flex-start;
-      padding: 0;
-
-      & > h2 {
-        font-size: 48px;
-      }
-    }
+    padding: 0;
+    margin: 100px 0;
   }
 }
