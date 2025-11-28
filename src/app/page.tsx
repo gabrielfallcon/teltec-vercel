@@ -1,4 +1,4 @@
-import { BannerFromAPI } from '@/interfaces/home';
+import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import { HomeTag } from '@/presentation/home';
 import { fetchBannersHome } from '@/services/strapi';
 
@@ -15,9 +15,24 @@ export const metadata = {
   },
 };
 
+const listPaths: ClientProps[] = [
+  { path: '/assets/png/logo-alpargatas.png' },
+  { path: '/assets/png/logo-nstech.png' },
+  { path: '/assets/png/logo-piracanjuba.png' },
+  { path: '/assets/png/logo-gruposoma.png' },
+  { path: '/assets/png/logo-graodireto.png' },
+  { path: '/assets/png/logo-honda.png' },
+  { path: '/assets/png/logo-govbr.png' },
+  { path: '/assets/png/logo-insper.png' },
+  { path: '/assets/png/logo-intelbras.png' },
+  { path: '/assets/png/logo-restoque.png' },
+  { path: '/assets/png/logo-totvs.png' },
+  { path: '/assets/png/logo-vale.png' },
+];
+
 export default async function Home() {
   // const homeList = await fetchHome();
   const bannerHome: BannerFromAPI[] = await fetchBannersHome();
 
-  return <HomeTag banners={bannerHome} />;
+  return <HomeTag banners={bannerHome} clientList={listPaths} />;
 }

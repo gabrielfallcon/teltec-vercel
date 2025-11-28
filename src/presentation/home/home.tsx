@@ -1,21 +1,21 @@
 import styles from './home.module.scss';
 import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
 import {
-  ButtonWhatsappTag,
   SessionBlogTag,
+  SessionClientsTag,
   SessionServiceTag,
   SessionWhoWeAreTag,
 } from './components';
 import { PrefetchRouteTag } from '@/components/prefetch-route';
-import { BannerFromAPI } from '@/interfaces/home';
+import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import React from 'react';
 
 interface HomeProps {
-  // homeList: HomeItemFromAPI;
+  clientList: ClientProps[];
   banners: BannerFromAPI[];
 }
 
-function HomeComponent({ banners }: HomeProps) {
+function HomeComponent({ banners, clientList }: HomeProps) {
   console.log(banners);
   return (
     <div className={styles.home}>
@@ -29,12 +29,10 @@ function HomeComponent({ banners }: HomeProps) {
 
       <SessionWhoWeAreTag />
 
-      {/* <SessionClientsTag clientList={homeList.clientes} /> */}
+      <SessionClientsTag clientList={clientList} />
 
       <SessionBlogTag />
       <NewsletterTag />
-
-      <ButtonWhatsappTag />
     </div>
   );
 }

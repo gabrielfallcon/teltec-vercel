@@ -4,7 +4,7 @@
 .bannerWrapper {
   position: relative;
   width: 100%;
-  max-width: 98vw;
+  max-width: 100vw;
   margin: 0 auto;
   overflow: hidden;
   display: flex;
@@ -15,14 +15,13 @@
 .swiper {
   width: 100%;
   box-sizing: border-box;
-  border-radius: 20px;
   position: relative;
 }
 
 .backgroundBanner {
   width: 100%;
   height: calc(100vh - 200px);
-  background-color: black;
+  background-color: white;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -46,40 +45,47 @@
   object-fit: cover;
 }
 
-.controls {
+.contentBanner {
   width: 100%;
-
-  .controlsContent {
-    width: 100%;
-    max-width: 1140px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  max-width: 1140px;
+  padding: 0 48px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
 }
 
-.navButtons {
+.contentArrow {
+  width: 100%;
+  max-width: 1140px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
   display: flex;
-  gap: 12px;
+}
 
-  button {
-    width: 48px;
-    height: 48px;
-    background: transparent;
-    border: 1px solid color(border, default);
-    border-radius: 100%;
-    cursor: pointer;
-    transition: background 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.arrow {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border-radius: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    svg {
-      width: 16px;
-      height: 16px;
-    }
-  }
+.arrowPrev {
+  left: 0;
+}
+
+.arrowNext {
+  right: 0;
 }
 
 .pagination {
@@ -130,21 +136,55 @@
   }
 }
 
-/* Alinhamentos dinâmicos */
-.positionLeft {
-  text-align: left;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-
-.positionCenter {
-  text-align: center;
+/* Progress bars container */
+.progressBarsWrapper {
+  width: 100%;
+  max-width: 1140px;
+  display: none;
+  gap: 12px; /* espaço entre barras */
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 50px;
+  transform: translateX(-50%);
+
+  @include respond-to('md') {
+    display: flex;
+  }
 }
 
-.positionRight {
-  text-align: right;
-  align-items: flex-end;
-  justify-content: flex-end;
+.contentProgress {
+  width: 275px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* cada item (barra externa) */
+.progressBarItem {
+  width: 275px; /* largura fixa pedida */
+  height: 4px; /* altura pedida */
+  background: rgba(255, 255, 255, 0.18); /* cor do "vazio" */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* barra interna que preenche (anima via JS) */
+.progressBarFill {
+  height: 100%;
+  background: color(background, primary); /* cor do preenchimento */
+  width: 0%;
+  transition: width 0.05s linear; /* smooth */
+}
+
+.paginationNumber {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 11px;
+  line-height: 140%;
+
+  color: color(text, tertiary);
 }

@@ -89,7 +89,8 @@
       filter: blur(400px);
       border-radius: 50%;
       z-index: 10;
-      width: 800px;
+      width: 100%;
+      max-width: 800px;
       height: 509px;
 
       @include respond-to('md') {
@@ -238,6 +239,7 @@
 
     .listValues {
       display: flex;
+      justify-content: center;
       flex-direction: column;
       gap: 24px;
 
@@ -261,20 +263,20 @@
 
         p {
           font-weight: 400;
-          font-size: 18px;
+          font-size: 16px;
           line-height: 150%;
           color: color(text, secondary);
         }
 
         @include respond-to('md') {
           height: 423px;
-          max-width: 268px;
-          flex-wrap: wrap;
+          max-width: 250px;
         }
       }
 
       @include respond-to('md') {
         flex-direction: row;
+        flex-wrap: wrap;
       }
     }
 
@@ -284,7 +286,6 @@
   }
 
   @include respond-to('md') {
-    padding: 0;
     margin: 100px 0;
   }
 }

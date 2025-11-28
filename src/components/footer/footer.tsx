@@ -18,7 +18,7 @@ const accordionData = [
     title: 'Teltec Data',
     links: [
       { label: 'Início', sectionId: 'home' },
-      { label: 'Quem somos', sectionId: 'sobre' },
+      { label: 'Quem somos', path: '/about' },
       { label: 'Fale conosco', path: '/contact' },
     ],
   },

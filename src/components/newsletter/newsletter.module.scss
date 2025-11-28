@@ -20,6 +20,10 @@
       justify-content: center;
       text-align: center;
 
+      @include respond-to('md') {
+        margin-top: 40px;
+      }
+
       & > span {
         align-self: center;
         text-align: center;

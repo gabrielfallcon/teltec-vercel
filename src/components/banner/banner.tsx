@@ -3,8 +3,8 @@
 import { useRef, useState, useEffect } from 'react';
 import type { Swiper as SwiperClass } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Autoplay } from 'swiper/modules';
-import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { Navigation, Autoplay, Pagination } from 'swiper/modules';
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import Link from 'next/link';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -14,6 +14,7 @@ import styles from './banner.module.scss';
 // import { ContentTag } from '../content';
 import { BannerCMSTag, BannerPMSTag } from './components';
 import { BannerIATag } from './components/banner-ia';
+import clsx from 'clsx';
 export interface BannerData {
   imageDesktop: string;
   imageMobile: string;
@@ -30,41 +31,41 @@ export interface BannerData {
 
 const mobileImages = [
   {
-    src: 'assets/svg/CMS-background-mobile.svg',
+    src: 'assets/banners/banner-01-mobile.png',
     link: '/service/gestao-de-custos-na-nuvem',
     isTarget: false,
     contentBanner: <BannerCMSTag />,
   },
   {
-    src: 'assets/svg/PMS-background-mobile.svg',
+    src: 'assets/banners/banner-01-mobile.png',
     link: '/service/infraestrutura-cloud',
     isTarget: false,
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/svg/CMS-background-mobile.svg',
+    src: 'assets/banners/banner-03-mobile.png',
 
     link: '/service/dados-e-ia',
-    isTarget: true,
+    isTarget: false,
     contentBanner: <BannerIATag />,
   },
 ];
 
 const desktopImages = [
   {
-    src: 'assets/svg/CMS-background-desktop.svg',
+    src: 'assets/banners/banner-01.png',
     link: '/service/gestao-de-custos-na-nuvem',
     isTarget: false,
     contentBanner: <BannerCMSTag />,
   },
   {
-    src: 'assets/svg/PMS-background-desktop.svg',
+    src: 'assets/banners/banner-02.png',
     link: '/service/infraestrutura-cloud',
     isTarget: false,
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/svg/CMS-background-desktop.svg',
+    src: 'assets/banners/banner-03.png',
     link: '/service/dados-e-ia',
     isTarget: true,
     contentBanner: <BannerIATag />,
@@ -75,6 +76,64 @@ function BannerComponent() {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
+  const images = isMobile ? mobileImages : desktopImages;
+
+  const [progressBars, setProgressBars] = useState<number[]>(() =>
+    images.map(() => 0)
+  );
+  const autoplayDelay = 4000; // ms - mantenha o mesmo do Swiper autoplay
+  // controle de intervalos por índice para limpar depois
+  const progressIntervals = useRef<Record<number, number | null>>({});
+
+  // último índice conhecido para detectar loop reset
+  const lastIndexRef = useRef<number>(0);
+
+  // função que inicia a animação de um índice
+  const startProgressFor = (index: number) => {
+    // limpa intervalo antigo se existir
+    if (progressIntervals.current[index]) {
+      window.clearInterval(progressIntervals.current[index]!);
+      progressIntervals.current[index] = null;
+    }
+
+    // garante que o progress do index comece em 0 antes de encher
+    setProgressBars(prev => {
+      const next = [...prev];
+      next[index] = 0;
+      return next;
+    });
+
+    const stepMs = 50; // atualização suave (ms)
+    const increment = (stepMs / autoplayDelay) * 100;
+
+    progressIntervals.current[index] = window.setInterval(() => {
+      setProgressBars(prev => {
+        const next = [...prev];
+        next[index] = Math.min(100, prev[index] + increment);
+        return next;
+      });
+    }, stepMs);
+  };
+
+  // função para marcar todos anteriores como completos (100%)
+  const markPreviousAsComplete = (active: number) => {
+    setProgressBars(prev => {
+      const next = prev.map((v, i) => {
+        if (i < active) return 100;
+        if (i === active) return 0; // ativo começa de 0
+        return 0; // futuros = 0
+      });
+      return next;
+    });
+  };
+
+  // função para limpar todos intervalos
+  const clearAllIntervals = () => {
+    Object.values(progressIntervals.current).forEach(val => {
+      if (val) window.clearInterval(val);
+    });
+    progressIntervals.current = {};
+  };
 
   // Detecta se é mobile
   const checkMobile = () => {
@@ -86,6 +145,36 @@ function BannerComponent() {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // efeito que reage à mudança de activeIndex (swiper.realIndex)
+  useEffect(() => {
+    const newIndex = activeIndex;
+    const lastIndex = lastIndexRef.current;
+    const total = images.length;
+
+    // detectar loop reset (ex: last -> 0)
+    const isLoopReset = lastIndex === total - 1 && newIndex === 0;
+
+    if (isLoopReset) {
+      // zera todas as barras e reinicia o progresso do index 0
+      clearAllIntervals();
+      setProgressBars(() => images.map(() => 0));
+      startProgressFor(0);
+    } else {
+      // caso normal: marcar anteriores como completas, futuros como 0, iniciar animação do ativo
+      clearAllIntervals();
+      markPreviousAsComplete(newIndex);
+      startProgressFor(newIndex);
+    }
+
+    lastIndexRef.current = newIndex;
+
+    // cleanup quando o componente desmonta
+    return () => {
+      clearAllIntervals();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIndex, images.length]); // re-executa se activeIndex mudar ou se número de slides mudar
 
   // const varPositionCenter: React.CSSProperties = {
   //   textAlign: 'center',
@@ -102,15 +191,12 @@ function BannerComponent() {
   //   alignItems: 'center',
   //   justifyContent: 'flex-end',
   // };
-
-  const images = isMobile ? mobileImages : desktopImages;
-
   return (
     <div className={styles.bannerWrapper}>
       <Swiper
-        modules={[Navigation, Autoplay]}
+        modules={[Navigation, Autoplay, Pagination]}
         loop
-        // autoplay={{ delay: 4000 }}
+        autoplay={{ delay: 4000 }}
         onSwiper={swiper => (swiperRef.current = swiper)}
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
@@ -126,33 +212,46 @@ function BannerComponent() {
                 target={image.isTarget ? '_blank' : undefined}
                 rel="noopener noreferrer"
               >
-                {image.contentBanner}
+                <div className={styles.contentBanner}>
+                  {image.contentBanner}
+                </div>
               </Link>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
 
-      <div className={styles.controls}>
-        <div className={styles.controlsContent}>
-          <div className={styles.navButtons}>
-            <button onClick={() => swiperRef.current?.slidePrev()}>
-              <FiArrowLeft color="#121212" size={20} />
-            </button>
-            <button onClick={() => swiperRef.current?.slideNext()}>
-              <FiArrowRight color="#121212" size={20} />
-            </button>
+      <div className={styles.contentArrow}>
+        <button
+          className={clsx(styles.arrow, styles.arrowPrev)}
+          onClick={() => swiperRef.current?.slidePrev()}
+        >
+          <FiChevronLeft color="#fafafa" size={32} />
+        </button>
+        <button
+          className={clsx(styles.arrow, styles.arrowNext)}
+          onClick={() => swiperRef.current?.slideNext()}
+        >
+          <FiChevronRight color="#fafafa" size={32} />
+        </button>
+      </div>
+
+      {/* Progress bars (uma por slide) */}
+      <div className={styles.progressBarsWrapper}>
+        {images.map((_, idx) => (
+          <div key={idx} className={styles.contentProgress}>
+            <div className={styles.progressBarItem}>
+              <div
+                className={styles.progressBarFill}
+                style={{ width: `${progressBars[idx] ?? 0}%` }}
+              />
+            </div>
+            <span className={styles.paginationNumber}>0{idx + 1}.</span>
           </div>
-          <div className={styles.pagination}>
-            <span>
-              {String(activeIndex + 1).padStart(2, '0')} de{' '}
-              {String(images.length).padStart(2, '0')}
-            </span>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
 }
 
-export default BannerComponent
+export default BannerComponent;

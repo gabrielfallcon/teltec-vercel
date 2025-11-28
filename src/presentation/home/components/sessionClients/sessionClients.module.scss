@@ -1,58 +1,43 @@
 @use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
 
-.numberCount {
-  font-weight: 500;
-  font-size: 40px;
-  line-height: 140%;
-  letter-spacing: 0px;
-  color: color(pallete, secondary);
-  margin-bottom: 8px;
-}
 .sessionClients {
   width: 100%;
   margin-bottom: 100px;
   position: relative;
+  background-color: color(neutrals, white);
+  padding: 50px 16px;
 
-  .clientsContent {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  h2 {
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 23.1px;
+    line-height: 17.32px;
+    text-align: center;
+    color: color(text, secondary);
+    margin-bottom: 50px;
+
+    @include respond-to('md') {
+      font-size: 24px;
+    }
   }
 
-  .sessionClientItem {
+  .clientsContent {
     width: 100%;
-    max-width: 460px;
+    max-width: calc(100vw - 16px);
+    overflow: scroll;
     display: flex;
-    flex-direction: column;
-    background-color: color(background, primary) !important;
     align-items: center;
-    text-align: center;
+    justify-content: flex-start;
+    gap: 24px;
 
-    span {
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 140%;
-      letter-spacing: 0px;
-      color: color(text, primary);
-      text-transform: uppercase;
-      margin-bottom: 8px;
+    &::-webkit-scrollbar {
+      display: none;
     }
 
-    p {
-      width: 100%;
-      max-width: 343px;
-      font-weight: 400;
-      font-size: 16px;
-      line-height: 150%;
-      letter-spacing: 0px;
-      color: color(text, secondary);
-      margin-bottom: 40px;
-    }
-
-    & > img {
-      width: 100% !important;
-      height: auto !important;
+    img {
+      width: auto;
+      max-width: 182px;
     }
   }
 
@@ -79,13 +64,6 @@
   }
 
   @include respond-to('md') {
-    .clientsContent {
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 48px;
-      flex-direction: unset;
-    }
-
     .sessionClientItem {
       &:nth-child(1) {
         transform: translateX(98px);

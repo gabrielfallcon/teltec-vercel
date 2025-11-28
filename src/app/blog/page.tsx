@@ -1,7 +1,7 @@
 import { BlogTag } from '@/presentation';
 import { fetchPosts } from '@/services/strapi';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function Blog() {
   const posts = await fetchPosts();

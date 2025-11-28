@@ -81,3 +81,26 @@ button {
   background-color: #f4f4f4 !important;
   border: none !important;
 }
+
+#rd-column-mihle2td > div {
+  background-color: #13294b !important;
+}
+
+/* Alinhamentos dinâmicos */
+.positionLeft {
+  text-align: left;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.positionCenter {
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
+
+.positionRight {
+  text-align: right;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
