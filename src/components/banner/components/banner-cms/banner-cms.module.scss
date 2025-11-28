@@ -6,11 +6,15 @@
   display: flex;
   padding: 100px 32px;
   flex-direction: column;
-  gap: 60px;
+  gap: 32px;
+  align-items: flex-end;
 
-  @include respond-to('md') {
-    padding: 100px;
-    gap: 150px;
+  & > span {
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 110%;
+    letter-spacing: 0%;
+    color: #ffffff;
   }
 
   & > h1 {
@@ -22,14 +26,29 @@
 
     @include respond-to('md') {
       width: 100%;
-      max-width: 761px;
-      font-size: 59px;
+      max-width: 420px;
+    }
+  }
+
+  .contentBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .contentIcon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
     }
   }
 
   .buttonBannerCMS {
     width: 100%;
-    max-width: 280px;
+    max-width: 100px;
     padding: 0 16px;
     height: 40px;
     border-radius: 12px;
@@ -39,10 +58,9 @@
     gap: 8px;
     background-color: color(pallete, tertiary);
     align-self: center;
+    color: #ffffff;
 
     @include respond-to('md') {
-      max-width: 400px;
-      height: 60px;
       align-self: flex-start;
       padding: 0 22px;
     }

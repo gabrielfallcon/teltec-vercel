@@ -6,12 +6,14 @@
   display: flex;
   padding: 100px 32px;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 60px;
+  gap: 32px;
 
-  @include respond-to('md') {
-    padding: 100px;
-    gap: 120px;
+  & > span {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 110%;
+    letter-spacing: 0%;
+    color: color(pallete, tertiary);
   }
 
   & > h1 {
@@ -20,7 +22,7 @@
     line-height: 130%;
     letter-spacing: 0%;
     color: #ffffff;
-    text-align: right;
+    text-align: left;
 
     .imgPMS {
       height: auto !important;
@@ -33,14 +35,29 @@
 
     @include respond-to('md') {
       width: 100%;
-      max-width: 761px;
-      font-size: 59px;
+      max-width: 480px;
     }
   }
 
-  .buttonBannerPMS {
+  .contentBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .contentIcon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+    }
+  }
+
+  .buttonBannerCMS {
     width: 100%;
-    max-width: 280px;
+    max-width: 100px;
     padding: 0 16px;
     height: 40px;
     border-radius: 12px;
@@ -48,12 +65,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: color(pallete, primary);
+    background-color: color(pallete, tertiary);
+    align-self: center;
+    color: #ffffff;
 
     @include respond-to('md') {
-      max-width: 400px;
-      height: 60px;
-      padding: 0 32px;
+      align-self: flex-start;
+      padding: 0 22px;
     }
 
     span {

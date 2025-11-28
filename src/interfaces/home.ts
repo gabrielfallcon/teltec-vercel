@@ -5,12 +5,8 @@ export interface BannerProps {
 }
 
 export interface ClientProps {
-  titulo: string;
-  numeros: number;
-  info: string;
   path: string;
 }
-
 export interface HomeItemFromAPI {
   id: number;
   documentId: string;

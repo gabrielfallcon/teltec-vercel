@@ -18,7 +18,7 @@ import Link from 'next/link';
 
 const menuItems = [
   { id: 'home', label: 'Início', href: '/' },
-  { id: 'sobre', label: 'Quem somos', href: '/' },
+  { id: 'sobre', label: 'Quem somos', href: '/about' },
   {
     id: 'servicos',
     label: 'Serviços',
@@ -117,7 +117,7 @@ function HeaderComponent() {
       return;
     }
 
-    if (pathname === '/' && (item.id === 'home' || item.id === 'sobre')) {
+    if (pathname === '/' && item.id === 'home') {
       scrollToSection(item.id);
     } else {
       window.location.href = item.href || '/';

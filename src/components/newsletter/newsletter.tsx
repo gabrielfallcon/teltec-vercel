@@ -2,8 +2,8 @@
 import Image from 'next/image';
 import { ContentTag } from '../content';
 import { Tag } from '../tag';
-import { NewsletterFormTag } from './components';
 import styles from './newsletter.module.scss';
+import { RDStationFormTag } from '../rdStationForm';
 
 function NewsletterComponent() {
   return (
@@ -18,7 +18,7 @@ function NewsletterComponent() {
             </h2>
           </div>
 
-          <NewsletterFormTag />
+          <RDStationFormTag formId="newsletter-340609437581d7b505af" />
         </div>
       </ContentTag>
 
