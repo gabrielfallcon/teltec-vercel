@@ -8,7 +8,8 @@ import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 
 export async function fetchPosts(): Promise<Post[]> {
   const res = await fetch(
-    `https://abundant-diamond-dbc23c137e.strapiapp.com/api/posts?populate[author][populate]=photo&populate=topic`,
+    `https://abundant-diamond-dbc23c137e.strapiapp.com/api/posts?populate[author][populate]=photo&populate=topic&pagination[page]=1&pagination[pageSize]=100&sort=createdAt:desc`,
+    // `https://abundant-diamond-dbc23c137e.strapiapp.com/api/posts?populate[author][populate]=photo&populate=topic`,
     {
       next: { revalidate: 60 }, // ISR de 60s
       headers: {
