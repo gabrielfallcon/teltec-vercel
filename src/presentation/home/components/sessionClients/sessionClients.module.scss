@@ -95,3 +95,34 @@
     }
   }
 }
+
+.marqueeWrapper {
+  width: 100%;
+  overflow: hidden; // esconde a parte fora da tela
+  position: relative;
+}
+
+.marqueeContent {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.marqueeContent img {
+  width: auto;
+  max-width: 182px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Animação do efeito marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

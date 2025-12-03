@@ -1,5 +1,5 @@
 import { PartnerDetailTag } from '@/presentation';
-import { fetchPartners } from '@/services/strapi';
+import { getPartners } from '@/services/strapi';
 
 export default async function PartnerPage({
   params,
@@ -8,7 +8,7 @@ export default async function PartnerPage({
 }) {
   const { id } = await params;
 
-  const partners = await fetchPartners();
+  const partners = await getPartners();
 
   return <PartnerDetailTag partnerName={id} partners={partners} />;
 }

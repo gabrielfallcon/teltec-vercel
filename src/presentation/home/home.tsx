@@ -9,13 +9,15 @@ import {
 import { PrefetchRouteTag } from '@/components/prefetch-route';
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import React from 'react';
+import { Post } from '@/interfaces/post';
 
 interface HomeProps {
   clientList: ClientProps[];
   banners: BannerFromAPI[];
+  listPosts: Post[];
 }
 
-function HomeComponent({ banners, clientList }: HomeProps) {
+function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
   console.log(banners);
   return (
     <div className={styles.home}>
@@ -31,7 +33,7 @@ function HomeComponent({ banners, clientList }: HomeProps) {
 
       <SessionClientsTag clientList={clientList} />
 
-      <SessionBlogTag />
+      <SessionBlogTag listPosts={listPosts} />
       <NewsletterTag />
     </div>
   );

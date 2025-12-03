@@ -1,5 +1,5 @@
 import { ServiceDetailTag } from '@/presentation';
-import { fetchServices } from '@/services/strapi';
+import { getServices } from '@/services/strapi';
 import { TypeService } from '@/interfaces/service';
 
 export default async function Page({
@@ -9,7 +9,7 @@ export default async function Page({
 }) {
   const { id } = await params;
 
-  const services = await fetchServices();
+  const services = await getServices();
 
   return <ServiceDetailTag serviceList={services} id={id as TypeService} />;
 }

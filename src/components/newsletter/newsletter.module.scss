@@ -18,7 +18,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      text-align: center;
+      text-align: left;
 
       @include respond-to('md') {
         margin-top: 40px;
@@ -54,6 +54,11 @@
             height: 4px;
             background-color: color(pallete, tertiary);
           }
+        }
+
+        @include respond-to('md') {
+          font-size: 48px;
+          line-height: 150%;
         }
       }
     }

@@ -13,10 +13,10 @@ import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 import styles from './blog.module.scss';
 import { FiPlus } from 'react-icons/fi';
 import { Topic } from '@/interfaces/topic';
-import { fetchTopics } from '@/services/strapi';
 
 interface BlogClientProps {
   posts: Post[];
+  listTopics: Topic[];
 }
 
 const MENU_ITEMS: MenuBlogProps[] = [
@@ -25,10 +25,10 @@ const MENU_ITEMS: MenuBlogProps[] = [
   { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material' },
 ];
 
-export default function BlogClient({ posts }: BlogClientProps) {
+export default function BlogClient({ posts, listTopics }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
-  const [topics, setTopics] = useState<Topic[]>([]);
+  const [topics] = useState<Topic[]>(listTopics);
   const [allVisible, setVisible] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
 
@@ -37,8 +37,6 @@ export default function BlogClient({ posts }: BlogClientProps) {
       'tab'
     ) as Category;
     if (tab) setCategory(tab);
-
-    fetchTopics().then(setTopics);
   }, []);
 
   const sortedPosts = [...posts].sort((a, b) => {

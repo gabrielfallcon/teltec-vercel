@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import clsx from 'clsx';
 import { FaPerson, FaTrophy, FaFolder } from 'react-icons/fa6';
 
 import { ButtonTag, ContentTag } from '@/components';
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
-import { fetchPosts } from '@/services/strapi';
 
 import styles from './sessionBlog.module.scss';
 import Link from 'next/link';
@@ -19,18 +18,13 @@ const listMenuBlog: MenuBlogProps[] = [
   { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material' },
 ];
 
-function SessionBlogComponent() {
+interface SessionBlogProps {
+  listPosts: Post[];
+}
+
+function SessionBlogComponent({ listPosts }: SessionBlogProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
-  const [posts, setPosts] = useState<Post[]>([]);
-
-  useEffect(() => {
-    const loadPosts = async () => {
-      const allPosts = await fetchPosts();
-      setPosts(allPosts);
-    };
-
-    loadPosts();
-  }, []);
+  const [posts] = useState<Post[]>(listPosts);
 
   const filteredPosts = posts?.filter(post => post.type === activeCategory);
 
