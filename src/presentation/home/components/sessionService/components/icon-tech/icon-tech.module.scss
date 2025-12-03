@@ -1,0 +1,107 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentIcons {
+  width: fit-content;
+  position: absolute;
+  right: 0;
+
+  &:hover {
+    .techTop {
+      animation: techTopMove 1s forwards;
+    }
+    .techBottom {
+      animation: techBottomMove 1s forwards;
+    }
+  }
+
+  &:not(:hover) {
+    .techTop {
+      animation: techTopMoveBack 1s forwards;
+    }
+    .techBottom {
+      animation: techBottompMoveBack 1s forwards;
+    }
+  }
+}
+
+.techTop,
+.techBottom {
+  position: absolute;
+  transition: all 1s ease-in-out;
+}
+
+.techTop {
+  width: 738px;
+  right: 0;
+  top: -100px;
+}
+.techBottom {
+  width: 716px;
+  right: -100px;
+  bottom: -105px;
+}
+
+@keyframes techTopMove {
+  0% {
+    top: -100px;
+    right: 0;
+  }
+  50% {
+    top: -100px;
+    right: 50px;
+  }
+  100% {
+    top: -100px;
+    right: -300px;
+  }
+}
+
+@keyframes techTopMoveBack {
+  0% {
+    top: -100px;
+    right: -300px;
+  }
+  50% {
+    top: -100px;
+    right: 50px;
+  }
+  100% {
+    top: -100px;
+    right: 0;
+  }
+}
+
+@keyframes techBottomMove {
+  0% {
+    right: -100px;
+    bottom: -105px;
+  }
+  50% {
+    right: -150px;
+    bottom: -105px;
+  }
+  90% {
+    right: 100px;
+    bottom: -105px;
+  }
+  100% {
+    right: 50px;
+    bottom: -105px;
+  }
+}
+
+@keyframes techBottompMoveBack {
+  0% {
+    right: 50px;
+    bottom: -105px;
+  }
+  50% {
+    right: -150px;
+    bottom: -105px;
+  }
+  100% {
+    right: -100px;
+    bottom: -105px;
+  }
+}

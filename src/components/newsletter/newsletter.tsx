@@ -1,7 +1,6 @@
 'use client';
 import Image from 'next/image';
 import { ContentTag } from '../content';
-import { Tag } from '../tag';
 import styles from './newsletter.module.scss';
 import { RDStationFormTag } from '../rdStationForm';
 
@@ -11,7 +10,6 @@ function NewsletterComponent() {
       <ContentTag>
         <div className={styles.contentNewsletter}>
           <div className={styles.descriptionNewsletter}>
-            <Tag>Fale conosco</Tag>
             <h2>
               Assine nossa <strong>newsletter</strong>, e receba insights,
               conteúdos e tendências!

@@ -47,8 +47,7 @@ const menuItems = [
   {
     id: 'sturtups',
     label: 'Startups',
-    href: '',
-    subItems: [{ id: '/service/isv', label: 'ISV' }],
+    href: '/service/isv',
   },
   {
     id: 'blog',

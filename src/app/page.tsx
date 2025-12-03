@@ -1,6 +1,6 @@
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import { HomeTag } from '@/presentation/home';
-import { fetchBannersHome } from '@/services/strapi';
+import { getBannersHome, getPosts } from '@/services/strapi';
 
 export const metadata = {
   title: 'Teltec Data',
@@ -22,17 +22,20 @@ const listPaths: ClientProps[] = [
   { path: '/assets/png/logo-gruposoma.png' },
   { path: '/assets/png/logo-graodireto.png' },
   { path: '/assets/png/logo-honda.png' },
-  { path: '/assets/png/logo-govbr.png' },
   { path: '/assets/png/logo-insper.png' },
   { path: '/assets/png/logo-intelbras.png' },
   { path: '/assets/png/logo-restoque.png' },
   { path: '/assets/png/logo-totvs.png' },
   { path: '/assets/png/logo-vale.png' },
+  { path: '/assets/png/GB_horizontal.png' },
 ];
 
 export default async function Home() {
   // const homeList = await fetchHome();
-  const bannerHome: BannerFromAPI[] = await fetchBannersHome();
+  const bannerHome: BannerFromAPI[] = await getBannersHome();
+  const posts = await getPosts();
 
-  return <HomeTag banners={bannerHome} clientList={listPaths} />;
+  return (
+    <HomeTag banners={bannerHome} clientList={listPaths} listPosts={posts} />
+  );
 }

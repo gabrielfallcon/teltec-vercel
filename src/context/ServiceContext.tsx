@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useState, ReactNode } from 'react';
 import { ServiceItemFromAPI, TypeService } from '@/interfaces/service';
-import { fetchServiceBySlug } from '@/services/strapi';
+import { getServiceBySlug } from '@/services/strapi';
 
 interface ServiceContextProps {
   services: ServiceItemFromAPI[];
@@ -33,7 +33,7 @@ export function ServiceProvider({ children }: { children: ReactNode }) {
   async function loadServiceBySlug(slug: string) {
     setLoading(true);
     try {
-      const data = await fetchServiceBySlug(slug);
+      const data = await getServiceBySlug(slug);
       setService(data);
     } finally {
       setLoading(false);
