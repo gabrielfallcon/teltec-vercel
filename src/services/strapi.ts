@@ -10,7 +10,7 @@ const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 const cache = new Map<string, any>();
 
 // ---- BASE GENÉRICA COM CACHE ----
-async function cachedFetch<T>(url: string, revalidate = 3600): Promise<T> {
+async function cachedFetch<T>(url: string, revalidate = 300): Promise<T> {
   if (cache.has(url)) return cache.get(url);
 
   const res = await fetch(url, {
