@@ -6,22 +6,14 @@ import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const cache = new Map<string, any>();
-
 // ---- BASE GENÉRICA COM CACHE ----
 async function cachedFetch<T>(url: string, revalidate = 300): Promise<T> {
-  if (cache.has(url)) return cache.get(url);
-
   const res = await fetch(url, {
     next: { revalidate },
     headers: { 'Content-Type': 'application/json' },
   });
 
-  // if (!res.ok) throw new Error(`Erro ao buscar: ${url}`);
-
   const data = await res.json();
-  cache.set(url, data);
   return data;
 }
 
