@@ -18,7 +18,7 @@ async function cachedFetch<T>(url: string, revalidate = 300): Promise<T> {
     headers: { 'Content-Type': 'application/json' },
   });
 
-  if (!res.ok) throw new Error(`Erro ao buscar: ${url}`);
+  // if (!res.ok) throw new Error(`Erro ao buscar: ${url}`);
 
   const data = await res.json();
   cache.set(url, data);
