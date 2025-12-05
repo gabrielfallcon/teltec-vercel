@@ -6,7 +6,7 @@
   padding: 64px 0 64px 16px;
   margin-top: 64px;
   background: linear-gradient(180deg, #00afd8 0%, #1947b8 100%);
-
+  position: relative;
   & > div {
     display: flex;
     flex-direction: column;
@@ -20,13 +20,12 @@
     }
 
     .proccessList {
-      display: flex;
-      gap: 64px;
-      width: 100%;
-      max-width: 90vw;
-      overflow-x: auto;
-      align-self: flex-end;
-      padding-right: 64px;
+      width: 100% !important;
+      padding-right: 0;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
 
       .proccessContent {
         position: relative;
@@ -44,6 +43,13 @@
           padding: 42px 36px;
           border-radius: 16px;
           background-color: color(neutrals, white);
+          cursor: pointer;
+
+          &:hover {
+            .proccessInfo {
+              background-color: color(pallete, tertiary);
+            }
+          }
 
           .proccessIcon {
             width: auto;
@@ -77,6 +83,7 @@
             line-height: 100%;
             color: color(text, tertiary);
             padding: 8px 20px;
+            transition: 0.4s linear;
           }
         }
 
@@ -90,8 +97,12 @@
           justify-content: center;
           position: absolute;
           top: 50%;
-          right: -45px;
+          right: 50px;
           transform: translateY(-50%);
+
+          @include respond-to('md') {
+            right: -32px;
+          }
         }
       }
 
@@ -193,4 +204,53 @@
     padding: 0 16px;
     margin: 100px 0;
   }
+}
+
+/* Wrapper das setas + slider */
+.sliderWrapper {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.contentArrow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 50px;
+
+  @include respond-to('md') {
+    margin-top: 32px;
+  }
+}
+/* Botões de navegação */
+.navButton {
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: 0.2s ease-in-out;
+  bottom: 100px;
+  transform: translateY(-50%);
+
+  svg {
+    stroke: #fafafa;
+  }
+}
+
+/* posição das setas */
+.left {
+  left: 40%;
+}
+
+.right {
+  right: -50px;
 }

@@ -20,7 +20,7 @@ export const listProccess: ProccessProps[] = [
     icon: '/assets/png/cloud.png',
     summary:
       'Através de nosso conhecimento técnico, desenvolvemos a solução ideal para nossos clientes.',
-    info: 'Consultoria e diagnóstico personalizado',
+    info: 'Infraestrutura digital sob medida',
   },
   {
     icon: '/assets/png/ecosystem.png',
@@ -33,6 +33,18 @@ export const listProccess: ProccessProps[] = [
     summary:
       'Onboarding de tecnologias capazes de melhorar o desempenho e eficiência da companhia.',
     info: 'Implementação estratégica',
+  },
+  {
+    icon: '/assets/png/invest-monitor.png',
+    summary:
+      'Redução de custos e maior capacitação dos setores, evitando custos dispensáveis.',
+    info: 'Otimização de custos',
+  },
+  {
+    icon: '/assets/png/customer.png',
+    summary:
+      'Equipe especializada disponível para sanar dúvidas, educar e solucionar desafios do dia-a-dia.',
+    info: 'Suporte contínuo',
   },
 ];
 

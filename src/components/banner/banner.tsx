@@ -37,7 +37,7 @@ const mobileImages = [
     contentBanner: <BannerCMSTag />,
   },
   {
-    src: 'assets/banners/banner-01-mobile.png',
+    src: 'assets/banners/banner-02-mobile.png',
     link: '/service/infraestrutura-cloud',
     isTarget: false,
     contentBanner: <BannerPMSTag />,

@@ -46,43 +46,37 @@ function ServiceComponent({ serviceList }: ServiceProps) {
       <section className={styles.serviceList}>
         <CardServiceTag
           description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
-          image="/assets/svg/CMS.svg"
-          imgLeftPosition
+          image="/assets/png/gestao-custo-nuvem.png"
           title="Gestão de Custos na Nuvem"
-          id="cms"
+          id="gestao-de-custos-na-nuvem"
         />
         <CardServiceTag
           description="Migre com segurança para a nuvem com a Teltec Data"
-          image="/assets/svg/PMS.svg"
-          imgLeftPosition={false}
+          image="/assets/png/infra-cloud.png"
           title="Infraestrutura Cloud"
-          id="pms"
+          id="infraestrutura-cloud "
         />
         <CardServiceTag
           description="Proteja seus dados com inteligência e arquitetura Zero Trust"
-          image="/assets/svg/PMS.svg"
-          imgLeftPosition
+          image="/assets/png/seguranca-gorvenanca.png"
           title="Segurança e Governança"
           id="seguranca-e-governanca"
         />
         <CardServiceTag
           description="Decisões inteligentes com dados e inteligência artificial"
-          image="/assets/svg/PMS.svg"
-          imgLeftPosition={false}
+          image="/assets/png/dados-ia.png"
           title="Dados e IA"
           id="dados-e-ia"
         />
         <CardServiceTag
           description="Produtividade, colaboração e experiência digital com Microsoft 365"
-          image="/assets/svg/PMS.svg"
-          imgLeftPosition
+          image="/assets/png/trabalho-moderno.png"
           title="Ambiente de Trabalho Moderno"
           id="ambiente-de-trabalho-moderno"
         />
         <CardServiceTag
           description="Agilidade e escalabilidade com desenvolvimento moderno no Azure"
-          image="/assets/svg/PMS.svg"
-          imgLeftPosition={false}
+          image="/assets/png/inovacao.png"
           title="Inovação de Aplicações"
           id="inovacao-de-aplicacoes"
         />

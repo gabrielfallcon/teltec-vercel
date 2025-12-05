@@ -5,7 +5,6 @@ import styles from './card-service.module.scss';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 
 interface CardServiceProps {
-  imgLeftPosition: boolean;
   image: string;
   title: string;
   description: string;
@@ -17,59 +16,26 @@ function CardServiceComponent({ ...props }: CardServiceProps) {
 
   return (
     <div className={styles.contentCardService}>
-      {props.imgLeftPosition ? (
-        <div className={styles.itemService}>
-          <Image
-            alt="Serviço prestado"
-            src={props.image}
-            height={550}
-            width={400}
+      <div className={styles.itemService}>
+        <Image
+          alt="Serviço prestado"
+          src={props.image}
+          height={550}
+          width={400}
+        />
+        <div className={styles.descriptionCardService}>
+          <h2>{props.title}</h2>
+
+          <p>{props.description}</p>
+
+          <ButtonTag
+            label="Conhecer solução"
+            size={isMobile ? 'lg' : 'md'}
+            variant="primary"
+            path={`/service/${props.id}`}
           />
-          <div className={styles.descriptionCardService}>
-            <h2>{props.title}</h2>
-
-            <p>{props.description}</p>
-
-            <ButtonTag
-              label="Conhecer solução"
-              size={isMobile ? 'lg' : 'md'}
-              variant="primary"
-              path={`/service/${props.id}`}
-            />
-          </div>
         </div>
-      ) : (
-        <div className={styles.itemService}>
-          {isMobile && (
-            <Image
-              alt="Serviço prestado"
-              src={props.image}
-              height={550}
-              width={400}
-            />
-          )}
-          <div className={styles.descriptionCardService}>
-            <h2>{props.title}</h2>
-
-            <p>{props.description}</p>
-
-            <ButtonTag
-              label="Conhecer solução"
-              size={isMobile ? 'lg' : 'md'}
-              variant="primary"
-              path={`/service/${props.id}`}
-            />
-          </div>
-          {!isMobile && (
-            <Image
-              alt="Serviço prestado"
-              src={props.image}
-              height={550}
-              width={400}
-            />
-          )}
-        </div>
-      )}
+      </div>
     </div>
   );
 }
