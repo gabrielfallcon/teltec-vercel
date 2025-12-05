@@ -8,9 +8,11 @@ import { IconSecurity } from '@/components/lottie';
 import { IconAmbition } from '@/components/lottie/ambition';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import clsx from 'clsx';
+import { useRedirect } from '@/hooks/useRedirect';
 
 function SessionServiceComponent() {
   const [slide, setSlide] = useState(0);
+  const { redirectTo } = useRedirect();
 
   const nextSlide = () => setSlide(prev => Math.min(prev + 1, 1));
   const prevSlide = () => setSlide(prev => Math.max(prev - 1, 0));
@@ -27,7 +29,10 @@ function SessionServiceComponent() {
           >
             {/* SLIDE 1 */}
             <div className={styles.contentSlider}>
-              <div className={styles.contentService}>
+              <div
+                className={styles.contentService}
+                onClick={() => redirectTo('/service/infraestrutura-cloud')}
+              >
                 <div>
                   <div className={styles.contentCloud}>
                     <h3>Infraestrutura Cloud</h3>
@@ -35,7 +40,12 @@ function SessionServiceComponent() {
                     <IconFilesTag />
                   </div>
 
-                  <div className={styles.contentManager}>
+                  <div
+                    className={styles.contentManager}
+                    onClick={() =>
+                      redirectTo('/service/gestao-de-custos-na-nuvem')
+                    }
+                  >
                     <h3>Gestão de Custos na Nuvem</h3>
                     <p>
                       Modernize sua operação com controle total de custos na
@@ -49,7 +59,10 @@ function SessionServiceComponent() {
                   </div>
                 </div>
 
-                <div className={styles.contentIA}>
+                <div
+                  className={styles.contentIA}
+                  onClick={() => redirectTo('/service/dados-e-ia')}
+                >
                   <div>
                     <h3>Dados e IA</h3>
                     <p>
@@ -65,7 +78,12 @@ function SessionServiceComponent() {
             <div className={styles.contentSlider}>
               <div className={styles.contentService}>
                 <div>
-                  <div className={styles.contentManager}>
+                  <div
+                    className={styles.contentManager}
+                    onClick={() =>
+                      redirectTo('/service/ambiente-de-trabalho-moderno ')
+                    }
+                  >
                     <h3>Ambiente de Trabalho Moderno</h3>
                     <p>
                       Produtividade, colaboração e experiência digital com
@@ -74,7 +92,12 @@ function SessionServiceComponent() {
                     <IconAmbition />
                   </div>
 
-                  <div className={styles.contentCloud}>
+                  <div
+                    className={styles.contentCloud}
+                    onClick={() =>
+                      redirectTo('/service/seguranca-e-governanca')
+                    }
+                  >
                     <h3>Segurança e Governança</h3>
                     <p>
                       Proteja seus dados com inteligência e arquitetura Zero
@@ -84,7 +107,10 @@ function SessionServiceComponent() {
                   </div>
                 </div>
 
-                <div className={styles.contentIA}>
+                <div
+                  className={styles.contentIA}
+                  onClick={() => redirectTo('/service/inovacao-de-aplicacoes ')}
+                >
                   <div>
                     <h3>Inovação de Aplicações</h3>
                     <p>

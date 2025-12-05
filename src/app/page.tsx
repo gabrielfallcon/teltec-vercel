@@ -12,6 +12,7 @@ export const metadata = {
     siteName: 'Teltec Data',
     locale: 'pt_BR',
     type: 'website',
+    image: 'https://teltecdata.com.br/assets/banners/banner-03-mobile.png',
   },
 };
 

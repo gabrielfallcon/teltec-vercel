@@ -60,12 +60,13 @@
   margin: 0 auto;
   padding: 0 16px;
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
   gap: 24px;
   margin-bottom: 64px;
 
   @include respond-to('md') {
     margin-bottom: 100px;
-    gap: 56px;
+    gap: 24px;
   }
 }

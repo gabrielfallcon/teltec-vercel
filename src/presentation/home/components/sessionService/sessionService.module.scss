@@ -46,6 +46,11 @@
         max-width: 1100px;
       }
 
+      .contentCloud,
+      .contentIA,
+      .contentManager {
+        cursor: pointer;
+      }
       .contentCloud {
         width: 100%;
         display: flex;
