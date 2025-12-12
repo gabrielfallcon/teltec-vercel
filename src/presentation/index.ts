@@ -8,3 +8,4 @@ export * from './policy-security';
 export * from './contact';
 export * from './about';
 export * from './work-with-us';
+export * from './carrers-detail';

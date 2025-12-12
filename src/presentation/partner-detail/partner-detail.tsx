@@ -10,6 +10,7 @@ import styles from './partner-detail.module.scss';
 import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { getPartnerByType } from '@/utils/mappers';
 import { richTextToHTML } from '@/utils/format';
+import { CardServiceTag } from '../service/components';
 
 interface IPartnerDetailProps {
   partners: PartnerItemFromAPI[];
@@ -87,19 +88,30 @@ function PartnerDetailComponent({
 
       {partnerName === 'microsoft' && (
         <section className={styles.contentPartner}>
-          <img
-            src="/assets/jpg/microsoft-patner.jpg"
-            alt="Parceiro Mircrosoft"
-          />
-
           <div className={styles.listPartners}>
-            <img src="/assets/jpg/infra.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/dados-ia.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/seguranca.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/modern.png" alt="Parceiro Mircrosoft" />
-            <img
-              src="/assets/jpg/modern-copilot.png"
-              alt="Parceiro Mircrosoft"
+            <CardServiceTag
+              description="Reconhecimento máximo da Microsoft para provedores gerenciados de serviços em Azure. Garante excelência em migração, gestão e otimização de ambientes multicloud."
+              image="/assets/png/microsoft-azure.png"
+            />
+            <CardServiceTag
+              description="Certifica nossa capacidade de entregar soluções robustas de infraestrutura em nuvem, com foco em escalabilidade, segurança e performance."
+              image="/assets/jpg/infra.png"
+            />
+            <CardServiceTag
+              description="Valida nossa expertise em projetos de dados, analytics e inteligência artificial com tecnologias Microsoft."
+              image="/assets/jpg/dados-ia.png"
+            />
+            <CardServiceTag
+              description="Reconhece nossa atuação em segurança da informação com arquitetura Zero Trust, SOC gerenciado e ferramentas como Defender, Sentinel e Purview."
+              image="/assets/jpg/seguranca.png"
+            />
+            <CardServiceTag
+              description="Certifica nossa competência em soluções de produtividade e colaboração com Microsoft 365, Teams, SharePoint e Viva."
+              image="/assets/jpg/modern.png"
+            />
+            <CardServiceTag
+              description="Comprova nossa capacidade de desenvolver aplicações modernas e inovadoras em ambientes Azure, com foco em agilidade e escalabilidade."
+              image="/assets/jpg/modern-copilot.png"
             />
           </div>
         </section>

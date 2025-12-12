@@ -1,5 +1,8 @@
 import { WorkWithUsTag } from '@/presentation';
+import { getJobs } from '@/services/gupy';
 
 export default async function WorkWithUs() {
-  return <WorkWithUsTag />;
+  const carrersList = await getJobs();
+
+  return <WorkWithUsTag carrersList={carrersList} />;
 }

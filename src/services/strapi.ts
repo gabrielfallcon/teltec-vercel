@@ -3,19 +3,9 @@ import { Post } from '@/interfaces/post';
 import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
+import { cachedFetch } from './api';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
-
-// ---- BASE GENÉRICA COM CACHE ----
-async function cachedFetch<T>(url: string, revalidate = 300): Promise<T> {
-  const res = await fetch(url, {
-    next: { revalidate },
-    headers: { 'Content-Type': 'application/json' },
-  });
-
-  const data = await res.json();
-  return data;
-}
 
 // ---- POSTS ----
 export async function getPosts(): Promise<Post[]> {

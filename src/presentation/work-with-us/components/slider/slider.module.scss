@@ -1,0 +1,182 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.bannerWrapper {
+  padding: 60px 16px;
+  background: color(background, primary);
+
+  & > div {
+    position: relative;
+    overflow: hidden;
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+}
+
+.swiper {
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.contentBanner {
+  width: 100%;
+  max-width: 912px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 40px;
+
+  .imageSlider {
+    width: 215px;
+    height: 260px;
+    border-radius: 30px;
+  }
+
+  .contentText {
+    width: 100%;
+    max-width: 649px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+
+    & > p {
+      font-weight: 500;
+      font-size: 20px;
+      line-height: 100%;
+      color: color(text, primary);
+    }
+
+    .contentAutor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+
+      & > h4 {
+        font-weight: 600;
+        font-size: 25px;
+        line-height: 150%;
+        color: color(text, primary);
+      }
+
+      & > span {
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 100%;
+        color: color(text, primary);
+      }
+
+      @include respond-to('md') {
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+
+    @include respond-to('md') {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+
+  @include respond-to('md') {
+    flex-direction: row;
+  }
+}
+
+.contentArrow {
+  width: 100%;
+  max-width: 1140px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+  display: flex;
+}
+
+.arrow {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  border-radius: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrowPrev {
+  left: 0;
+}
+
+.arrowNext {
+  right: 0;
+}
+
+.pagination {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0%;
+  color: color(text, primary);
+}
+
+/* Progress bars container */
+.progressBarsWrapper {
+  width: 100%;
+  max-width: 1140px;
+  display: none;
+  gap: 12px; /* espaço entre barras */
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  margin-top: 80px;
+
+  @include respond-to('md') {
+    display: flex;
+  }
+}
+
+.contentProgress {
+  width: 275px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* cada item (barra externa) */
+.progressBarItem {
+  width: 275px; /* largura fixa pedida */
+  height: 4px; /* altura pedida */
+  background: rgba(98, 98, 98, 0.5); /* cor do "vazio" */
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* barra interna que preenche (anima via JS) */
+.progressBarFill {
+  height: 100%;
+  background: #626262; /* cor do preenchimento */
+  width: 0%;
+  transition: width 0.05s linear; /* smooth */
+}
+
+.paginationNumber {
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 11px;
+  line-height: 140%;
+
+  color: color(text, secondary);
+}
