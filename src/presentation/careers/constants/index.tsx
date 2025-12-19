@@ -67,7 +67,7 @@ export const listSquadProps: SquadProps[] = [
       'Tornando o mundo cada vez mais colaborativo, sustentável e humano, nós, da Teltec, acreditamos nas pessoas e em seu poder de transformação! Por aqui, nutrimos ambientes colaborativos, mantendo vivo o desejo de buscar a excelência na construção de um futuro melhor. Nosso papel na construção desse futuro tem responsabilidade, ética e paixão! Nesse sentido, desde 2019, somos apoiadores e signatários do Movimento Nacional ODS SC – movimento social, constituído por voluntários, de caráter apartidário, plural e ecumênico, com a finalidade de contribuir para a melhoria da qualidade de vida da sociedade catarinense, visando cumprir e facilitar a incorporação dos compromissos da Agenda 2030 para o desenvolvimento sustentável.',
     button: {
       label: 'Confira nossas vagas',
-      path: '/carrers',
+      path: '#jobs',
     },
   },
 ];
@@ -170,24 +170,38 @@ export const listStepJobs: StepJobProps[] = [
 
 export const imagesSlider: SliderProps[] = [
   {
-    src: '/assets/banners/banner-01-mobile.png',
+    src: '/assets/profiles/marcos.jpg',
     summary:
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velitm."',
-    autor: 'Amanda Barbosa',
-    job: 'Marketing',
+      '"A Teltec é uma empresa humana e colaborativa, que investe constantemente em pessoas, sempre inserindo, ouvindo e colocando cada um como dono. Os colaboradores são engajados com o propósito e esse espírito de time é contagiante. É um ambiente diferenciado, que valoriza cada indivíduo, oferecendo espaço de aprendizado, oportunidades de crescimento e acolhimento. Trabalhar aqui significa ter liberdade para dividir ideias, sentir-se respeitado e confortável para compartilhar experiências, independentemente da diversidade. Como muitos dizem, trabalhar na Teltec é uma verdadeira utopia: ambiente incrível, gestores acessíveis e inúmeras oportunidades de desenvolvimento e aperfeiçoamento profissional."',
+    autor: 'Marcos Vinicius Ribeiro',
+    job: 'Analista de Soluções Cloud – Suporte',
   },
   {
-    src: '/assets/banners/banner-01-mobile.png',
+    src: '/assets/profiles/leonardo.jpg',
     summary:
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velitm."',
-    autor: 'Amanda Barbosa',
-    job: 'Marketing',
+      '"Trabalhar na Teltec é uma experiência ímpar. Desde os cargos de liderança até os estagiários, todos são acessíveis, receptivos e sempre dispostos a ajudar ou ouvir novas ideias. O ambiente é inspirador e acolhedor, promovendo constantemente o desenvolvimento pessoal e profissional. A Teltec valoriza o que há de melhor em cada um de nós, incentivando a colaboração, a inovação e o crescimento conjunto."',
+    autor: 'Leonardo Rodrigues de Andrade',
+    job: 'Estagiário em Soluções Cloud – Adoção',
   },
   {
-    src: '/assets/banners/banner-01-mobile.png',
+    src: '/assets/profiles/isis.jpeg',
     summary:
-      '"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velitm."',
-    autor: 'Amanda Barbosa',
-    job: 'Marketing',
+      '"A Teltec é mais que um local de trabalho ou uma empresa; a Teltec é um lugar de acolhimento, com pessoas incríveis e verdadeiros profissionais. Trabalhar na Teltec, pra mim, é um privilégio. Aqui eu tenho qualidade de vida, oportunidades de crescimento e aprendizado. Trabalhar na Teltec é uma bênção de Deus na minha vida!"',
+    autor: 'Isis Carvalho',
+    job: 'Assistente de Soluções Cloud - Aplicações de Negócio',
+  },
+  {
+    src: '/assets/profiles/camila.jpg',
+    summary:
+      '"Trabalhar na Teltec Data é ter a certeza de estar em um ambiente humano e leve, com uma cultura que reconhece e respeita cada colaborador. É gratificante fazer parte de um time que compartilha conhecimento, se apoia no dia a dia e comemora cada conquista em conjunto. Aqui, me sinto motivada a crescer todos os dias, e não só como profissional, mas também como pessoa em um lugar que valoriza de verdade as relações e o bem-estar de todos."',
+    autor: 'Camila Aparecida dos Santos',
+    job: 'Assistente Comercial',
+  },
+  {
+    src: '/assets/profiles/vania.jpeg',
+    summary:
+      '"A Teltec é uma empresa de grandes oportunidades.Aqui, temos autonomia para desenvolver projetos e pessoas, buscando sempre o crescimento e aprendizado.Valorizamos o cuidado, a colaboração, o respeito e a diversidade.Trabalhar na Teltec é fazer parte de um ambiente que inspira, transforma e impulsiona o futuro."',
+    autor: 'Vania Faria',
+    job: 'Gerente de Operações',
   },
 ];

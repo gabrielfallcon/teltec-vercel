@@ -1,16 +1,43 @@
-const API_URL = 'https://api.gupy.io/api/v1/';
+import { CareersWrapper } from '@/interfaces/gupy';
 
-const API_TOKEN = '00a7418f-f26a-44da-94d7-252107ec0e29';
+const API_URL = 'https://api.gupy.io/api/v1';
 
-export async function getJobs(page = 1, perPage = 20) {
-  // const res = await fetch(`${API_URL}/career-pages?perPage=10&page=1`, {
-  //   headers: {
-  //     Accept: 'application/json',
-  //     // Authorization: `Bearer ${API_TOKEN}`,
-  //   },
-  // });
+const API_TOKEN = 'd9319f0a-1bf1-4295-8940-7cda9ac3d8fa';
 
-  // if (!res.ok) throw new Error('Erro ao buscar vagas');
-  // const data = await res.json();
-  return ''; // array de jobs
+export async function getJobs() {
+  const res = await fetch(
+    `${API_URL}/jobs?status=published&publicationType=external&careerPageId=217423&fields=all&perPage=16&page=1`,
+    {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        authorization: `Bearer ${API_TOKEN}`,
+      },
+    }
+  );
+
+  if (!res.ok) throw new Error('Erro ao buscar vagas');
+  const data: CareersWrapper = await res.json();
+
+  return data; // array de jobs
+}
+
+export async function getJobById(jobId: number | string) {
+  const res = await fetch(`${API_URL}/jobs?id=${jobId}&fields=all`, {
+    method: 'GET',
+    headers: {
+      Accept: 'application/json',
+      Authorization: `Bearer ${API_TOKEN}`,
+    },
+  });
+
+  if (!res.ok) {
+    const error = await res.text();
+    console.error(error);
+    throw new Error('Erro ao buscar vaga');
+  }
+
+  const data: CareersWrapper = await res.json();
+
+  return data.results[0];
 }

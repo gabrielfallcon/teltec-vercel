@@ -18,3 +18,9 @@ export function getShareUrls(postUrl: string, postTitle: string) {
     copy: postUrl,
   };
 }
+
+export function getCityAndState(branchName?: string | null) {
+  if (!branchName) return '';
+
+  return branchName.split('>').pop()?.trim() || '';
+}

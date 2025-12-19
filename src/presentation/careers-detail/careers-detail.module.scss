@@ -88,6 +88,29 @@
             color: color(text, secondary);
           }
         }
+        div {
+          p {
+            font-size: 14px;
+            font-weight: 400;
+            text-transform: lowercase;
+            color: color(pallete, tertiary);
+
+            &:nth-child(1) {
+              display: none;
+            }
+          }
+
+          ul {
+            list-style: circle;
+            padding-left: 24px;
+            margin-top: 12px;
+          }
+
+          li {
+            margin-bottom: 8px;
+            line-height: 1.4;
+          }
+        }
       }
     }
 
@@ -143,7 +166,7 @@
       }
     }
 
-    .benefitsList {
+    .benefitsList div ul {
       display: flex;
       flex-direction: column;
       height: auto;
@@ -168,9 +191,13 @@
 
       @include respond-to('md') {
         gap: 8px;
-        max-height: 650px;
+        max-height: 800px;
         flex-wrap: wrap;
       }
+    }
+
+    .benefitsList div > p {
+      display: none;
     }
 
     @include respond-to('md') {

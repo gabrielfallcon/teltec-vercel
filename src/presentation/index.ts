@@ -7,5 +7,5 @@ export * from './blog';
 export * from './policy-security';
 export * from './contact';
 export * from './about';
-export * from './work-with-us';
-export * from './carrers-detail';
+export * from './careers';
+export * from './careers-detail';

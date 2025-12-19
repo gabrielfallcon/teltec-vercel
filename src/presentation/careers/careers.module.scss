@@ -87,6 +87,14 @@
           text-align: left;
         }
       }
+
+      button {
+        font-size: 13px;
+
+        @include respond-to('md') {
+          font-size: 16px;
+        }
+      }
     }
 
     @include respond-to('md') {
@@ -188,6 +196,7 @@
     @include respond-to('md') {
       flex-direction: unset;
       gap: 40px 8px;
+      justify-content: center;
     }
   }
 
@@ -388,6 +397,22 @@
       }
     }
 
+    .contentImgGPTW {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      @include respond-to('md') {
+        flex-direction: row;
+      }
+    }
+
+    .imgGPTW {
+      height: 200px;
+    }
+
     @include respond-to('md') {
       flex-direction: row;
     }
@@ -409,9 +434,17 @@
     flex-direction: column;
     gap: 100px;
 
+    img {
+      width: 100%;
+    }
+
     @include respond-to('md') {
       flex-direction: row;
       gap: 150px;
+
+      img {
+        width: auto;
+      }
     }
   }
 

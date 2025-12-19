@@ -1,17 +1,17 @@
 import { ButtonTag, CardTag, ContentTag } from '@/components';
 import { BannerWorkTag } from './components/banner';
-import styles from './work-with-us.module.scss';
+import styles from './careers.module.scss';
 
 import { listSquadProps, listStepJobs, listValues } from './constants';
 import { CarrersSliderTag } from './components/slider';
-import { CarrersTag } from './components/carrers';
+import { CarrersContentTag } from './components/carrers-content';
+import { CareersWrapper } from '@/interfaces/gupy';
 
-interface WorkWithUsProps {
-  carrersList: string[];
+interface CareersProps {
+  careers: CareersWrapper;
 }
 
-function WorkWithUsComponent({ carrersList }: WorkWithUsProps) {
-  // console.log(carrersList, 'vagas');
+function CareersComponent({ careers }: CareersProps) {
   return (
     <main>
       <header className={styles.contentHeader}>
@@ -66,6 +66,7 @@ function WorkWithUsComponent({ carrersList }: WorkWithUsProps) {
               label="Confira nossas vagas e cadastre seu currículo!"
               size="lg"
               variant="primary"
+              path="#jobs"
             />
           </div>
         </ContentTag>
@@ -112,7 +113,7 @@ function WorkWithUsComponent({ carrersList }: WorkWithUsProps) {
       <section id="proccess" className={styles.contentStepJob}>
         <ContentTag>
           <div className={styles.contentStepJobTitle}>
-            <h2 className={styles.titleStepJob}>Nossos Valores</h2>
+            <h2 className={styles.titleStepJob}>Processo Seletivo</h2>
             <span>
               Conte com nosso time de Talent Acquisition do início ao fim.
             </span>
@@ -132,26 +133,44 @@ function WorkWithUsComponent({ carrersList }: WorkWithUsProps) {
             label="Confira Nossas Vagas >"
             size="md"
             variant="primary"
+            path="#jobs"
           />
         </ContentTag>
       </section>
 
       <CarrersSliderTag />
 
-      <CarrersTag />
+      <CarrersContentTag careers={careers} />
 
       <section id="report" className={styles.contentGPTW}>
         <ContentTag>
           <div className={styles.contentText}>
             <h2>
-              Relatório de transparência e igualdade salarial de mulheres e
-              homens, 1º semestre de 2025.
+              Quer conhecer nosso dia a dia? Acompanhe nosso LinkedIn e faça
+              parte de uma empresa GPTW
             </h2>
 
-            <ButtonTag label="Acesse o relatório" size="md" variant="primary" />
+            <ButtonTag
+              label="Acessar"
+              size="md"
+              variant="primary"
+              path="https://www.linkedin.com/company/teltec-data/"
+            />
           </div>
 
-          <img src="/assets/png/gptw.png" alt="GPTW" />
+          <div className={styles.contentImgGPTW}>
+            <img
+              src="/assets/png/Selo-Ranking-Santa-Catarina-2025.png"
+              alt="Microsoft e AWS"
+              className={styles.imgGPTW}
+            />
+
+            <img
+              src="/assets/png/Selo-Ranking-Tecnologia-2025.png"
+              alt="images"
+              className={styles.imgGPTW}
+            />
+          </div>
         </ContentTag>
       </section>
 
@@ -166,4 +185,4 @@ function WorkWithUsComponent({ carrersList }: WorkWithUsProps) {
   );
 }
 
-export default WorkWithUsComponent;
+export default CareersComponent;
