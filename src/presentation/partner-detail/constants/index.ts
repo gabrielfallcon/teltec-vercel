@@ -30,7 +30,7 @@ export const listPartnes: ListPartnersProps[] = [
       'Certifica nossa competência em soluções de produtividade e colaboração com Microsoft 365, Teams, SharePoint e Viva.',
   },
   {
-    image: '/assets/jpg/modern-copilot.png',
+    image: '/assets/jpg/apps.png',
     description:
       'Comprova nossa capacidade de desenvolver aplicações modernas e inovadoras em ambientes Azure, com foco em agilidade e escalabilidade.',
   },

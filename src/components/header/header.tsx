@@ -62,6 +62,7 @@ const menuItems = [
   {
     id: 'partner',
     label: 'Parceiros',
+    href: '/partner/microsoft',
     subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
   },
   {

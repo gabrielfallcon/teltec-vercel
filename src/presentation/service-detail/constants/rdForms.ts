@@ -15,4 +15,6 @@ export const RD_FORMS: Record<string, string> = {
 
   'inovacao-de-aplicacoes':
     'formulario-servicos-teltec-data-inovacao-de-aplicacao-634035ff1e16143f51ff', // exemplo também
+
+  isv: 'formulario-servicos-isv-9414c7011c2294977e1b',
 };

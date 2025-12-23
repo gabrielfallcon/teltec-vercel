@@ -170,35 +170,28 @@ export const listStepJobs: StepJobProps[] = [
 
 export const imagesSlider: SliderProps[] = [
   {
-    src: '/assets/profiles/marcos.jpg',
-    summary:
-      '"A Teltec é uma empresa humana e colaborativa, que investe constantemente em pessoas, sempre inserindo, ouvindo e colocando cada um como dono. Os colaboradores são engajados com o propósito e esse espírito de time é contagiante. É um ambiente diferenciado, que valoriza cada indivíduo, oferecendo espaço de aprendizado, oportunidades de crescimento e acolhimento. Trabalhar aqui significa ter liberdade para dividir ideias, sentir-se respeitado e confortável para compartilhar experiências, independentemente da diversidade. Como muitos dizem, trabalhar na Teltec é uma verdadeira utopia: ambiente incrível, gestores acessíveis e inúmeras oportunidades de desenvolvimento e aperfeiçoamento profissional."',
-    autor: 'Marcos Vinicius Ribeiro',
-    job: 'Analista de Soluções Cloud – Suporte',
-  },
-  {
-    src: '/assets/profiles/leonardo.jpg',
+    src: '/assets/profiles/leonardo.png',
     summary:
       '"Trabalhar na Teltec é uma experiência ímpar. Desde os cargos de liderança até os estagiários, todos são acessíveis, receptivos e sempre dispostos a ajudar ou ouvir novas ideias. O ambiente é inspirador e acolhedor, promovendo constantemente o desenvolvimento pessoal e profissional. A Teltec valoriza o que há de melhor em cada um de nós, incentivando a colaboração, a inovação e o crescimento conjunto."',
     autor: 'Leonardo Rodrigues de Andrade',
     job: 'Estagiário em Soluções Cloud – Adoção',
   },
   {
-    src: '/assets/profiles/isis.jpeg',
+    src: '/assets/profiles/isis.png',
     summary:
       '"A Teltec é mais que um local de trabalho ou uma empresa; a Teltec é um lugar de acolhimento, com pessoas incríveis e verdadeiros profissionais. Trabalhar na Teltec, pra mim, é um privilégio. Aqui eu tenho qualidade de vida, oportunidades de crescimento e aprendizado. Trabalhar na Teltec é uma bênção de Deus na minha vida!"',
     autor: 'Isis Carvalho',
     job: 'Assistente de Soluções Cloud - Aplicações de Negócio',
   },
   {
-    src: '/assets/profiles/camila.jpg',
+    src: '/assets/profiles/camila.png',
     summary:
       '"Trabalhar na Teltec Data é ter a certeza de estar em um ambiente humano e leve, com uma cultura que reconhece e respeita cada colaborador. É gratificante fazer parte de um time que compartilha conhecimento, se apoia no dia a dia e comemora cada conquista em conjunto. Aqui, me sinto motivada a crescer todos os dias, e não só como profissional, mas também como pessoa em um lugar que valoriza de verdade as relações e o bem-estar de todos."',
     autor: 'Camila Aparecida dos Santos',
     job: 'Assistente Comercial',
   },
   {
-    src: '/assets/profiles/vania.jpeg',
+    src: '/assets/profiles/vania.png',
     summary:
       '"A Teltec é uma empresa de grandes oportunidades.Aqui, temos autonomia para desenvolver projetos e pessoas, buscando sempre o crescimento e aprendizado.Valorizamos o cuidado, a colaboração, o respeito e a diversidade.Trabalhar na Teltec é fazer parte de um ambiente que inspira, transforma e impulsiona o futuro."',
     autor: 'Vania Faria',
