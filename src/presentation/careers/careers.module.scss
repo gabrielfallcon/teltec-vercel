@@ -1,0 +1,454 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.contentHeader {
+  width: 100%;
+  padding: 16px;
+
+  background: color(background, primary);
+
+  .headerList {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px 30px;
+    flex-wrap: wrap;
+
+    li a {
+      color: color(text, secondary);
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 100%;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-color: color(text, primary);
+        color: color(text, primary);
+        cursor: pointer;
+      }
+
+      @include respond-to('md') {
+        font-size: 16px;
+      }
+    }
+
+    @include respond-to('md') {
+      gap: 50px;
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 30px 16px;
+  }
+}
+
+.contentWork {
+  width: 100%;
+  padding: 60px 16px;
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .descriptionWork {
+      width: 100%;
+      max-width: 456px;
+      text-align: center;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 150%;
+      color: color(text, secondary);
+
+      @include respond-to('md') {
+        text-align: left;
+        font-size: 18px;
+      }
+    }
+
+    .contentWorkBtn {
+      width: 100%;
+      max-width: 522px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+
+      & > h2 {
+        color: color(text, primary);
+        text-align: center;
+        font-weight: 400;
+        font-size: 20px;
+        line-height: 150%;
+        text-align: center;
+
+        @include respond-to('md') {
+          font-size: 25px;
+          text-align: left;
+        }
+      }
+
+      button {
+        font-size: 13px;
+
+        @include respond-to('md') {
+          font-size: 16px;
+        }
+      }
+    }
+
+    @include respond-to('md') {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+}
+
+.contentSquadPropsList {
+  padding: 0 16px 64px;
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  @include respond-to('md') {
+    padding-bottom: 100px;
+  }
+
+  .squadTitle {
+    width: 100%;
+    max-width: 946px;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: color(text, primary);
+    text-align: center;
+
+    @include respond-to('md') {
+      font-size: 40px;
+    }
+  }
+  .contentWrapCards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex-direction: column;
+
+    @include respond-to('md') {
+      flex-direction: unset;
+    }
+  }
+}
+
+.contentListValues {
+  padding: 60px 16px;
+  background: linear-gradient(180deg, #fafafa 9.05%, #00afd8 157.16%);
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+
+  .titleValue {
+    width: 100%;
+    max-width: 946px;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: color(text, primary);
+    text-align: center;
+
+    @include respond-to('md') {
+      font-size: 40px;
+    }
+  }
+
+  .contentCardValues {
+    width: 100%;
+    max-width: 887px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex-direction: column;
+    margin: 0 auto;
+
+    @include respond-to('md') {
+      flex-direction: unset;
+      gap: 40px 8px;
+      justify-content: center;
+    }
+  }
+
+  .contentValueItem {
+    width: 100%;
+    max-width: 290px;
+    height: 250px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background-color: color(background, primary);
+
+    & > p {
+      color: color(pallete, primary);
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 25px;
+      line-height: 150%;
+      text-align: center;
+    }
+
+    & > span {
+      width: 100%;
+      max-width: 154px;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 100%;
+      text-align: center;
+      color: color(pallete, secondary);
+    }
+
+    @include respond-to('md') {
+      height: 189px;
+      max-width: 210px;
+    }
+  }
+}
+
+.contentStepJob {
+  padding: 60px 16px;
+  background-color: color(neutrals, gray-100);
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+
+  .contentStepJobTitle {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    & > span {
+      color: color(text, secondary);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 150%;
+      text-align: center;
+
+      @include respond-to('md') {
+        text-align: left;
+      }
+    }
+
+    @include respond-to('md') {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .titleStepJob {
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 150%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+    color: color(text, primary);
+    text-align: center;
+
+    @include respond-to('md') {
+      font-size: 40px;
+    }
+  }
+
+  .contentCardStepJob {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    flex-direction: column;
+    margin: 0 auto;
+
+    @include respond-to('md') {
+      flex-direction: unset;
+    }
+  }
+
+  .contentStepJobItem {
+    width: 100%;
+    max-width: 274px;
+    height: 120px;
+    padding: 26px 30px;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 24px;
+    background-color: color(background, primary);
+    cursor: pointer;
+
+    &:hover {
+      & > p {
+        &::after {
+          width: 20px;
+        }
+      }
+    }
+
+    & > p {
+      color: color(text, secondary);
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 100%;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: -2px;
+        bottom: -5px;
+        height: 2px;
+        border-radius: 12px;
+        width: 148px;
+        background: color(border, default);
+        transition: all 0.5s linear;
+      }
+    }
+
+    & > span {
+      width: 100%;
+      max-width: 215px;
+      font-weight: 700;
+      font-style: Bold;
+      font-size: 20px;
+      line-height: 100%;
+      color: color(text, primary);
+    }
+  }
+}
+
+.contentGPTW {
+  padding: 60px 16px;
+  background: color(background, primary);
+
+  & > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 30px;
+
+    .contentText {
+      width: 100%;
+      max-width: 509px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: left;
+      gap: 32px;
+
+      & > h2 {
+        font-weight: 500;
+        font-size: 25px;
+        line-height: 100%;
+        color: color(text, primary);
+
+        @include respond-to('md') {
+          font-size: 30px;
+        }
+      }
+
+      @include respond-to('md') {
+        align-items: flex-start;
+      }
+    }
+
+    .contentImgGPTW {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+
+      @include respond-to('md') {
+        flex-direction: row;
+      }
+    }
+
+    .imgGPTW {
+      height: 200px;
+    }
+
+    @include respond-to('md') {
+      flex-direction: row;
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+}
+
+.contentCertification {
+  padding: 60px 16px;
+  background: color(neutrals, gray-100);
+
+  & > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 100px;
+
+    img {
+      width: 100%;
+    }
+
+    @include respond-to('md') {
+      flex-direction: row;
+      gap: 150px;
+
+      img {
+        width: auto;
+      }
+    }
+  }
+
+  @include respond-to('md') {
+    padding: 100px 16px;
+  }
+}

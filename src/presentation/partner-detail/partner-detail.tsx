@@ -10,6 +10,7 @@ import styles from './partner-detail.module.scss';
 import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { getPartnerByType } from '@/utils/mappers';
 import { richTextToHTML } from '@/utils/format';
+import { listPartnes } from './constants';
 
 interface IPartnerDetailProps {
   partners: PartnerItemFromAPI[];
@@ -72,35 +73,16 @@ function PartnerDetailComponent({
         </ContentTag>
       </section>
 
-      <section className={styles.contentCopy}>
-        <h2>
-          Conheça seu cliente e <strong>potencialize</strong> sua operação
-        </h2>
-
-        <ButtonTag
-          label="Falar com especialista"
-          size="md"
-          variant="primary"
-          path="https://wa.me/554891853696"
-        />
-      </section>
-
       {partnerName === 'microsoft' && (
         <section className={styles.contentPartner}>
-          <img
-            src="/assets/jpg/microsoft-patner.jpg"
-            alt="Parceiro Mircrosoft"
-          />
-
           <div className={styles.listPartners}>
-            <img src="/assets/jpg/infra.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/dados-ia.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/seguranca.png" alt="Parceiro Mircrosoft" />
-            <img src="/assets/jpg/modern.png" alt="Parceiro Mircrosoft" />
-            <img
-              src="/assets/jpg/modern-copilot.png"
-              alt="Parceiro Mircrosoft"
-            />
+            {listPartnes.map((l, i) => (
+              <div key={i} className={styles.itemPartner}>
+                <img src={l.image} alt="Parceiro" />
+
+                <span>{l.description}</span>
+              </div>
+            ))}
           </div>
         </section>
       )}

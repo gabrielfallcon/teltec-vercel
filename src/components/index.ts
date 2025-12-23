@@ -12,3 +12,4 @@ export * from './modal';
 export * from './form-service';
 export * from './rdStationForm';
 export * from './icon';
+export * from './html-content/html-content';

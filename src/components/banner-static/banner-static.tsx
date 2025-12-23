@@ -11,6 +11,8 @@ interface IBannerStaticProps {
   colorTitle?: string;
   colorDescription?: string;
   grafismType?: 'blue' | 'default';
+  toImage?: boolean;
+  src?: string;
 }
 
 function BannerStaticComponent({ ...props }: IBannerStaticProps) {
@@ -75,9 +77,15 @@ function BannerStaticComponent({ ...props }: IBannerStaticProps) {
           </p>
         )}
       </div>
-      {props.content && <div className={styles.form}>{props.content}</div>}
+      {!props.toImage && props.content && (
+        <div className={styles.form}>{props.content}</div>
+      )}
 
-      {props.grafismType === 'blue' ? (
+      {props.toImage && (
+        <img className={styles.img} src={props.src} alt="Image" />
+      )}
+
+      {!props.toImage && props.grafismType === 'blue' ? (
         <Image
           alt="branding"
           src="/assets/png/grafism-teltec-blue.png"

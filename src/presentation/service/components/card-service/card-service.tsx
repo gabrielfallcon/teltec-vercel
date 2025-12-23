@@ -6,9 +6,9 @@ import { useBreakpoint } from '@/hooks/useBreakpoint';
 
 interface CardServiceProps {
   image: string;
-  title: string;
+  title?: string;
   description: string;
-  id: string;
+  id?: string;
 }
 
 function CardServiceComponent({ ...props }: CardServiceProps) {
@@ -24,16 +24,18 @@ function CardServiceComponent({ ...props }: CardServiceProps) {
           width={400}
         />
         <div className={styles.descriptionCardService}>
-          <h2>{props.title}</h2>
+          {props.title && <h2>{props.title}</h2>}
 
           <p>{props.description}</p>
 
-          <ButtonTag
-            label="Conhecer solução"
-            size={isMobile ? 'lg' : 'md'}
-            variant="primary"
-            path={`/service/${props.id}`}
-          />
+          {props.id && (
+            <ButtonTag
+              label="Conhecer solução"
+              size={isMobile ? 'lg' : 'md'}
+              variant="primary"
+              path={`/service/${props.id}`}
+            />
+          )}
         </div>
       </div>
     </div>

@@ -57,6 +57,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   className={styles.imgMidia}
                   height={20}
                   width={17}
+                  priority={false}
                 />
                 {post.readingTime} min de leitura
               </span>
@@ -73,6 +74,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   height={19}
                   onClick={handleCopy}
                   width={17}
+                  priority={false}
                 />
                 Compartilhe
               </span>
@@ -83,6 +85,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   className={styles.imgMidia}
                   height={24}
                   width={24}
+                  priority={false}
                 />
               </Link>
               <Link href={linkedin}>
@@ -92,6 +95,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   className={styles.imgMidia}
                   height={24}
                   width={24}
+                  priority={false}
                 />
               </Link>
               <Link href={instagram}>
@@ -101,6 +105,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   className={styles.imgMidia}
                   height={24}
                   width={24}
+                  priority={false}
                 />
               </Link>
               <div>
@@ -114,6 +119,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                     height={10}
                     width={20}
                     onClick={handleCopy}
+                    priority={false}
                   />
                 )}
               </div>

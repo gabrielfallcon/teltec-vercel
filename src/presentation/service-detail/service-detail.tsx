@@ -148,7 +148,6 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const serviceItem = getServiceByType(id);
 
   const htmlContent = richTextToHTML(serviceItem?.bloco01Descricao ?? '');
-  console.log(id, 'id');
   return (
     <main>
       <BannerStaticTag

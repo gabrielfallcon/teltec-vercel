@@ -2,6 +2,7 @@
 import styles from './card.module.scss';
 import { useState } from 'react';
 import Image from 'next/image';
+import { ButtonTag } from '../button';
 
 interface ICardProps {
   id: string;
@@ -11,6 +12,7 @@ interface ICardProps {
   backgroundColor?: string;
   hoverCardColor?: string;
   hoverTextColor?: string;
+  button?: { label: string; path: string };
 }
 
 function CardComponent({
@@ -21,6 +23,7 @@ function CardComponent({
   backgroundColor = '',
   hoverCardColor = '',
   hoverTextColor = '',
+  button,
 }: ICardProps) {
   const [hover, setHover] = useState(false);
 
@@ -47,6 +50,15 @@ function CardComponent({
           {description}
         </p>
       </div>
+
+      {button && (
+        <ButtonTag
+          label={button.label}
+          size="md"
+          variant="primary"
+          path={button.path}
+        />
+      )}
     </div>
   );
 }

@@ -22,7 +22,7 @@
 
     & > img {
       width: 160px;
-      height: 160px;
+      height: auto !important;
     }
     @include respond-to('md') {
       flex-direction: row;

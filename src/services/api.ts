@@ -6,3 +6,21 @@ export const api = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
+// ---- BASE GENÉRICA COM CACHE ----
+export async function cachedFetch<T>(
+  url: string,
+  revalidate = 300,
+  token = ''
+): Promise<T> {
+  const res = await fetch(url, {
+    next: { revalidate },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  const data = await res.json();
+  return data;
+}

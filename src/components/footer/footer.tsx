@@ -19,6 +19,7 @@ const accordionData = [
     links: [
       { label: 'Início', sectionId: 'home' },
       { label: 'Quem somos', path: '/about' },
+      { label: 'Carreiras', path: '/careers' },
       { label: 'Fale conosco', path: '/contact' },
     ],
   },
