@@ -12,7 +12,6 @@ const routesToPrefetch = [
   '/blog?tab=blog',
   '/blog?tab=cases',
   '/blog?tab=materials',
-  '/partner',
   '/partner/microsoft',
 ];
 

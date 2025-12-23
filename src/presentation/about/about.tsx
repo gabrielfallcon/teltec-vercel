@@ -23,7 +23,8 @@ function AboutComponent({ listProccess, teltecValues }: AboutProps) {
         description="Na Teltec Data, aceleramos a transformação digital com soluções completas: consultoria estratégica, infraestrutura sob medida, Cloud, IA, Cibersegurança, FinOps e Modern Work. Da implementação ao suporte contínuo, entregamos performance, segurança e inovação em cada etapa da jornada."
         colorTitle="#121212"
         colorDescription="#626262"
-        grafismType="blue"
+        toImage
+        src="/assets/png/about.png"
       />
 
       <section className={styles.contentProccess}>

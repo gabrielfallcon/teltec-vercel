@@ -73,19 +73,6 @@ function PartnerDetailComponent({
         </ContentTag>
       </section>
 
-      <section className={styles.contentCopy}>
-        <h2>
-          Conheça seu cliente e <strong>potencialize</strong> sua operação
-        </h2>
-
-        <ButtonTag
-          label="Falar com especialista"
-          size="md"
-          variant="primary"
-          path="https://wa.me/554891853696"
-        />
-      </section>
-
       {partnerName === 'microsoft' && (
         <section className={styles.contentPartner}>
           <div className={styles.listPartners}>
