@@ -65,6 +65,11 @@ const menuItems = [
     subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
   },
   {
+    id: 'careers',
+    label: 'Carreiras',
+    href: '/careers',
+  },
+  {
     id: 'contact',
     label: 'Contato',
     href: '/contact',
