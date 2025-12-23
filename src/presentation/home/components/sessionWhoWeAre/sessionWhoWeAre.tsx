@@ -48,19 +48,19 @@ interface ClientProps {
 const clientList: ClientProps[] = [
   {
     title: 'Clientes',
-    info: 'Time multidisciplinar formado por especialistas comprometidos com a excelência em cada entrega.',
+    info: 'Atuamos com clientes de todos os portes e setores, oferecendo soluções em nuvem, dados e IA com impacto real.',
     numbers: 1000,
     path: '/assets/png/users.png',
   },
   {
     title: 'Horas de Projeto',
-    info: 'Time multidisciplinar formado por especialistas comprometidos com a excelência em cada entrega.',
+    info: 'Horas dedicadas a projetos estratégicos, nossa equipe atua com metodologia própria e foco em resultados reais.',
     numbers: 180000,
     path: '/assets/png/mouse-pointer-click.png',
   },
   {
     title: 'Certificações',
-    info: 'Time multidisciplinar formado por especialistas comprometidos com a excelência em cada entrega.',
+    info: 'Especializações em migração de Windows Server, SQL Server e bancos de dados Linux/Open Source para Azure Essas conquistas garantem qualidade, segurança e excelência em cada entrega.',
     numbers: 400,
     path: '/assets/png/rocket.png',
   },

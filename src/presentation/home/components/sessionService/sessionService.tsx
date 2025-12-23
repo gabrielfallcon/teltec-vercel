@@ -29,12 +29,12 @@ function SessionServiceComponent() {
           >
             {/* SLIDE 1 */}
             <div className={styles.contentSlider}>
-              <div
-                className={styles.contentService}
-                onClick={() => redirectTo('/service/infraestrutura-cloud')}
-              >
+              <div className={styles.contentService}>
                 <div>
-                  <div className={styles.contentCloud}>
+                  <div
+                    className={styles.contentCloud}
+                    onClick={() => redirectTo('/service/infraestrutura-cloud')}
+                  >
                     <h3>Infraestrutura Cloud</h3>
                     <p>Migre com segurança para a nuvem com a Teltec Data.</p>
                     <IconFilesTag />

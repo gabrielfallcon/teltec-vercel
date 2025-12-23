@@ -411,6 +411,14 @@
 
     .imgGPTW {
       height: 200px;
+
+      &:last-child {
+        height: 215px;
+
+        @include respond-to('md') {
+          transform: translateY(-5px);
+        }
+      }
     }
 
     @include respond-to('md') {
