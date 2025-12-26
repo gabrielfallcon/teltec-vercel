@@ -25,7 +25,7 @@ export const listPartnes: ListPartnersProps[] = [
       'Reconhece nossa atuação em segurança da informação com arquitetura Zero Trust, SOC gerenciado e ferramentas como Defender, Sentinel e Purview.',
   },
   {
-    image: '/assets/jpg/modern.png',
+    image: '/assets/jpg/modern-work.png',
     description:
       'Certifica nossa competência em soluções de produtividade e colaboração com Microsoft 365, Teams, SharePoint e Viva.',
   },

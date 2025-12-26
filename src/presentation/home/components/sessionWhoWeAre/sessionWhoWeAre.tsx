@@ -101,7 +101,7 @@ function SessionWhoWeAreComponent() {
                 <img alt={client.title} src={client.path} />
 
                 <div className={styles.boxText}>
-                  <span>Clientes</span>
+                  <span>{client.title}</span>
 
                   <CountUp to={client.numbers} />
 

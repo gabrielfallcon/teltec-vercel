@@ -1,6 +1,6 @@
 'use client';
 // import { Partner } from '@/app/partner/partnerData';
-import { ButtonTag, ContentTag, Tag } from '@/components';
+import { ButtonTag, ContentTag, FormServiceTag, Tag } from '@/components';
 import BannerStaticComponent from '@/components/banner-static/banner-static';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import clsx from 'clsx';
@@ -115,6 +115,8 @@ function PartnerDetailComponent({
           </div>
         </ContentTag>
       </section>
+
+      <FormServiceTag formId="formulario-parceiros-33a6a05a682d3fb1a8e3" />
     </main>
   );
 }
