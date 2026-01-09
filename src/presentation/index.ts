@@ -9,3 +9,4 @@ export * from './contact';
 export * from './about';
 export * from './careers';
 export * from './careers-detail';
+export * from './thanks';

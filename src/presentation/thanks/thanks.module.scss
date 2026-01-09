@@ -1,0 +1,35 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.thanks {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 100px 16px;
+  flex-direction: column;
+
+  h2 {
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 150%;
+    text-align: center;
+    color: color(text, primary);
+  }
+
+  p {
+    color: color(text, secondary);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    text-align: center;
+
+    @include respond-to('md') {
+      font-size: 24px;
+    }
+  }
+}
