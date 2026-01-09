@@ -55,8 +55,8 @@ const menuItems = [
     href: '/blog',
     subItems: [
       { id: '/blog?tab=blog', label: 'Blog' },
-      { id: '/blog?tab=cases', label: 'Cases' },
-      { id: '/blog?tab=materials', label: 'Materiais ricos' },
+      { id: '/blog?tab=case', label: 'Cases' },
+      { id: '/blog?tab=rich_material', label: 'Materiais ricos' },
     ],
   },
   {

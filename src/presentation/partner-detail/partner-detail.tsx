@@ -110,6 +110,7 @@ function PartnerDetailComponent({
                 size={isMobile ? 'lg' : 'md'}
                 variant="primary"
                 icon={<FiArrowRight size={20} color="#fafafa" />}
+                path="/service"
               />
             </div>
           </div>
