@@ -77,6 +77,8 @@ export interface Post {
   topic: Topic;
   videoUrl: string;
   richMaterialUrl: string;
+  metaTitle: string;
+  metaDescription: string;
 }
 export type Category = 'blog' | 'case' | 'rich_material';
 export type Label = 'Blog' | 'Cases' | 'Materiais ricos';
