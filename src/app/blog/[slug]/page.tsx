@@ -34,8 +34,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: post.title,
-    description: post.summary,
+    title: post.metaTitle || post.title,
+    description: post.metaDescription || post.summary,
     openGraph: {
       images: [
         {

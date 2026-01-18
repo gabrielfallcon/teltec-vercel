@@ -10,7 +10,7 @@ export const api = axios.create({
 // ---- BASE GENÉRICA COM CACHE ----
 export async function cachedFetch<T>(
   url: string,
-  revalidate = 300,
+  revalidate = 700,
   token = ''
 ): Promise<T> {
   const res = await fetch(url, {
