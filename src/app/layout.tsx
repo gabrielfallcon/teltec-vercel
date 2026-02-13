@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/inline-script-id */
 import type { Metadata } from 'next';
 import { DM_Sans } from 'next/font/google';
 import '../styles/base/_global.scss';
@@ -93,7 +94,8 @@ export default function RootLayout({
         `}
         </Script>
 
-        <script
+        <Script
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
           !function(f,b,e,v,n,t,s)
