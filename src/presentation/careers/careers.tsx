@@ -6,40 +6,42 @@ import { listSquadProps, listStepJobs, listValues } from './constants';
 import { CarrersSliderTag } from './components/slider';
 import { CarrersContentTag } from './components/carrers-content';
 import { CareersWrapper } from '@/interfaces/gupy';
+import { useTranslations } from 'next-intl';
 
 interface CareersProps {
   careers: CareersWrapper;
 }
 
 function CareersComponent({ careers }: CareersProps) {
+  const t = useTranslations('Careers');
   return (
     <main>
       <header className={styles.contentHeader}>
         <ContentTag>
           <ul className={styles.headerList}>
             <li>
-              <a href="#carrers">Carreiras</a>
+              <a href="#carrers">{t('careers')}</a>
             </li>
             <li>
-              <a href="#work">Porque trabalhar conosco?</a>
+              <a href="#work">{t('work')}</a>
             </li>
             <li>
-              <a href="#values">Valores</a>
+              <a href="#values">{t('values')}</a>
             </li>
             <li>
-              <a href="#proccess">Processo Seletivo</a>
+              <a href="#proccess">{t('process')}</a>
             </li>
             <li>
-              <a href="#testimony">Depoimentos</a>
+              <a href="#testimony">{t('testimony')}</a>
             </li>
             <li>
-              <a href="#jobs">Vagas</a>
+              <a href="#jobs">{t('jobs')}</a>
             </li>
             <li>
-              <a href="#report">Relatório</a>
+              <a href="#report">{t('report')}</a>
             </li>
             <li>
-              <a href="#partners">Parceiros</a>
+              <a href="#partners">{t('partners')}</a>
             </li>
           </ul>
         </ContentTag>
@@ -48,22 +50,13 @@ function CareersComponent({ careers }: CareersProps) {
 
       <section id="carrers" className={styles.contentWork}>
         <ContentTag>
-          <p className={styles.descriptionWork}>
-            A Teltec Data é especialista na construção de ecossistemas digitais
-            que impulsionam negócios e aceleram a transformação tecnológica.
-            Integrada ao grupo Teltec Solutions, carrega a solidez de mais de 34
-            anos de experiência no mercado brasileiro de Tecnologia da
-            Informação.
-          </p>
+          <p className={styles.descriptionWork}>{t('descriptionWork')}</p>
 
           <div className={styles.contentWorkBtn}>
-            <h2>
-              Nossa equipe é formada por profissionais que têm o desejo de
-              sempre ir além, para transformar vidas e negócios!
-            </h2>
+            <h2>{t('squadInfo.title')}</h2>
 
             <ButtonTag
-              label="Confira nossas vagas e cadastre seu currículo!"
+              label={t('squadInfo.button')}
               size="lg"
               variant="primary"
               path="#jobs"
@@ -74,9 +67,7 @@ function CareersComponent({ careers }: CareersProps) {
 
       <section id="work" className={styles.contentSquadPropsList}>
         <ContentTag>
-          <h2 className={styles.squadTitle}>
-            Por que se juntar a nossa equipe?
-          </h2>
+          <h2 className={styles.squadTitle}>{t('work.title')}</h2>
           <div className={styles.contentWrapCards}>
             {listSquadProps.map((value, index) => (
               <CardTag
@@ -96,7 +87,7 @@ function CareersComponent({ careers }: CareersProps) {
 
       <section id="values" className={styles.contentListValues}>
         <ContentTag>
-          <h2 className={styles.titleValue}>Nossos Valores</h2>
+          <h2 className={styles.titleValue}>{t('values.title')}</h2>
 
           <div className={styles.contentCardValues}>
             {listValues.map((v, i) => (
@@ -113,16 +104,17 @@ function CareersComponent({ careers }: CareersProps) {
       <section id="proccess" className={styles.contentStepJob}>
         <ContentTag>
           <div className={styles.contentStepJobTitle}>
-            <h2 className={styles.titleStepJob}>Processo Seletivo</h2>
-            <span>
-              Conte com nosso time de Talent Acquisition do início ao fim.
-            </span>
+            <h2 className={styles.titleStepJob}>{t('process.title')}</h2>
+            <span>{t('process.info')}</span>
           </div>
 
           <div className={styles.contentCardStepJob}>
             {listStepJobs.map((s, i) => (
               <div key={i} className={styles.contentStepJobItem}>
-                <p>Etapa {i + 1}:</p>
+                <p>
+                  {' '}
+                  {t('process.step')} {i + 1}:
+                </p>
 
                 <span>{s.step}</span>
               </div>
@@ -130,7 +122,7 @@ function CareersComponent({ careers }: CareersProps) {
           </div>
 
           <ButtonTag
-            label="Confira Nossas Vagas >"
+            label={t('process.btn')}
             size="md"
             variant="primary"
             path="#jobs"
@@ -145,13 +137,10 @@ function CareersComponent({ careers }: CareersProps) {
       <section id="report" className={styles.contentGPTW}>
         <ContentTag>
           <div className={styles.contentText}>
-            <h2>
-              Quer conhecer nosso dia a dia? Acompanhe nosso LinkedIn e faça
-              parte de uma empresa GPTW
-            </h2>
+            <h2>{t('report.title')}</h2>
 
             <ButtonTag
-              label="Acessar"
+              label={t('report.button')}
               size="md"
               variant="primary"
               path="https://www.linkedin.com/company/teltec-data/"

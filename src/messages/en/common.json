@@ -1,0 +1,455 @@
+{
+  "Header": {
+    "menuItems": {
+      "home": "Home",
+      "about": "About Us",
+      "services": {
+        "label": "IT Services",
+        "subMenu": {
+          "service01": "Cloud Infrastructure Solutions",
+          "service02": "Cloud Cost Optimization (FinOps)",
+          "service03": "Data Analytics & Artificial Intelligence",
+          "service04": "Modern Workplace & Microsoft 365",
+          "service05": "Cybersecurity & IT Governance",
+          "service06": "Application Modernization & Innovation"
+        }
+      },
+      "startup": "Startups & ISVs",
+      "blog": {
+        "label": "Data & Technology Insights",
+        "subMenu": {
+          "blog01": "Technology Blog",
+          "blog02": "Success Stories & Case Studies",
+          "blog03": "Whitepapers & eBooks"
+        }
+      },
+      "partner": {
+        "label": "Technology Partners",
+        "subMenu": {
+          "partner01": "Microsoft Solutions Partner"
+        }
+      },
+      "careers": "Careers",
+      "contact": "Contact Us"
+    }
+  },
+
+  "Footer": {
+    "accordionData": {
+      "TeltecData": {
+        "title": "Teltec Data",
+        "links": {
+          "home": "Home",
+          "careers": "Careers",
+          "contact": "Contact Us"
+        }
+      },
+      "Services": {
+        "title": "IT Services",
+        "links": {
+          "service01": "Cloud Infrastructure Solutions",
+          "service02": "Cloud Cost Optimization (FinOps)",
+          "service03": "Data Analytics & Artificial Intelligence",
+          "service04": "Modern Workplace & Microsoft 365",
+          "service05": "Cybersecurity & IT Governance",
+          "service06": "Application Modernization & Innovation"
+        }
+      },
+      "Startups": {
+        "title": "Startups & ISVs",
+        "links": {
+          "startup01": "ISV Program"
+        }
+      },
+      "MundoData": {
+        "title": "Insights",
+        "links": {
+          "blog": "Technology Blog",
+          "cases": "Case Studies",
+          "materials": "Premium Resources"
+        }
+      },
+      "Partners": {
+        "title": "Partners",
+        "links": {
+          "microsoft": "Microsoft"
+        }
+      }
+    },
+    "address": "Address",
+    "contact": "Contact",
+    "dataProtectionOfficer": "Data Protection Officer (DPO)",
+    "phone": "Phone",
+    "policy": "© 2025 Teltec Data. All rights reserved.",
+    "privacy": "Privacy Policy",
+    "corporate": "Corporate Policy",
+    "toBackTop": "Back to Top"
+  },
+
+  "Home": {
+    "service": {
+      "title": "Enterprise IT Services",
+      "slide01": {
+        "contentCloud": {
+          "title": "Cloud Infrastructure Solutions",
+          "info": "Securely migrate and modernize your IT environment with Microsoft Azure and enterprise-grade cloud architecture."
+        },
+        "contentManager": {
+          "title": "Cloud Cost Optimization (FinOps)",
+          "info": "Gain full visibility and control over cloud spending while maximizing performance and ROI."
+        },
+        "contentIa": {
+          "title": "Data Analytics & Artificial Intelligence",
+          "info": "Turn data into strategic insights with advanced analytics and AI-driven solutions."
+        }
+      },
+      "slide02": {
+        "modernWork": {
+          "title": "Modern Workplace & Microsoft 365",
+          "info": "Enhance productivity, collaboration and digital employee experience with Microsoft 365 solutions."
+        },
+        "security": {
+          "title": "Cybersecurity & IT Governance",
+          "info": "Protect your business with Zero Trust architecture and advanced cybersecurity frameworks."
+        },
+        "applications": {
+          "title": "Application Modernization & Innovation",
+          "info": "Build, modernize and scale applications with Microsoft Azure and cloud-native technologies."
+        }
+      }
+    },
+
+    "whoWeAre": {
+      "tag": "About Teltec Data",
+      "title": "Discover",
+      "titleStrong": "Teltec Data",
+      "description01": "We are a Brazilian technology company specialized in digital transformation, cloud computing, cybersecurity, and AI-driven enterprise solutions. Our mission is to empower organizations through innovation, efficiency, and strategic IT modernization.",
+      "description02": "More than delivering technology solutions, we build long-term partnerships focused on measurable business impact. From cloud migration to continuous optimization, we support our clients at every stage of their digital transformation journey.",
+      "clientNumbersList": {
+        "item01": {
+          "title": "Clients",
+          "description": "We serve organizations of all sizes and industries, delivering cloud, data analytics and AI solutions with measurable business impact."
+        },
+        "item02": {
+          "title": "Project Hours",
+          "description": "Thousands of hours dedicated to strategic IT projects, driven by proprietary methodologies and performance-focused execution."
+        },
+        "item03": {
+          "title": "Certifications",
+          "description": "Advanced specializations in Windows Server, SQL Server and Linux/Open Source migrations to Microsoft Azure — ensuring quality, security and excellence in every delivery."
+        }
+      },
+      "contentValues": {
+        "info": "Across industries, we combine technical expertise, innovation and close collaboration to accelerate digital transformation with scalable, secure and results-driven IT strategies.",
+        "subtitle": "What Makes Us Different"
+      },
+      "listValues": {
+        "item01": {
+          "title": "Consultative & Human-Centered Approach",
+          "description": "We do not simply deploy technology. We co-create strategic solutions aligned with business objectives, simplifying complexity and focusing on real impact."
+        },
+        "item02": {
+          "title": "Proprietary Methodologies & IT Governance",
+          "description": "Delivery frameworks that combine security, operational efficiency and predictability — from assessment to ongoing managed services."
+        },
+        "item03": {
+          "title": "End-to-End Digital Transformation",
+          "description": "Migration, modernization, optimization and continuous evolution — covering the full lifecycle of enterprise IT environments."
+        },
+        "item04": {
+          "title": "Agility Through Proximity",
+          "description": "Direct communication, fast response times and strategic alignment — accelerating the path from idea to implementation."
+        }
+      },
+
+      "title": "Welcome to Teltec",
+      "description": "Enterprise Technology Solutions Designed for Sustainable Growth"
+    },
+
+    "sessionClients": {
+      "title": "Our Clients"
+    },
+
+    "sessionBlog": {
+      "title": "Latest Insights",
+      "header": {
+        "title": "Stay ahead with expert insights on Cloud Computing, Cybersecurity, Data Analytics and Digital Transformation.",
+        "button": "View All Articles"
+      },
+      "postBlog": {
+        "readingTime": "minutes read"
+      },
+      "button": "View All"
+    },
+
+    "newsletter": {
+      "title01": "Subscribe to our",
+      "titleStrong": "Newsletter",
+      "title02": " and receive exclusive insights, trends and expert content on enterprise technology."
+    }
+  },
+  "About": {
+    "banner": {
+      "title": "About Us",
+      "description": "At Teltec Data, we accelerate digital transformation through comprehensive solutions: strategic consulting, tailored infrastructure, Cloud, AI, Cybersecurity, FinOps and Modern Work. From implementation to continuous support, we deliver performance, security and innovation at every stage of the journey."
+    },
+    "contentProccess": {
+      "title": "How Our Process Works",
+      "listproccess": {
+        "item01": {
+          "title": "Personalized Consulting and Assessment",
+          "description": "Our goal is to ensure a smooth digital transition. Our team is involved from the beginning to the end of each project."
+        },
+        "item02": {
+          "title": "Tailored Digital Infrastructure",
+          "description": "Through our technical expertise, we design and implement the ideal solution for each client."
+        },
+        "item03": {
+          "title": "Cloud, AI, Cybersecurity, FinOps and Modern Work",
+          "description": "360° solutions to drive digital transformation across all areas of your organization."
+        },
+        "item04": {
+          "title": "Strategic Implementation",
+          "description": "Onboarding technologies that enhance company performance and operational efficiency."
+        },
+        "item05": {
+          "title": "Cost Optimization",
+          "description": "Cost reduction and greater operational enablement, eliminating unnecessary expenses."
+        },
+        "item06": {
+          "title": "Continuous Support",
+          "description": "A specialized team available to answer questions, provide guidance and solve day-to-day challenges."
+        }
+      },
+      "contentValues": {
+        "item01": {
+          "title": "Today",
+          "description": "Teltec Data acts as a trusted partner in digital transformation, delivering a comprehensive technology ecosystem that supports clients at every stage of their journey."
+        },
+        "item02": {
+          "title": "How",
+          "description": "We combine experience and innovation to deliver digital solutions that transform businesses. We operate through strategic consulting, tailored infrastructure, Cloud, AI, Cybersecurity, FinOps and Modern Work, ensuring performance, security and scalability. All of this is supported by agile implementation, cost optimization and continuous support, enabling each client to move confidently toward the future."
+        },
+        "item03": {
+          "title": "Tomorrow",
+          "description": "To become the leading technology business partner for Brazilian companies, delivering innovative, reliable and strategic solutions that drive digital evolution and create measurable impact on our clients’ results."
+        }
+      }
+    }
+  },
+
+  "Blog": {
+    "banner": {
+      "title": "Blog"
+    },
+    "show_topics": "Show more",
+    "hide_topics": "Show less",
+    "loadMore": "Load more",
+    "loadLess": "Load less",
+    "blog": "Blog",
+    "cases": "Case Studies",
+    "rich_material": "Rich Materials"
+  },
+
+  "BlogDetails": {
+    "banner": {
+      "title": "Blog"
+    },
+    "readingTime": "minutes read",
+    "publishedOn": "Published on",
+    "by": "By",
+    "share": "Share",
+    "copied": "Copied!",
+    "copyLink": "Copy link"
+  },
+
+  "Careers": {
+    "contentHeader": {
+      "careers": "Careers",
+      "work": "Why work with us?",
+      "values": "Values",
+      "proccess": "Recruitment Process",
+      "testimony": "Testimonials",
+      "jobs": "Open Positions",
+      "report": "Report",
+      "partners": "Partners"
+    },
+    "descriptionWork": "Teltec Data specializes in building digital ecosystems that drive business growth and accelerate technological transformation. As part of the Teltec Solutions group, we bring over 34 years of experience in the Brazilian Information Technology market.",
+    "squadInfo": {
+      "title": "Our team is made up of professionals who constantly strive to go beyond expectations, transforming lives and businesses!",
+      "button": "Explore our open positions and submit your resume!"
+    },
+    "work": {
+      "title": "Why join our team?"
+    },
+    "values": {
+      "title": "Our Values"
+    },
+    "proccess": {
+      "title": "Recruitment Process",
+      "info": "Count on our Talent Acquisition team from start to finish.",
+      "step": "Step",
+      "btn": "View open positions"
+    },
+    "testimony": {
+      "title": "What our employees say about us"
+    },
+    "report": {
+      "title": "Want to learn more about our daily routine? Follow us on LinkedIn and be part of a GPTW-certified company.",
+      "button": "Access"
+    },
+    "careers": {
+      "title": "Careers",
+      "viewJob": "View job openings"
+    }
+  },
+
+  "CareersDetail": {
+    "pcdOpportunity": "This opportunity is also available for people with disabilities",
+    "local": "Location",
+    "applyNow": "Apply now >",
+    "responsibilitiesAndAttributes": "Responsibilities and Duties",
+    "requirementsAndQualifications": "Requirements and Qualifications",
+    "benefits": {
+      "bestBenefits": "The best benefits, only with us!",
+      "description": "We are relentless in our pursuit of excellence and constantly seek new partnerships to provide a healthier and happier life for all our employees."
+    }
+  },
+
+  "Contact": {
+    "banner": {
+      "title": "Contact Us"
+    },
+    "contentPrivacy": {
+      "title": "My Privacy",
+      "description": "The General Data Protection Law (LGPD) – Law No. 13,709/2018 – is the Brazilian legislation that regulates the processing of personal data. It came into effect in August 2020. Its purpose is to create a legal security framework, standardizing rules and practices in order to promote the protection of personal data of every individual within Brazilian territory.",
+      "info": "In compliance with LGPD, Teltec Data has made the email address available",
+      "info2": "so that data subjects may request updates, obtain information, delete their data, among other requests.",
+      "button": "Privacy Policy",
+      "signature": {
+        "title": "Data Protection Officer",
+        "name": "Cesar Schmitzhaus",
+        "position": "Technology and Innovation Director"
+      }
+    }
+  },
+
+  "Partner": {
+    "banner": {
+      "title": "Cutting-edge technology with the leading players in the market",
+      "description": "We work side by side with the world’s leading technology companies to deliver modern, reliable and tailored solutions."
+    },
+    "partnerList": {
+      "title01": "Discover our partners and",
+      "titleStrong": "accelerate",
+      "title02": "your results"
+    },
+    "serviceContent": {
+      "tserviceTagg": "What We Offer",
+      "title": "Our",
+      "titleStrong": "Services",
+      "description01": "At Teltec Data, we believe every company holds great potential, and that the right technology, applied intelligently, can unlock it.",
+      "description02": "More than offering IT services, we help organizations break old limitations, gain speed, make clearer decisions and respond to change with agility.",
+      "button": "Explore services"
+    }
+  },
+  "PartnerDetail": {
+    "tag": "What We Offer",
+    "button": "Explore services"
+  },
+  "Services": {
+    "header": {
+      "title": "How We Work",
+      "description": {
+        "p1": "We combine cutting-edge technology, strategic vision and close collaboration to deliver solutions in cloud computing, data, security, artificial intelligence, automation and more. Our approach is flexible, scalable and aligned with the real needs of each business.",
+        "p2": "Explore each of our areas of expertise and discover how we help companies modernize their operations, accelerate innovation and achieve new levels of efficiency."
+      }
+    },
+    "list": {
+      "costManagement": {
+        "title": "Cloud Cost Management",
+        "description": "Transform your cloud management with security, efficiency and cost reduction."
+      },
+      "cloudInfra": {
+        "title": "Cloud Infrastructure",
+        "description": "Migrate securely to the cloud with Teltec Data."
+      },
+      "security": {
+        "title": "Security & Governance",
+        "description": "Protect your data with intelligence and Zero Trust architecture."
+      },
+      "dataAi": {
+        "title": "Data & AI",
+        "description": "Make smarter decisions with data and artificial intelligence."
+      },
+      "modernWork": {
+        "title": "Modern Workplace",
+        "description": "Productivity, collaboration and digital experience with Microsoft 365."
+      },
+      "appInnovation": {
+        "title": "Application Innovation",
+        "description": "Agility and scalability with modern development on Azure."
+      }
+    }
+  },
+  "ServiceDetail": {
+    "video": {
+      "requirement": "To participate, your company must be a digital business and consume Microsoft Azure through Teltec Data."
+    },
+    "isv": {
+      "title": "Three pillars for <strong>real results</strong>",
+      "subtitle": "To deliver value, the ISV Program is structured around three main pillars",
+      "button": "More Details",
+      "consulting": {
+        "title": "Technical Consulting",
+        "cardDescription": "Count on an accessible, supportive and <strong>highly qualified</strong> team. See what our technical expertise includes.",
+        "modal": {
+          "title": "Technical Consulting",
+          "intro": "Count on an accessible, supportive and highly qualified team. Our technical services include:",
+          "items": [
+            "ATSC | Advisor",
+            "Migration plan and architecture review",
+            "Security, cost and adoption assessments"
+          ],
+          "extraIntro": "You also get direct access to our specialists through personalized sessions:",
+          "extraItems": [
+            "Teltec Day: technical sessions for planning and evolution",
+            "Ask The Expert: hands-on post-sales activities and technical support"
+          ]
+        }
+      },
+      "goToMarket": {
+        "title": "Go to Market",
+        "cardDescription": "Your brand gains <strong>reach</strong>, <strong>credibility</strong> and <strong>positioning</strong>. Learn how we can support you.",
+        "modal": {
+          "title": "Go to Market",
+          "intro": "Your growth also depends on visibility. That’s why we support you with:",
+          "items": [
+            "Promotion of success stories across Microsoft, Teltec Data and media channels",
+            "Publications on the Teltec Data blog and social media",
+            "Email campaigns to strategic clients and leads",
+            "Support for entry into the Microsoft Marketplace"
+          ]
+        }
+      },
+      "support": {
+        "title": "Specialized Support",
+        "cardDescription": "Use Microsoft Azure with greater efficiency, predictability and results. Discover the benefits.",
+        "modal": {
+          "title": "Specialized Support",
+          "intro": "Our support goes beyond standard service. Here you get:",
+          "items": [
+            "Greater agility and reduced waiting time",
+            "Fast resolution with direct contact with specialists",
+            "Integration with Microsoft for critical cases"
+          ]
+        }
+      }
+    }
+  },
+
+  "Thanks": {
+    "title": "Thank You",
+    "info": "Your message has been successfully sent. We will contact you shortly."
+  }
+}

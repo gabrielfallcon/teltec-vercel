@@ -9,10 +9,12 @@ import { IconAmbition } from '@/components/lottie/ambition';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import clsx from 'clsx';
 import { useRedirect } from '@/hooks/useRedirect';
+import { useTranslations } from 'next-intl';
 
 function SessionServiceComponent() {
   const [slide, setSlide] = useState(0);
   const { redirectTo } = useRedirect();
+  const t = useTranslations('Home');
 
   const nextSlide = () => setSlide(prev => Math.min(prev + 1, 1));
   const prevSlide = () => setSlide(prev => Math.max(prev - 1, 0));
@@ -20,7 +22,7 @@ function SessionServiceComponent() {
   return (
     <section className={styles.sessionService}>
       <ContentTag>
-        <h2 className={styles.title}>Serviços</h2>
+        <h2 className={styles.title}>{t('service.title')}</h2>
 
         <div className={styles.sliderWrapper}>
           <div
@@ -35,8 +37,8 @@ function SessionServiceComponent() {
                     className={styles.contentCloud}
                     onClick={() => redirectTo('/service/infraestrutura-cloud')}
                   >
-                    <h3>Infraestrutura Cloud</h3>
-                    <p>Migre com segurança para a nuvem com a Teltec Data.</p>
+                    <h3>{t('service.slide01.contentCloud.title')}</h3>
+                    <p>{t('service.slide01.contentCloud.info')}</p>
                     <IconFilesTag />
                   </div>
 
@@ -46,11 +48,8 @@ function SessionServiceComponent() {
                       redirectTo('/service/gestao-de-custos-na-nuvem')
                     }
                   >
-                    <h3>Gestão de Custos na Nuvem</h3>
-                    <p>
-                      Modernize sua operação com controle total de custos na
-                      nuvem.
-                    </p>
+                    <h3>{t('service.slide01.contentManager.title')}</h3>
+                    <p>{t('service.slide01.contentManager.info')}</p>
 
                     <img
                       src="/assets/png/phone-service.png"
@@ -64,10 +63,8 @@ function SessionServiceComponent() {
                   onClick={() => redirectTo('/service/dados-e-ia')}
                 >
                   <div>
-                    <h3>Dados e IA</h3>
-                    <p>
-                      Decisões inteligentes com dados e inteligência artificial
-                    </p>
+                    <h3>{t('service.slide01.contentIa.title')}</h3>
+                    <p>{t('service.slide01.contentIa.info')}</p>
                   </div>
                   <IconTechTag />
                 </div>
@@ -84,11 +81,8 @@ function SessionServiceComponent() {
                       redirectTo('/service/ambiente-de-trabalho-moderno ')
                     }
                   >
-                    <h3>Ambiente de Trabalho Moderno</h3>
-                    <p>
-                      Produtividade, colaboração e experiência digital com
-                      Microsoft 365
-                    </p>
+                    <h3>{t('service.slide02.modernWork.title')}</h3>
+                    <p>{t('service.slide02.modernWork.info')}</p>
                     <IconAmbition />
                   </div>
 
@@ -98,11 +92,8 @@ function SessionServiceComponent() {
                       redirectTo('/service/seguranca-e-governanca')
                     }
                   >
-                    <h3>Segurança e Governança</h3>
-                    <p>
-                      Proteja seus dados com inteligência e arquitetura Zero
-                      Trust
-                    </p>
+                    <h3>{t('service.slide02.security.title')}</h3>
+                    <p>{t('service.slide02.security.info')}</p>
                     <IconSecurity />
                   </div>
                 </div>
@@ -112,11 +103,8 @@ function SessionServiceComponent() {
                   onClick={() => redirectTo('/service/inovacao-de-aplicacoes ')}
                 >
                   <div>
-                    <h3>Inovação de Aplicações</h3>
-                    <p>
-                      Agilidade e escalabilidade com desenvolvimento moderno no
-                      Azure
-                    </p>
+                    <h3>{t('service.slide02.applications.title')}</h3>
+                    <p>{t('service.slide02.applications.info')}</p>
                   </div>
                   <IconInovation />
                 </div>

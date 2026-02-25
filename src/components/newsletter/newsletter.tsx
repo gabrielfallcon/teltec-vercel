@@ -3,16 +3,18 @@ import Image from 'next/image';
 import { ContentTag } from '../content';
 import styles from './newsletter.module.scss';
 import { RDStationFormTag } from '../rdStationForm';
+import { useTranslations } from 'next-intl';
 
 function NewsletterComponent() {
+  const t = useTranslations('Home.newsletter');
+
   return (
     <div id="contato" className={styles.newsletterWrapper}>
       <ContentTag>
         <div className={styles.contentNewsletter}>
           <div className={styles.descriptionNewsletter}>
             <h2>
-              Assine nossa <strong>newsletter</strong>, e receba insights,
-              conteúdos e tendências!
+              {t('title01')} <strong>{t('titleStrong')}</strong>, {t('title02')}
             </h2>
           </div>
 

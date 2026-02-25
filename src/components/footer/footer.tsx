@@ -12,57 +12,7 @@ import {
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-
-const accordionData = [
-  {
-    title: 'Teltec Data',
-    links: [
-      { label: 'Início', sectionId: 'home' },
-      { label: 'Quem somos', path: '/about' },
-      { label: 'Carreiras', path: '/careers' },
-      { label: 'Fale conosco', path: '/contact' },
-    ],
-  },
-  {
-    title: 'Serviços',
-    links: [
-      {
-        label: 'Gestão de Custos na Nuvem',
-        path: '/service/gestao-de-custos-na-nuvem',
-      },
-      { label: 'Infraestrutura Cloud', path: '/service/infraestrutura-cloud' },
-      {
-        label: 'Segurança e Governança',
-        path: '/service/seguranca-e-governanca',
-      },
-      { label: 'Dados e IA', path: '/service/dados-e-ia' },
-      {
-        label: 'Ambiente de Trabalho Moderno',
-        path: '/service/ambiente-de-trabalho-moderno',
-      },
-      {
-        label: 'Inovação de Aplicações',
-        path: '/service/inovacao-de-aplicacoes',
-      },
-    ],
-  },
-  {
-    title: 'Startup',
-    links: [{ label: 'ISV', path: '/service/isv' }],
-  },
-  {
-    title: 'Mundo Data',
-    links: [
-      { label: 'Blog', path: '/blog?tab=blog' },
-      { label: 'Cases', path: '/blog?tab=cases' },
-      { label: 'Materiais ricos', path: '/blog?tab=materials' },
-    ],
-  },
-  {
-    title: 'Parceiros',
-    links: [{ label: 'Microsoft', path: '/partner/microsoft' }],
-  },
-];
+import { useTranslations } from 'next-intl';
 
 const socialLinks = {
   instagram: 'https://www.instagram.com/teltecdata/',
@@ -80,6 +30,7 @@ function FooterComponent() {
   const [openIndexes, setOpenIndexes] = useState<number[]>([]);
   const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
+  const t = useTranslations('Footer');
 
   const scrollToSection = (id: string) => {
     if (window.location.pathname === '/') {
@@ -106,6 +57,88 @@ function FooterComponent() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const accordionData = [
+    {
+      title: t('accordionData.TeltecData.title'),
+      links: [
+        { label: t('accordionData.TeltecData.links.home'), sectionId: 'home' },
+        {
+          label: t('accordionData.TeltecData.links.careers'),
+          path: '/careers',
+        },
+        {
+          label: t('accordionData.TeltecData.links.contact'),
+          path: '/contact',
+        },
+      ],
+    },
+    {
+      title: t('accordionData.Services.title'),
+      links: [
+        {
+          label: t('accordionData.Services.links.service02'),
+          path: '/service/gestao-de-custos-na-nuvem',
+        },
+        {
+          label: t('accordionData.Services.links.service01'),
+          path: '/service/infraestrutura-cloud',
+        },
+        {
+          label: t('accordionData.Services.links.service05'),
+          path: '/service/seguranca-e-governanca',
+        },
+        {
+          label: t('accordionData.Services.links.service03'),
+          path: '/service/dados-e-ia',
+        },
+        {
+          label: t('accordionData.Services.links.service04'),
+          path: '/service/ambiente-de-trabalho-moderno',
+        },
+        {
+          label: t('accordionData.Services.links.service06'),
+          path: '/service/inovacao-de-aplicacoes',
+        },
+      ],
+    },
+    {
+      title: t('accordionData.Startups.title'),
+
+      links: [
+        {
+          label: t('accordionData.Startups.links.startup01'),
+          path: '/service/isv',
+        },
+      ],
+    },
+    {
+      title: t('accordionData.MundoData.title'),
+      links: [
+        {
+          label: t('accordionData.MundoData.links.blog'),
+          path: '/blog?tab=blog',
+        },
+        {
+          label: t('accordionData.MundoData.links.cases'),
+          path: '/blog?tab=cases',
+        },
+        {
+          label: t('accordionData.MundoData.links.materials'),
+          path: '/blog?tab=materials',
+        },
+      ],
+    },
+    {
+      title: t('accordionData.Partners.title'),
+      links: [
+        {
+          label: t('accordionData.Partners.links.microsoft'),
+          path: '/partner/microsoft',
+        },
+      ],
+    },
+  ];
 
   useEffect(() => {
     const checkMobile = () => {
@@ -179,7 +212,7 @@ function FooterComponent() {
 
         <div className={styles.listContacts}>
           <div className={styles.itemContact}>
-            <p>Endereço</p>
+            <p>{t('address')}</p>
             <Link
               href="https://maps.google.com/?q=R. Henri Dunant, 873 – Chácara Santo Antônio, São Paulo"
               target="_blank"
@@ -190,7 +223,7 @@ function FooterComponent() {
             </Link>
           </div>
           <div className={styles.itemContact}>
-            <p>Contato</p>
+            <p>{t('contact')}</p>
             <Link
               href="mailto:contato@teltecdata.com.br"
               target="_blank"
@@ -201,7 +234,7 @@ function FooterComponent() {
             </Link>
           </div>
           <div className={styles.itemContact}>
-            <p>Data Protection Officer</p>
+            <p>{t('dataProtectionOfficer')}</p>
             <Link
               href="mailto:dpo@teltecdata.com.br"
               target="_blank"
@@ -211,7 +244,7 @@ function FooterComponent() {
             </Link>
           </div>
           <div className={styles.itemContact}>
-            <p>Telefone</p>
+            <p>{t('phone')}</p>
             <Link
               href="tel:+551135086180"
               target="_blank"
@@ -224,17 +257,17 @@ function FooterComponent() {
 
         <div className={styles.copyright}>
           <Link target="_blank" href="/policy-security">
-            © 2025 Teltec Data 2025. Todos os direitos reservados.
+            {t('policy')}
           </Link>
           <div>
             <Link target="_blank" href="/policy-security">
-              Política de Privacidade
+              {t('privacy')}
             </Link>
             <Link
               target="_blank"
               href="https://teltecsolutions.com.br/politica-corporativa-de-seguranca-da-informacao.pdf?v=4"
             >
-              Política Corporativa
+              {t('corporate')}
             </Link>
           </div>
         </div>
@@ -308,7 +341,7 @@ function FooterComponent() {
           </ul>
 
           <div className={styles.boxBackToUp}>
-            {!isMobile && <span>Voltar ao topo</span>}
+            {!isMobile && <span>{t('toBackTop')}</span>}
             <div className={styles.circleBtn} onClick={scrollToTop}>
               <FiArrowUp size={18} color="#121212" />
             </div>

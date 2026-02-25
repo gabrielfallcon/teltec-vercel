@@ -11,6 +11,7 @@ import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { getPartnerByType } from '@/utils/mappers';
 import { richTextToHTML } from '@/utils/format';
 import { listPartnes } from './constants';
+import { useTranslations } from 'next-intl';
 
 interface IPartnerDetailProps {
   partners: PartnerItemFromAPI[];
@@ -22,6 +23,7 @@ function PartnerDetailComponent({
   partners,
 }: IPartnerDetailProps) {
   const { isMobile } = useBreakpoint();
+  const t = useTranslations('PartnerDetail');
 
   const partnerItem = getPartnerByType(partnerName, partners);
 
@@ -99,14 +101,14 @@ function PartnerDetailComponent({
             />
 
             <div className={styles.serviceDescription}>
-              <Tag>O que oferecemos</Tag>
+              <Tag>{t('tag')}</Tag>
 
               <h2>{partnerItem?.nossosServicosTitulo}</h2>
 
               <div dangerouslySetInnerHTML={{ __html: htmlContent02 }} />
 
               <ButtonTag
-                label="Conhecer serviços"
+                label={t('button')}
                 size={isMobile ? 'lg' : 'md'}
                 variant="primary"
                 icon={<FiArrowRight size={20} color="#fafafa" />}

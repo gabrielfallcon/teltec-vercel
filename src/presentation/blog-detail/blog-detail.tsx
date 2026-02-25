@@ -8,6 +8,7 @@ import { formatDate, getShareUrls } from '@/utils/utils';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { richTextToHTML } from '@/utils/format';
+import { useTranslations } from 'next-intl';
 interface IBlogDetailProps {
   post: Post;
 }
@@ -15,6 +16,7 @@ interface IBlogDetailProps {
 function BlogDetailComponent({ post }: IBlogDetailProps) {
   const [copied, setCopied] = useState<boolean>(false);
   const [postUrl, setPostUrl] = useState<string>('');
+  const t = useTranslations('BlogDetail');
 
   const postTitle = post.title;
 
@@ -59,10 +61,14 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   width={17}
                   priority={false}
                 />
-                {post.readingTime} min de leitura
+                {post.readingTime} {t('readingTime')}
               </span>
-              <span>Publicado em {formatDate(post.createdAt)}</span>
-              <span>Por {post?.author?.name}</span>
+              <span>
+                {t('publishedOn')} {formatDate(post.createdAt)}
+              </span>
+              <span>
+                {t('by')} {post?.author?.name}
+              </span>
             </div>
 
             <div className={styles.boxMidia}>
@@ -76,7 +82,7 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
                   width={17}
                   priority={false}
                 />
-                Compartilhe
+                {t('share')}
               </span>
               <Link href={whatsapp}>
                 <Image
@@ -110,10 +116,10 @@ function BlogDetailComponent({ post }: IBlogDetailProps) {
               </Link>
               <div>
                 {copied ? (
-                  'Copiado!'
+                  t('copied')
                 ) : (
                   <Image
-                    alt="Copiar link"
+                    alt={t('copyLink')}
                     src="/assets/png/copy.png"
                     className={styles.imgMidia}
                     height={10}

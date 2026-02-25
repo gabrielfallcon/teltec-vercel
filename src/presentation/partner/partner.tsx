@@ -14,6 +14,7 @@ import { FiArrowRight } from 'react-icons/fi';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { Partner } from './components/partner-slider/partner-slider';
 import { PartnerSliderTag } from './components';
+import { useTranslations } from 'next-intl';
 
 const partners: Partner[] = [
   {
@@ -56,20 +57,22 @@ const partners: Partner[] = [
 
 function PartnerComponent() {
   const { isMobile } = useBreakpoint();
+  const t = useTranslations('Partner');
 
   return (
     <>
       <div className={styles.partnerWrapper}>
         <BannerStaticTag
           backgroundColor="#13294B"
-          title="Tecnologia de ponta, com os principais players do mercado"
-          description="Trabalhamos lado a lado com os principais nomes da tecnologia global para entregar soluções modernas, confiáveis e sob medida"
+          title={t('banner.title')}
+          description={t('banner.description')}
           logo="/assets/png/microsoft-logo.png"
         />
         <section className={styles.partnerList}>
           <h2>
-            Conheça nossos parceiros e <strong>impulsione</strong> seus
-            resultados
+            {t('partnerList.title01')}{' '}
+            <strong>{t('partnerList.titleStrong')}</strong>{' '}
+            {t('partnerList.title02')}
           </h2>
 
           <PartnerSliderTag partners={partners} />
@@ -86,27 +89,19 @@ function PartnerComponent() {
               />
 
               <div className={styles.serviceDescription}>
-                <Tag>O que oferecemos</Tag>
+                <Tag>{t('serviceContent.serviceTag')}</Tag>
 
                 <h2>
-                  Nossos <strong>serviços</strong>
+                  {t('serviceContent.title')}{' '}
+                  <strong>{t('serviceContent.titleStrong')}</strong>
                 </h2>
 
-                <p>
-                  Na Teltec Data, acreditamos que toda empresa carrega grandes
-                  possibilidades, e que a tecnologia certa, aplicada com
-                  inteligência, pode desbloquear esse potencial.
-                </p>
+                <p>{t('serviceContent.description01')}</p>
 
-                <p>
-                  Mais do que oferecer serviços no campo da tecnologia da
-                  informação, ajudamos organizações a romper limites antigos,
-                  ganhar velocidade, tomar decisões mais claras e responder ao
-                  novo com agilidade.
-                </p>
+                <p>{t('serviceContent.description02')}</p>
 
                 <ButtonTag
-                  label="Conhecer serviços"
+                  label={t('button')}
                   size={isMobile ? 'lg' : 'md'}
                   variant="primary"
                   icon={<FiArrowRight size={20} color="#fafafa" />}

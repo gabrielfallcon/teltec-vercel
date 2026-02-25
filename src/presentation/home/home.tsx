@@ -19,6 +19,7 @@ interface HomeProps {
 
 function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
   console.log(banners);
+
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
@@ -26,13 +27,9 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
       <section id="home" className={styles.sessionBanner}>
         <BannerTag />
       </section>
-
       <SessionServiceTag />
-
       <SessionWhoWeAreTag />
-
       <SessionClientsTag clientList={clientList} />
-
       <SessionBlogTag listPosts={listPosts} />
       <NewsletterTag />
     </div>

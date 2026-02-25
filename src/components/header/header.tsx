@@ -15,67 +15,8 @@ import {
 } from 'react-icons/fi';
 import { ContentTag } from '../content';
 import Link from 'next/link';
-
-const menuItems = [
-  { id: 'home', label: 'Início', href: '/' },
-  { id: 'sobre', label: 'Quem somos', href: '/about' },
-  {
-    id: 'servicos',
-    label: 'Serviços',
-    href: '/service',
-    subItems: [
-      {
-        id: '/service/gestao-de-custos-na-nuvem',
-        label: 'Gestão de Custos na Nuvem',
-      },
-      { id: '/service/infraestrutura-cloud', label: 'Infraestrutura Cloud' },
-      {
-        id: '/service/seguranca-e-governanca',
-        label: 'Segurança e Governança',
-      },
-      { id: '/service/dados-e-ia', label: 'Dados e IA' },
-      {
-        id: '/service/ambiente-de-trabalho-moderno',
-        label: 'Ambiente de Trabalho Moderno',
-      },
-      {
-        id: '/service/inovacao-de-aplicacoes',
-        label: 'Inovação de Aplicações',
-      },
-    ],
-  },
-  {
-    id: 'sturtups',
-    label: 'Startups',
-    href: '/service/isv',
-  },
-  {
-    id: 'blog',
-    label: 'Mundo Data',
-    href: '/blog',
-    subItems: [
-      { id: '/blog?tab=blog', label: 'Blog' },
-      { id: '/blog?tab=case', label: 'Cases' },
-      { id: '/blog?tab=rich_material', label: 'Materiais ricos' },
-    ],
-  },
-  {
-    id: 'partner',
-    label: 'Parceiros',
-    href: '/partner/microsoft',
-    subItems: [{ id: '/partner/microsoft', label: 'Microsoft' }],
-  },
-  {
-    id: 'careers',
-    label: 'Carreiras',
-    href: '/careers',
-  },
-  {
-    id: 'contact',
-    label: 'Contato',
-    href: '/contact',
-  },
-];
+import React from 'react';
+import { useTranslations } from 'next-intl';
 
 function HeaderComponent() {
   const [activeSection, setActiveSection] = useState('');
@@ -83,6 +24,82 @@ function HeaderComponent() {
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
   const [pathname, setPathname] = useState('');
   const { isMobile } = useBreakpoint();
+  const t = useTranslations('Header');
+
+  const menuItems = [
+    { id: 'home', label: t('menuItems.home'), href: '/' },
+    { id: 'about', label: t('menuItems.about'), href: '/about' },
+    {
+      id: 'services',
+      label: t('menuItems.services.label'),
+      href: '/service',
+      subItems: [
+        {
+          id: '/service/gestao-de-custos-na-nuvem',
+          label: t('menuItems.services.subMenu.service02'),
+        },
+        {
+          id: '/service/infraestrutura-cloud',
+          label: t('menuItems.services.subMenu.service01'),
+        },
+        {
+          id: '/service/seguranca-e-governanca',
+          label: t('menuItems.services.subMenu.service05'),
+        },
+        {
+          id: '/service/dados-e-ia',
+          label: t('menuItems.services.subMenu.service03'),
+        },
+        {
+          id: '/service/ambiente-de-trabalho-moderno',
+          label: t('menuItems.services.subMenu.service04'),
+        },
+        {
+          id: '/service/inovacao-de-aplicacoes',
+          label: t('menuItems.services.subMenu.service06'),
+        },
+      ],
+    },
+    {
+      id: 'startups',
+      label: t('menuItems.startup'),
+      href: '/service/isv',
+    },
+    {
+      id: 'blog',
+      label: t('menuItems.blog.label'),
+      href: '/blog',
+      subItems: [
+        { id: '/blog?tab=blog', label: t('menuItems.blog.subMenu.blog01') },
+        { id: '/blog?tab=case', label: t('menuItems.blog.subMenu.blog02') },
+        {
+          id: '/blog?tab=rich_material',
+          label: t('menuItems.blog.subMenu.blog03'),
+        },
+      ],
+    },
+    {
+      id: 'partner',
+      label: t('menuItems.partner.label'),
+      href: '/partner/microsoft',
+      subItems: [
+        {
+          id: '/partner/microsoft',
+          label: t('menuItems.partner.subMenu.partner01'),
+        },
+      ],
+    },
+    {
+      id: 'careers',
+      label: t('menuItems.careers'),
+      href: '/careers',
+    },
+    {
+      id: 'contact',
+      label: t('menuItems.contact'),
+      href: '/contact',
+    },
+  ];
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -285,4 +302,4 @@ function HeaderComponent() {
   );
 }
 
-export default HeaderComponent;
+export default React.memo(HeaderComponent);

@@ -1,0 +1,99 @@
+{
+  "Home": {
+    "service": {
+      "title": "Servicios",
+      "slide01": {
+        "contentCloud": {
+          "title": "Infraestructura en la Nube",
+          "info": "Migre de forma segura a la nube con Teltec Data."
+        },
+        "contentManager": {
+          "title": "Gestión de Costos en la Nube",
+          "info": "Modernice su operación con control total de costos en la nube."
+        },
+        "contentIa": {
+          "title": "Datos e IA",
+          "info": "Decisiones inteligentes impulsadas por datos e inteligencia artificial."
+        }
+      },
+      "slide02": {
+        "modernWork": {
+          "title": "Entorno de Trabajo Moderno",
+          "info": "Productividad, colaboración y experiencia digital con Microsoft 365."
+        },
+        "security": {
+          "title": "Seguridad y Gobernanza",
+          "info": "Proteja sus datos con inteligencia y arquitectura Zero Trust."
+        },
+        "applications": {
+          "title": "Innovación de Aplicaciones",
+          "info": "Agilidad y escalabilidad con desarrollo moderno en Azure."
+        }
+      }
+    },
+    "whoWeAre": {
+      "tag": "Quiénes Somos",
+      "title": "Conozca a",
+      "titleStrong": "Teltec Data",
+      "description01": "Somos una empresa brasileña de tecnología que cree en el poder de la transformación digital como motor de crecimiento. Con un equipo curioso, colaborativo y comprometido en resolver problemas, desarrollamos soluciones a medida para cada desafío, porque entendemos que cada caso es único.",
+      "description02": "Más que entregar tecnología y modernización de legado, queremos construir relaciones duraderas y ofrecer resultados que realmente generen impacto. Estamos junto a nuestros clientes en cada etapa del camino, ayudándolos a ser más ágiles, preparados y listos para evolucionar.",
+      "clientNumbersList": {
+        "item01": {
+          "title": "Clientes",
+          "description": "Trabajamos con clientes de todos los tamaños y sectores, ofreciendo soluciones en nube, datos e IA con impacto real."
+        },
+        "item02": {
+          "title": "Horas de Proyecto",
+          "description": "Horas dedicadas a proyectos estratégicos. Nuestro equipo trabaja con metodologías propias y enfoque en resultados reales."
+        },
+        "item03": {
+          "title": "Certificaciones",
+          "description": "Especializaciones en migración de Windows Server, SQL Server y bases de datos Linux/Open Source hacia Azure. Estos logros garantizan calidad, seguridad y excelencia en cada entrega."
+        }
+      },
+      "contentValues": {
+        "info": "En todos los sectores, combinamos experiencia, innovación y cercanía para acelerar la evolución de nuestros clientes con tecnología que genera valor, respaldada por estrategia, simplicidad y eficiencia, con una ejecución orientada a resultados."
+      },
+      "subtitle": "Lo que nos hace únicos.",
+      "listValues": {
+        "item01": {
+          "title": "Enfoque consultivo y humano",
+          "description": "No acumulamos tecnología. Co-creamos soluciones que tienen sentido para el negocio, traduciendo lo complejo en claridad y priorizando lo que genera impacto real."
+        },
+        "item02": {
+          "title": "Metodologías propias y gobernanza",
+          "description": "Frameworks de entrega que combinan seguridad, eficiencia y previsibilidad. Desde el diagnóstico hasta el soporte, cada etapa incluye métricas, SLAs y mejora continua."
+        },
+        "item03": {
+          "title": "Jornada completa",
+          "description": "Migración, Modernización, Soporte, Optimización y Evolución — cubrimos todas las fases desde la estrategia hasta la operación para acelerar el valor y reducir riesgos."
+        },
+        "item04": {
+          "title": "Cercanía que se convierte en velocidad",
+          "description": "Atención directa, lenguaje simple y respuesta rápida. Estamos al lado en cada etapa, acortando el camino entre la idea, la decisión y la entrega."
+        }
+      },
+      "title": "Bienvenido a Teltec",
+      "description": "La mejor solución para su empresa"
+    },
+    "sessionClients": {
+      "title": "Nuestros Clientes"
+    },
+    "sessionBlog": {
+      "title": "Últimas publicaciones",
+      "header": {
+        "title": "Manténgase al día con todo lo que sucede en el mercado de Soluciones de TI",
+        "button": "Ver todas"
+      },
+      "postBlog": {
+        "readingTime": "minutos de lectura"
+      },
+      "button": "Ver todas"
+    },
+    "newsletter": {
+      "title01": "Suscríbase a nuestro",
+      "titleStrong": "boletín",
+      "title02": " y reciba insights, contenidos y tendencias!"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import styles from './sessionClients.module.scss';
 import { ClientProps } from '@/interfaces/home';
 
@@ -8,9 +9,10 @@ interface ClientsComponentProps {
 }
 
 function SessionClientsComponents({ clientList }: ClientsComponentProps) {
+  const t = useTranslations('Home.sessionClients');
   return (
     <section id="partner" className={styles.sessionClients}>
-      <h2>Nossos Clientes</h2>
+      <h2>{t('title')}</h2>
 
       <div className={styles.marqueeWrapper}>
         <div className={styles.marqueeContent}>
