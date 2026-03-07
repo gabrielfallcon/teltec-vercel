@@ -43,21 +43,21 @@ function ServiceComponent({ serviceList }: ServiceProps) {
           id="gestao-de-custos-na-nuvem"
         />
         <CardServiceTag
-          description={t('list.infraCloud.description')}
+          description={t('list.cloudInfra.description')}
           image="/assets/png/infra-cloud.png"
-          title={t('list.infraCloud.title')}
+          title={t('list.cloudInfra.title')}
           id="infraestrutura-cloud "
         />
         <CardServiceTag
-          description={t('list.securityGovernance.description')}
+          description={t('list.security.description')}
           image="/assets/png/seguranca-gorvenanca.png"
-          title={t('list.securityGovernance.title')}
+          title={t('list.security.title')}
           id="seguranca-e-governanca"
         />
         <CardServiceTag
-          description={t('list.dataAI.description')}
+          description={t('list.dataAi.description')}
           image="/assets/png/dados-ia.png"
-          title={t('list.dataAI.title')}
+          title={t('list.dataAi.title')}
           id="dados-e-ia"
         />
         <CardServiceTag
@@ -67,9 +67,9 @@ function ServiceComponent({ serviceList }: ServiceProps) {
           id="ambiente-de-trabalho-moderno"
         />
         <CardServiceTag
-          description={t('list.innovation.description')}
+          description={t('list.appInnovation.description')}
           image="/assets/png/inovacao.png"
-          title={t('list.innovation.title')}
+          title={t('list.appInnovation.title')}
           id="inovacao-de-aplicacoes"
         />
         {/* <CardServiceTag

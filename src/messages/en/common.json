@@ -244,8 +244,8 @@
     },
     "show_topics": "Show more",
     "hide_topics": "Show less",
-    "loadMore": "Load more",
-    "loadLess": "Load less",
+    "load_more": "Load more",
+    "load_less": "Load less",
     "blog": "Blog",
     "cases": "Case Studies",
     "rich_material": "Rich Materials"
@@ -401,7 +401,7 @@
       "subtitle": "To deliver value, the ISV Program is structured around three main pillars",
       "button": "More Details",
       "consulting": {
-        "title": "Technical Consulting",
+        "titleConsulting": "Technical Consulting",
         "cardDescription": "Count on an accessible, supportive and <strong>highly qualified</strong> team. See what our technical expertise includes.",
         "modal": {
           "title": "Technical Consulting",
@@ -419,7 +419,7 @@
         }
       },
       "goToMarket": {
-        "title": "Go to Market",
+        "titleGo": "Go to Market",
         "cardDescription": "Your brand gains <strong>reach</strong>, <strong>credibility</strong> and <strong>positioning</strong>. Learn how we can support you.",
         "modal": {
           "title": "Go to Market",
@@ -433,7 +433,7 @@
         }
       },
       "support": {
-        "title": "Specialized Support",
+        "titleSuport": "Specialized Support",
         "cardDescription": "Use Microsoft Azure with greater efficiency, predictability and results. Discover the benefits.",
         "modal": {
           "title": "Specialized Support",

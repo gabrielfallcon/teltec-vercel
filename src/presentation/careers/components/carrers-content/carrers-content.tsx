@@ -19,11 +19,12 @@ function CareersContentCompent({ careers }: CareersProps) {
         <div className={styles.contentCardCarrers}>
           {careers.results.map((c, i) => {
             const desc = htmlToPlainText(c.description);
+            const cleanDesc = desc?.replace(/&nbsp;/g, ' ');
             return (
               <div className={styles.carrerItem} key={i}>
-                <h4 title={c.name}>{c.name}</h4>
+                <h4>{c.name}</h4>
 
-                <span title={desc}>{desc}</span>
+                <span>{cleanDesc}</span>
 
                 <ButtonTag
                   label={t('careers.viewJob')}

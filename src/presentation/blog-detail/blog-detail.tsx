@@ -16,7 +16,7 @@ interface IBlogDetailProps {
 function BlogDetailComponent({ post }: IBlogDetailProps) {
   const [copied, setCopied] = useState<boolean>(false);
   const [postUrl, setPostUrl] = useState<string>('');
-  const t = useTranslations('BlogDetail');
+  const t = useTranslations('BlogDetails');
 
   const postTitle = post.title;
 
