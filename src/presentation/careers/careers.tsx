@@ -1,3 +1,5 @@
+'use client';
+
 import { ButtonTag, CardTag, ContentTag } from '@/components';
 import { BannerWorkTag } from './components/banner';
 import styles from './careers.module.scss';
