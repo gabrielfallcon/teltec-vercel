@@ -1,5 +1,3 @@
-'use client';
-
 import styles from './home.module.scss';
 import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
 import {
