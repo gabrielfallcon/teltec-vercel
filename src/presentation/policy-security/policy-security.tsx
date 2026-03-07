@@ -1,3 +1,4 @@
+'use client';
 import { BannerStaticTag, ContentTag } from '@/components';
 import styles from './policy-security.module.scss';
 import { useTranslations } from 'next-intl';
