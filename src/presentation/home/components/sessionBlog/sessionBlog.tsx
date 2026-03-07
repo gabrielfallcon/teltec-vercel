@@ -25,10 +25,17 @@ interface SessionBlogProps {
 
 function SessionBlogComponent({ listPosts }: SessionBlogProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
-  const [posts] = useState<Post[]>(listPosts);
+  const posts = listPosts;
   const t = useTranslations('Home.sessionBlog');
 
   const filteredPosts = posts?.filter(post => post.type === activeCategory);
+
+  const formatDate = (date: string) =>
+    new Intl.DateTimeFormat('pt-BR', {
+      day: '2-digit',
+      month: 'long',
+      year: 'numeric',
+    }).format(new Date(date));
 
   return (
     <section id="blog" className={styles.sessionBlog}>
@@ -98,16 +105,7 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
                     )}
                     <div className={styles.profileInfo}>
                       <strong>{post.author?.name}</strong>
-                      <p>
-                        {new Date(post.publishedAt).toLocaleDateString(
-                          'pt-BR',
-                          {
-                            day: '2-digit',
-                            month: 'long',
-                            year: 'numeric',
-                          }
-                        )}
-                      </p>
+                      <p>{formatDate(post.publishedAt)}</p>
                     </div>
                   </div>
                 </Link>

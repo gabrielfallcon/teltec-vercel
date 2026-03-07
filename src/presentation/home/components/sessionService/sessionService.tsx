@@ -78,7 +78,7 @@ function SessionServiceComponent() {
                   <div
                     className={styles.contentManager}
                     onClick={() =>
-                      redirectTo('/service/ambiente-de-trabalho-moderno ')
+                      redirectTo('/service/ambiente-de-trabalho-moderno')
                     }
                   >
                     <h3>{t('service.slide02.modernWork.title')}</h3>
@@ -100,7 +100,7 @@ function SessionServiceComponent() {
 
                 <div
                   className={styles.contentIA}
-                  onClick={() => redirectTo('/service/inovacao-de-aplicacoes ')}
+                  onClick={() => redirectTo('/service/inovacao-de-aplicacoes')}
                 >
                   <div>
                     <h3>{t('service.slide02.applications.title')}</h3>
