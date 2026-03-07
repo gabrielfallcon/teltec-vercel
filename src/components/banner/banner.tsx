@@ -31,19 +31,19 @@ export interface BannerData {
 
 const mobileImages = [
   {
-    src: 'assets/banners/banner-01-mobile.png',
+    src: 'assets/banners/banner-01-mobile.webp',
     link: '/service/gestao-de-custos-na-nuvem',
     isTarget: false,
     contentBanner: <BannerCMSTag />,
   },
   {
-    src: 'assets/banners/banner-02-mobile.png',
+    src: 'assets/banners/banner-02-mobile.webp',
     link: '/service/infraestrutura-cloud',
     isTarget: false,
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/banners/banner-03-mobile.png',
+    src: 'assets/banners/banner-03-mobile.webp',
 
     link: '/service/dados-e-ia',
     isTarget: false,
@@ -53,19 +53,19 @@ const mobileImages = [
 
 const desktopImages = [
   {
-    src: 'assets/banners/banner-01.png',
+    src: 'assets/banners/banner-01.webp',
     link: '/service/gestao-de-custos-na-nuvem',
     isTarget: false,
     contentBanner: <BannerCMSTag />,
   },
   {
-    src: 'assets/banners/banner-02.png',
+    src: 'assets/banners/banner-02.webp',
     link: '/service/infraestrutura-cloud',
     isTarget: false,
     contentBanner: <BannerPMSTag />,
   },
   {
-    src: 'assets/banners/banner-03.png',
+    src: 'assets/banners/banner-03.webp',
     link: '/service/dados-e-ia',
     isTarget: true,
     contentBanner: <BannerIATag />,

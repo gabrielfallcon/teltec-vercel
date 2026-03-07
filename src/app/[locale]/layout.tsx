@@ -86,24 +86,24 @@ export default async function RootLayout({
 
         {/* Scripts do RD Station */}
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           async
           src="https://d335luupugsy2.cloudfront.net/js/loader-scripts/82d6304e-7bac-46b1-85e6-6f6864449f7f-loader.js"
         />
 
         {/* Google Analytics */}
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-JH4K10ZPHH"
         />
 
         <Script
           src="//tag.goadopt.io/injector.js?website_code=866ab6ac-cb72-40f3-871b-660379e5ef93"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           className="adopt-injector"
         />
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -113,7 +113,7 @@ export default async function RootLayout({
         </Script>
 
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
           !function(f,b,e,v,n,t,s)
