@@ -237,8 +237,8 @@
     },
     "show_topics": "Ver mais",
     "hide_topics": "Ver menos",
-    "loadMore": "Carregue mais",
-    "loadLess": "Carregue menos",
+    "load_more": "Carregue mais",
+    "load_less": "Carregue menos",
     "blog": "Blog",
     "cases": "Cases",
     "rich_material": "Materiais ricos"
@@ -386,13 +386,13 @@
     },
 
     "isv": {
-      "title": "Três pilares para <strong>resultados reais</strong>",
+      "title": "Três pilares para resultados reais",
       "subtitle": "Para entregar valor, o ISV Program é estruturado em três pilares principais",
       "button": "Mais Detalhes",
 
       "consulting": {
-        "title": "Consultoria Técnica",
-        "cardDescription": "Conte com um time acessível, prestativo e <strong>altamente qualificado.</strong> Confira o que nossa atuação técnica inclui.",
+        "titleConsulting": "Consultoria Técnica",
+        "cardDescription": "Conte com um time acessível, prestativo e altamente qualificado. Confira o que nossa atuação técnica inclui.",
 
         "modal": {
           "title": "Consultoria Técnica",
@@ -411,8 +411,8 @@
       },
 
       "goToMarket": {
-        "title": "Go to Market",
-        "cardDescription": "Sua marca ganha <strong>alcance</strong>, <strong>credibilidade</strong> e <strong>posicionamento</strong>. Saiba mais como podemos ajudar você.",
+        "titleGo": "Go to Market",
+        "cardDescription": "Sua marca ganha alcance, credibilidade e posicionamento. Saiba mais como podemos ajudar você.",
 
         "modal": {
           "title": "Go to Market",
@@ -427,7 +427,7 @@
       },
 
       "support": {
-        "title": "Suporte Especializado",
+        "titleSuport": "Suporte Especializado",
         "cardDescription": "Você usa o Microsoft Azure com mais eficiência, previsibilidade e resultado. Confira os benefícios.",
 
         "modal": {

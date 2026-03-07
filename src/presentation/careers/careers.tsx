@@ -22,28 +22,28 @@ function CareersComponent({ careers }: CareersProps) {
         <ContentTag>
           <ul className={styles.headerList}>
             <li>
-              <a href="#carrers">{t('careers')}</a>
+              <a href="#carrers">{t('contentHeader.careers')}</a>
             </li>
             <li>
-              <a href="#work">{t('work')}</a>
+              <a href="#work">{t('contentHeader.work')}</a>
             </li>
             <li>
-              <a href="#values">{t('values')}</a>
+              <a href="#values">{t('contentHeader.values')}</a>
             </li>
             <li>
-              <a href="#proccess">{t('process')}</a>
+              <a href="#proccess">{t('contentHeader.proccess')}</a>
             </li>
             <li>
-              <a href="#testimony">{t('testimony')}</a>
+              <a href="#testimony">{t('contentHeader.testimony')}</a>
             </li>
             <li>
-              <a href="#jobs">{t('jobs')}</a>
+              <a href="#jobs">{t('contentHeader.jobs')}</a>
             </li>
             <li>
-              <a href="#report">{t('report')}</a>
+              <a href="#report">{t('contentHeader.report')}</a>
             </li>
             <li>
-              <a href="#partners">{t('partners')}</a>
+              <a href="#partners">{t('contentHeader.partners')}</a>
             </li>
           </ul>
         </ContentTag>
@@ -106,8 +106,8 @@ function CareersComponent({ careers }: CareersProps) {
       <section id="proccess" className={styles.contentStepJob}>
         <ContentTag>
           <div className={styles.contentStepJobTitle}>
-            <h2 className={styles.titleStepJob}>{t('process.title')}</h2>
-            <span>{t('process.info')}</span>
+            <h2 className={styles.titleStepJob}>{t('proccess.title')}</h2>
+            <span>{t('proccess.info')}</span>
           </div>
 
           <div className={styles.contentCardStepJob}>
@@ -115,7 +115,7 @@ function CareersComponent({ careers }: CareersProps) {
               <div key={i} className={styles.contentStepJobItem}>
                 <p>
                   {' '}
-                  {t('process.step')} {i + 1}:
+                  {t('proccess.step')} {i + 1}:
                 </p>
 
                 <span>{s.step}</span>
@@ -124,7 +124,7 @@ function CareersComponent({ careers }: CareersProps) {
           </div>
 
           <ButtonTag
-            label={t('process.btn')}
+            label={t('proccess.btn')}
             size="md"
             variant="primary"
             path="#jobs"

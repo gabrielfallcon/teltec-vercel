@@ -58,7 +58,6 @@ export default async function RootLayout({
   } catch {
     notFound();
   }
-  console.log(messages);
   return (
     <html lang={locale}>
       <head>

@@ -11,11 +11,15 @@ export async function GET(
   try {
     const { slug } = await context.params;
 
+    console.log(slug, 'slug');
+
     const url = `${API_URL}/posts?filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][fields]=url,alternativeText,width,height&populate[imageMobile][fields]=url,alternativeText,width,height`;
 
     const res = await fetch(url, {
       next: { revalidate: 86400 },
     });
+
+    console.log(res, 'res');
 
     if (!res.ok) {
       return NextResponse.json(

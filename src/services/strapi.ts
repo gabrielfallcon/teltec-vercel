@@ -19,7 +19,8 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string) {
-  const res = await fetch(`/api/strapi/posts/${slug}`);
+  console.log(slug, 'strapi');
+  const res = await fetch(`${baseUrl}/api/strapi/posts/${slug}`);
   return res.json();
 }
 

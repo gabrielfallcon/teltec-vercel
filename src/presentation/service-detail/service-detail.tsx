@@ -148,7 +148,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
           </section>
 
           <section className={styles.contentPilar}>
-            <h2 dangerouslySetInnerHTML={{ __html: t('isv.title') }} />
+            <h2>{t('isv.title')}</h2>
             <span>{t('isv.subtitle')}</span>
 
             <div className={styles.listPilar}>
@@ -165,13 +165,9 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>{t('isv.consulting.title')}</h3>
+                <h3>{t('isv.consulting.titleConsulting')}</h3>
 
-                <p
-                  dangerouslySetInnerHTML={{
-                    __html: t('isv.consulting.cardDescription'),
-                  }}
-                />
+                <p>{t('isv.consulting.cardDescription')}</p>
 
                 <ButtonTag
                   label={t('isv.button')}
@@ -193,13 +189,9 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>{t('isv.goToMarket.title')}</h3>
+                <h3>{t('isv.goToMarket.titleGo')}</h3>
 
-                <p
-                  dangerouslySetInnerHTML={{
-                    __html: t('isv.goToMarket.cardDescription'),
-                  }}
-                />
+                <p>{t('isv.goToMarket.cardDescription')}</p>
 
                 <ButtonTag
                   label={t('isv.button')}
@@ -221,9 +213,9 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>{t('isv.suport.title')}</h3>
+                <h3>{t('isv.support.titleSuport')}</h3>
 
-                <p>{t('isv.suport.cardDescription')}</p>
+                <p>{t('isv.support.cardDescription')}</p>
 
                 <ButtonTag
                   label={t('isv.button')}
