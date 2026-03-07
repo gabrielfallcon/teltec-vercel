@@ -7,17 +7,20 @@ import { cachedFetch } from './api';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+
 // ---- POSTS ----
 export async function getPosts(): Promise<Post[]> {
-  const url = `${API_URL}/posts?populate[author][populate]=photo&populate=topic&pagination[pageSize]=100&sort=createdAt:desc`;
-  const res = await cachedFetch<{ data: Post[] }>(url);
-  return res.data;
+  const res = await fetch(`${baseUrl}/api/strapi/posts`);
+
+  const data = await res.json();
+
+  return data;
 }
 
-export async function getPostBySlug(slug: string): Promise<Post | null> {
-  const url = `${API_URL}/posts?filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][fields]=url,alternativeText,width,height&populate[imageMobile][fields]=url,alternativeText,width,height`;
-  const res = await cachedFetch<{ data: Post[] }>(url, 86400);
-  return res.data[0] ?? null;
+export async function getPostBySlug(slug: string) {
+  const res = await fetch(`/api/strapi/posts/${slug}`);
+  return res.json();
 }
 
 // ---- PARTNERS ----

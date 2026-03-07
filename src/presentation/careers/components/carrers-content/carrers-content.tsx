@@ -2,16 +2,19 @@ import { ButtonTag, ContentTag } from '@/components';
 import styles from './carrers-content.module.scss';
 import { CareersWrapper } from '@/interfaces/gupy';
 import { htmlToPlainText } from '@/utils/text';
+import { useTranslations } from 'next-intl';
 
 interface CareersProps {
   careers: CareersWrapper;
 }
 
 function CareersContentCompent({ careers }: CareersProps) {
+  const t = useTranslations('Careers');
+
   return (
     <section id="jobs" className={styles.carrersWrapper}>
       <ContentTag>
-        <h2 className={styles.carrerTitle}>Vagas Abertas</h2>
+        <h2 className={styles.carrerTitle}>{t('careers.title')}</h2>
 
         <div className={styles.contentCardCarrers}>
           {careers.results.map((c, i) => {
@@ -23,7 +26,7 @@ function CareersContentCompent({ careers }: CareersProps) {
                 <span title={desc}>{desc}</span>
 
                 <ButtonTag
-                  label="Veja esta vaga"
+                  label={t('careers.viewJob')}
                   size="md"
                   variant="primary"
                   path={`/careers/${c.id}`}

@@ -11,6 +11,7 @@ import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 import styles from './sessionBlog.module.scss';
 import Link from 'next/link';
 import { BlogPostCardRichTag } from '@/presentation/blog/components';
+import { useTranslations } from 'next-intl';
 
 const listMenuBlog: MenuBlogProps[] = [
   { icon: <FaPerson />, label: 'Blog', type: 'blog' },
@@ -25,6 +26,7 @@ interface SessionBlogProps {
 function SessionBlogComponent({ listPosts }: SessionBlogProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
   const [posts] = useState<Post[]>(listPosts);
+  const t = useTranslations('Home.sessionBlog');
 
   const filteredPosts = posts?.filter(post => post.type === activeCategory);
 
@@ -32,15 +34,13 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
     <section id="blog" className={styles.sessionBlog}>
       <ContentTag>
         <div className={clsx(styles.content, styles.contentBlog)}>
-          <h2>Últimas publicações</h2>
+          <h2>{t('title')}</h2>
 
           <div className={styles.headerBlog}>
-            <p>
-              Fique por dentro de tudo que acontece no mercado de Soluções em TI
-            </p>
+            <p>{t('header.title')}</p>
 
             <ButtonTag
-              label="Ver todas"
+              label={t('header.button')}
               size="sm"
               variant="secondary"
               path="/blog"
@@ -79,7 +79,9 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
                       styles.itemBlogRaised
                   )}
                 >
-                  <span>{post.readingTime} minutos de leitura</span>
+                  <span>
+                    {post.readingTime} {t('postBlog.readingTime')}
+                  </span>
 
                   <h3>{post?.title}</h3>
                   <p>{post?.summary}</p>
@@ -114,7 +116,7 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
           </div>
 
           <ButtonTag
-            label="Ver todas"
+            label={t('button')}
             size="lg"
             variant="secondary"
             className={styles.btnMobile}

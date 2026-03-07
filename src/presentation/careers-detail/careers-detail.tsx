@@ -3,12 +3,15 @@ import { ButtonTag, ContentTag, HtmlContent } from '@/components';
 import styles from './careers-detail.module.scss';
 import { CareersResponse } from '@/interfaces/gupy';
 import { getCityAndState } from '@/utils/utils';
+import { useTranslations } from 'next-intl';
 
 interface CareersDetailProps {
   job: CareersResponse;
 }
 
 function CareersDetailCompent({ job }: CareersDetailProps) {
+  const t = useTranslations('CareersDetail');
+
   const redirectToGupyJob = () => {
     const url = `https://teltecdata.gupy.io/jobs/${job.id}?jobBoardSource=gupy_public_page`;
     window.open(url, '_blank');
@@ -21,13 +24,13 @@ function CareersDetailCompent({ job }: CareersDetailProps) {
           <div className={styles.contentResumeJob}>
             <h2>{job.name}</h2>
 
-            {job.disabilities && <p>Oportunidade também disponível para PCD</p>}
+            {job.disabilities && <p>{t('pcdOpportunity')}</p>}
 
-            <span>Local</span>
+            <span>{t('local')}</span>
             <span>{getCityAndState(job.branchName)}</span>
 
             <ButtonTag
-              label="Candidatar-se agora >"
+              label={t('applyNow')}
               size="md"
               variant="primary"
               onClick={redirectToGupyJob}
@@ -36,12 +39,12 @@ function CareersDetailCompent({ job }: CareersDetailProps) {
 
           <div className={styles.contentResponsability}>
             <div className={styles.item}>
-              <span>Responsabilidades e atribuições​​</span>
+              <span>{t('responsibilitiesAndAttributes')}</span>
               <HtmlContent html={job.responsibilities} />
             </div>
 
             <div className={styles.item}>
-              <span>Requisitos e qualificações​​​</span>
+              <span>{t('requirementsAndQualifications')}</span>
 
               <HtmlContent html={job.prerequisites} />
             </div>
@@ -52,13 +55,9 @@ function CareersDetailCompent({ job }: CareersDetailProps) {
       <section className={styles.benefitsWrapper}>
         <ContentTag>
           <div className={styles.contentBenefitsText}>
-            <h2>Os melhores benefícios só a gente tem!</h2>
+            <h2>{t('benefits.bestBenefits')}</h2>
 
-            <p>
-              Somos incansáveis na busca pela excelência e estamos sempre em
-              busca de novas parcerias para proporcionar uma vida mais saudável
-              e feliz a todos os nossos colaboradores.
-            </p>
+            <p>{t('benefits.description')}</p>
           </div>
 
           <div className={styles.benefitsList}>

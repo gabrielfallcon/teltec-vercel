@@ -8,22 +8,17 @@ import { FaPerson } from 'react-icons/fa6';
 import { BannerStaticTag, ButtonTag } from '@/components';
 import { BlogPostCardRichTag, BlogPostCardTag } from './components';
 
-import { Category, MenuBlogProps, Post } from '@/interfaces/post';
+import { Category, Label, MenuBlogProps, Post } from '@/interfaces/post';
 
 import styles from './blog.module.scss';
 import { FiPlus } from 'react-icons/fi';
 import { Topic } from '@/interfaces/topic';
+import { useTranslations } from 'next-intl';
 
 interface BlogClientProps {
   posts: Post[];
   listTopics: Topic[];
 }
-
-const MENU_ITEMS: MenuBlogProps[] = [
-  { icon: <FaPerson />, label: 'Blog', type: 'blog' },
-  { icon: <FaTrophy />, label: 'Cases', type: 'case' },
-  { icon: <FaFolder />, label: 'Materiais ricos', type: 'rich_material' },
-];
 
 export default function BlogClient({ posts, listTopics }: BlogClientProps) {
   const [activeCategory, setCategory] = useState<Category>('blog');
@@ -31,6 +26,17 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
   const [topics] = useState<Topic[]>(listTopics);
   const [allVisible, setVisible] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
+  const t = useTranslations('Blog');
+
+  const MENU_ITEMS: MenuBlogProps[] = [
+    { icon: <FaPerson />, label: t('blog') as Label, type: 'blog' },
+    { icon: <FaTrophy />, label: t('cases') as Label, type: 'case' },
+    {
+      icon: <FaFolder />,
+      label: t('rich_material') as Label,
+      type: 'rich_material',
+    },
+  ];
 
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get(
@@ -78,7 +84,7 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
   };
   return (
     <main>
-      <BannerStaticTag backgroundColor="#1947B8" title="Blog" />
+      <BannerStaticTag backgroundColor="#1947B8" title={t('banner.title')} />
 
       <section>
         <nav className={styles.menuBlog}>
@@ -120,7 +126,7 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
           >
             {allVisible ? '- ' : <FiPlus size={18} color="#13294B" />}
 
-            {allVisible ? 'Ver menos' : 'Ver mais'}
+            {allVisible ? t('hide_topics') : t('show_topics')}
           </div>
         </div>
 
@@ -136,7 +142,7 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
 
         <div className={styles.contentBtn}>
           <ButtonTag
-            label={showAllPosts ? 'Carregue menos' : 'Carregue mais'}
+            label={showAllPosts ? t('load_less') : t('load_more')}
             size="sm"
             variant="secondary"
             onClick={handleLoading}

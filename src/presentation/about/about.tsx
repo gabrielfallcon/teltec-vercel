@@ -2,25 +2,31 @@
 
 import { BannerStaticTag, ContentTag, TeltecIconTag } from '@/components';
 import styles from './about.module.scss';
-import { ProccessProps, TeltecValuesProps } from '@/app/about/constants/about';
+import {
+  ProccessProps,
+  TeltecValuesProps,
+} from '@/app/[locale]/about/constants/about';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { useTranslations } from 'next-intl';
 
 interface AboutProps {
   listProccess: ProccessProps[];
   teltecValues: TeltecValuesProps[];
 }
 
+// eslint-disable-next-line @next/next/no-async-client-component
 function AboutComponent({ listProccess, teltecValues }: AboutProps) {
+  const t = useTranslations('About');
   return (
     <>
       <BannerStaticTag
         backgroundColor="#fafafa"
-        title="Quem Somos"
-        description="Na Teltec Data, aceleramos a transformação digital com soluções completas: consultoria estratégica, infraestrutura sob medida, Cloud, IA, Cibersegurança, FinOps e Modern Work. Da implementação ao suporte contínuo, entregamos performance, segurança e inovação em cada etapa da jornada."
+        title={t('banner.title')}
+        description={t('banner.description')}
         colorTitle="#121212"
         colorDescription="#626262"
         toImage
@@ -29,7 +35,7 @@ function AboutComponent({ listProccess, teltecValues }: AboutProps) {
 
       <section className={styles.contentProccess}>
         <ContentTag>
-          <h2 className={styles.proccessTitle}>Como funciona nosso processo</h2>
+          <h2 className={styles.proccessTitle}>{t('contentProccess.title')}</h2>
 
           {/* SLIDER AQUI */}
           <Swiper

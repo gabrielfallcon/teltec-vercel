@@ -1,12 +1,12 @@
+import { useTranslations } from 'next-intl';
 import styles from './thanks.module.scss';
 
 function ThanksComponent() {
+  const t = useTranslations('Thanks');
   return (
     <section className={styles.thanks}>
-      <h2>Obrigado</h2>
-      <p>
-        Sua mensagem foi enviada com sucesso. Em breve entraremos em contato.
-      </p>
+      <h2>{t('title')}</h2>
+      <p>{t('info')}</p>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { CardServiceTag } from './components';
 import { ServiceItemFromAPI } from '@/interfaces/service';
 import { useEffect } from 'react';
 import { useServiceContext } from '@/context/ServiceContext';
+import { useTranslations } from 'next-intl';
 
 interface ServiceProps {
   serviceList: ServiceItemFromAPI[] | [];
@@ -13,6 +14,7 @@ interface ServiceProps {
 
 function ServiceComponent({ serviceList }: ServiceProps) {
   const { loadServices } = useServiceContext();
+  const t = useTranslations('Services');
 
   useEffect(() => {
     loadServices(serviceList);
@@ -23,61 +25,51 @@ function ServiceComponent({ serviceList }: ServiceProps) {
 
       <section className={styles.contentJob}>
         <ContentTag>
-          <h2 className={styles.titleJob}>Como trabalhamos</h2>
+          <h2 className={styles.titleJob}>{t('header.title')}</h2>
 
           <div className={styles.descriptionJob}>
-            <p>
-              Combinamos tecnologia de ponta, visão estratégica e atuação
-              próxima para entregar soluções em cloud, dados, segurança,
-              inteligência artificial, automação, entre outras. Nossa abordagem
-              é flexível, escalável e alinhada às necessidades reais de cada
-              negócio
-            </p>
+            <p>{t('header.description.p1')}</p>
 
-            <p>
-              Você pode explorar cada uma das nossas frentes de atuação e
-              entender como ajudamos empresas a modernizar suas operações,
-              acelerar a inovação e alcançar novos níveis de eficiência
-            </p>
+            <p>{t('header.description.p2')}</p>
           </div>
         </ContentTag>
       </section>
 
       <section className={styles.serviceList}>
         <CardServiceTag
-          description="Transforme sua gestão em nuvem com segurança, eficiência e redução de custos"
+          description={t('list.costManagement.description')}
           image="/assets/png/gestao-custo-nuvem.png"
-          title="Gestão de Custos na Nuvem"
+          title={t('list.costManagement.title')}
           id="gestao-de-custos-na-nuvem"
         />
         <CardServiceTag
-          description="Migre com segurança para a nuvem com a Teltec Data"
+          description={t('list.infraCloud.description')}
           image="/assets/png/infra-cloud.png"
-          title="Infraestrutura Cloud"
+          title={t('list.infraCloud.title')}
           id="infraestrutura-cloud "
         />
         <CardServiceTag
-          description="Proteja seus dados com inteligência e arquitetura Zero Trust"
+          description={t('list.securityGovernance.description')}
           image="/assets/png/seguranca-gorvenanca.png"
-          title="Segurança e Governança"
+          title={t('list.securityGovernance.title')}
           id="seguranca-e-governanca"
         />
         <CardServiceTag
-          description="Decisões inteligentes com dados e inteligência artificial"
+          description={t('list.dataAI.description')}
           image="/assets/png/dados-ia.png"
-          title="Dados e IA"
+          title={t('list.dataAI.title')}
           id="dados-e-ia"
         />
         <CardServiceTag
-          description="Produtividade, colaboração e experiência digital com Microsoft 365"
+          description={t('list.modernWork.description')}
           image="/assets/png/trabalho-moderno.png"
-          title="Ambiente de Trabalho Moderno"
+          title={t('list.modernWork.title')}
           id="ambiente-de-trabalho-moderno"
         />
         <CardServiceTag
-          description="Agilidade e escalabilidade com desenvolvimento moderno no Azure"
+          description={t('list.innovation.description')}
           image="/assets/png/inovacao.png"
-          title="Inovação de Aplicações"
+          title={t('list.innovation.title')}
           id="inovacao-de-aplicacoes"
         />
         {/* <CardServiceTag

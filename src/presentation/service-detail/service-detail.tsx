@@ -17,6 +17,7 @@ import { richTextToHTML } from '@/utils/format';
 import { RD_FORMS } from './constants/rdForms';
 import { usePathname } from 'next/navigation';
 import React from 'react';
+import { useTranslations } from 'next-intl';
 
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
@@ -26,108 +27,71 @@ interface IServiceProps {
 type TypeModalContent = 'consulting' | 'goToMarket' | 'suport';
 
 const ContentModalConsulting = () => {
+  const t = useTranslations('ServiceDetail');
+
   return (
     <div className={styles.contentModal}>
-      <h2>Consultoria Técnica</h2>
-      <span>
-        Conte com um time acessível, prestativo e altamente qualificado. Nossa
-        atuação técnica inclui:
-      </span>
+      <h2>{t('isv.consulting.modal.title')}</h2>
+      <span>{t('isv.consulting.modal.intro')}</span>
 
-      <div className={styles.itemContent}>
-        <p>
-          <strong>ATSC | Advisor</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Plano de migração e revisão de arquitetura</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Assessments de segurança, custos e adoção</strong>
-        </p>
-      </div>
+      {t
+        .raw('isv.consulting.modal.items')
+        .map((item: string, index: number) => (
+          <div key={index} className={styles.itemContent}>
+            <p>
+              <strong>{item}</strong>
+            </p>
+          </div>
+        ))}
+
       <br />
-      <span>
-        E você ainda tem acesso direto aos nossos especialistas, com sessões
-        personalizadas:
-      </span>
+      <span>{t('isv.consulting.modal.extraIntro')}</span>
 
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Teltec Day:</strong> sessões técnicas para planejamento e
-          evolução
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Ask The Expert:</strong> atividades hands-on de pós-vendas e
-          suporte técnico
-        </p>
-      </div>
+      {t
+        .raw('isv.consulting.modal.extraItems')
+        .map((item: string, index: number) => (
+          <div key={index} className={styles.itemContent}>
+            <p>{item}</p>
+          </div>
+        ))}
     </div>
   );
 };
 
 const ContentModalGoToMarket = () => {
+  const t = useTranslations('ServiceDetail.goToMarket');
+
   return (
     <div className={styles.contentModal}>
-      <h2>Go to Market</h2>
-      <span>
-        Seu crescimento também passa pela visibilidade. Por isso, apoiamos você
-        com:
-      </span>
+      <h2>{t('moda.title')}</h2>
+      <span>{t('moda.intro')}</span>
 
-      <div className={styles.itemContent}>
-        <p>
-          <strong>
-            Divulgação de cases de sucesso nos canais da Microsoft, Teltec Data
-            e imprensa
-          </strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Publicações no blog e redes sociais Teltec Data</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Envios à base de clientes e leads estratégicos</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Apoio para entrada no Marketplace Microsoft</strong>
-        </p>
-      </div>
+      {t.raw('modal.items').map((item: string, index: number) => (
+        <div key={index} className={styles.itemContent}>
+          <p>
+            <strong>{item}</strong>
+          </p>
+        </div>
+      ))}
     </div>
   );
 };
 
 const ContentModalSuport = () => {
+  const t = useTranslations('ServiceDetail.support');
+
   return (
     <div className={styles.contentModal}>
-      <h2>Suporte Especializado</h2>
-      <span>Nosso suporte vai além do atendimento padrão. Aqui você tem:</span>
+      <h2>{t('modal.title')}</h2>
+      <span>{t('modal.intro')}</span>
 
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Mais agilidade e menos tempo de espera</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Resolução rápida com contato direto com especialistas</strong>
-        </p>
-      </div>
-      <div className={styles.itemContent}>
-        <p>
-          <strong>Integração com a Microsoft para casos críticos</strong>
-        </p>
-      </div>
+      {t.raw('modal.items').map((item: string, index: number) => (
+        <div key={index} className={styles.itemContent}>
+          <p>
+            <strong>{item}</strong>
+          </p>
+        </div>
+      ))}
     </div>
   );
 };
@@ -135,6 +99,7 @@ const ContentModalSuport = () => {
 function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
   const { loadServices, getServiceByType } = useServiceContext();
+  const t = useTranslations('ServiceDetail');
 
   const pathname = usePathname();
   const slug = pathname.split('/').pop() || ''; // pega o último segmento da URL
@@ -179,20 +144,12 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
               allowFullScreen
             ></iframe>
 
-            <p>
-              Para participar, é preciso ser uma empresa digital e realizar o
-              consumo de Microsoft Azure por meio da Teltec Data.
-            </p>
+            <p>{t('video.requirement')}</p>
           </section>
 
           <section className={styles.contentPilar}>
-            <h2>
-              Três pilares para <strong>resultados reais</strong>
-            </h2>
-            <span>
-              Para entregar valor, o ISV Program é estruturado em três pilares
-              principais
-            </span>
+            <h2 dangerouslySetInnerHTML={{ __html: t('isv.title') }} />
+            <span>{t('isv.subtitle')}</span>
 
             <div className={styles.listPilar}>
               <div
@@ -208,15 +165,19 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>Consultoria Técnica</h3>
+                <h3>{t('isv.consulting.title')}</h3>
 
-                <p>
-                  Conte com um time acessível, prestativo e{' '}
-                  <strong>altamente qualificado.</strong> Confira o que nossa
-                  atuação técnica inclui.
-                </p>
+                <p
+                  dangerouslySetInnerHTML={{
+                    __html: t('isv.consulting.cardDescription'),
+                  }}
+                />
 
-                <ButtonTag label="Mais Detalhes" size="sm" variant="inverse" />
+                <ButtonTag
+                  label={t('isv.button')}
+                  size="sm"
+                  variant="inverse"
+                />
               </div>
 
               <div
@@ -232,16 +193,19 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>Go to Market</h3>
+                <h3>{t('isv.goToMarket.title')}</h3>
 
-                <p>
-                  Sua marca ganha <strong>alcance</strong>,{' '}
-                  <strong>credibilidade</strong> e{' '}
-                  <strong>posicionamento</strong>. Saiba mais como podemos
-                  ajudar você.
-                </p>
+                <p
+                  dangerouslySetInnerHTML={{
+                    __html: t('isv.goToMarket.cardDescription'),
+                  }}
+                />
 
-                <ButtonTag label="Mais Detalhes" size="sm" variant="inverse" />
+                <ButtonTag
+                  label={t('isv.button')}
+                  size="sm"
+                  variant="inverse"
+                />
               </div>
 
               <div
@@ -257,14 +221,15 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                   />
                 </div>
 
-                <h3>Suporte Especializado</h3>
+                <h3>{t('isv.suport.title')}</h3>
 
-                <p>
-                  Você usa o Microsoft Azure com mais eficiência,
-                  previsibilidade e resultado. Confira os benefícios.
-                </p>
+                <p>{t('isv.suport.cardDescription')}</p>
 
-                <ButtonTag label="Mais Detalhes" size="sm" variant="inverse" />
+                <ButtonTag
+                  label={t('isv.button')}
+                  size="sm"
+                  variant="inverse"
+                />
               </div>
             </div>
           </section>

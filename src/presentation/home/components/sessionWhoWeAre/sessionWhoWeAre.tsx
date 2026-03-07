@@ -11,6 +11,7 @@ import {
   motion,
 } from 'framer-motion';
 import { useRef, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 
 function CountUp({ to }: { to: number }) {
   const count = useMotionValue(0);
@@ -45,54 +46,44 @@ interface ClientProps {
   numbers: number;
 }
 
-const clientList: ClientProps[] = [
-  {
-    title: 'Clientes',
-    info: 'Atuamos com clientes de todos os portes e setores, oferecendo soluções em nuvem, dados e IA com impacto real.',
-    numbers: 1000,
-    path: '/assets/png/users.png',
-  },
-  {
-    title: 'Horas de Projeto',
-    info: 'Horas dedicadas a projetos estratégicos, nossa equipe atua com metodologia própria e foco em resultados reais.',
-    numbers: 180000,
-    path: '/assets/png/mouse-pointer-click.png',
-  },
-  {
-    title: 'Certificações',
-    info: 'Especializações em migração de Windows Server, SQL Server e bancos de dados Linux/Open Source para Azure Essas conquistas garantem qualidade, segurança e excelência em cada entrega.',
-    numbers: 400,
-    path: '/assets/png/rocket.png',
-  },
-];
-
 function SessionWhoWeAreComponent() {
+  const t = useTranslations('Home');
+
+  const clientList: ClientProps[] = [
+    {
+      title: t('whoWeAre.clientNumbersList.item01.title'),
+      info: t('whoWeAre.clientNumbersList.item01.description'),
+      numbers: 1000,
+      path: '/assets/png/users.png',
+    },
+    {
+      title: t('whoWeAre.clientNumbersList.item02.title'),
+      info: t('whoWeAre.clientNumbersList.item02.description'),
+      numbers: 180000,
+      path: '/assets/png/mouse-pointer-click.png',
+    },
+    {
+      title: t('whoWeAre.clientNumbersList.item03.title'),
+      info: t('whoWeAre.clientNumbersList.item03.description'),
+      numbers: 400,
+      path: '/assets/png/rocket.png',
+    },
+  ];
+
   return (
     <section className={styles.sessionWhoWeAre}>
       <ContentTag>
         <div className={styles.contentPartOne}>
           <div className={styles.contentDescription}>
-            <Tag>Quem somos</Tag>
+            <Tag>{t('whoWeAre.tag')}</Tag>
 
             <h2>
-              Conheça a <strong>Teltec Data</strong>
+              {t('whoWeAre.title')} <strong>{t('whoWeAre.titleStrong')}</strong>
             </h2>
 
-            <p>
-              Somos uma empresa brasileira de tecnologia que acredita no poder
-              da transformação digital como motor de crescimento. Com um time
-              curioso, colaborativo e empenhado em resolver problemas,
-              desenvolvemos soluções sob medida para cada desafio, porque
-              entendemos que cada caso é único.
-            </p>
+            <p>{t('whoWeAre.description01')}</p>
 
-            <p>
-              Mais do que entregar tecnologia, modernização de legado, queremos
-              construir relações duradouras e entregar resultados que realmente
-              façam sentido. Estamos lado a lado com nossos clientes em cada
-              passo da jornada, ajudando a tornar seus negócios mais ágeis,
-              preparados e com espaço para evolução.
-            </p>
+            <p>{t('whoWeAre.description02')}</p>
           </div>
 
           <ul className={styles.listBusinessResult}>
@@ -113,51 +104,32 @@ function SessionWhoWeAreComponent() {
         </div>
 
         <div className={styles.contentValues}>
-          <p className={styles.info}>
-            Em todos os setores, reunimos expertise, inovação e proximidade para
-            acelerar a evolução dos nossos clientes com tecnologia que gera
-            valor, apoiada por estratégia, simplicidade e eficiência, em uma
-            execução orientada a resultados.
-          </p>
+          <p className={styles.info}>{t('whoWeAre.contentValues.info')}</p>
 
-          <h3 className={styles.subtitle}>O que nos torna únicos.</h3>
+          <h3 className={styles.subtitle}>
+            {t('whoWeAre.contentValues.subtitle')}
+          </h3>
 
           <ul className={styles.listValues}>
             <li className={styles.valueItem}>
-              <span>Abordagem consultiva e humana</span>
+              <span>{t('whoWeAre.listValues.item01.title')}</span>
 
-              <p>
-                Não empilhamos tecnologia. Cocriamos soluções que fazem sentido
-                para o negócio, traduzindo o complexo em claro e priorizando o
-                que gera impacto real.
-              </p>
+              <p>{t('whoWeAre.listValues.item01.description')}</p>
             </li>
             <li className={styles.valueItem}>
-              <span>Metodologias proprietárias e governança</span>
+              <span>{t('whoWeAre.listValues.item02.title')}</span>
 
-              <p>
-                Frameworks de entrega que combinam segurança, eficiência e
-                previsibilidade. Do diagnóstico à sustentação, cada etapa tem
-                métricas, SLAs e rituais de melhoria contínua.
-              </p>
+              <p>{t('whoWeAre.listValues.item02.description')}</p>
             </li>
             <li className={styles.valueItem}>
-              <span>Jornada completa</span>
+              <span>{t('whoWeAre.listValues.item03.title')}</span>
 
-              <p>
-                Migração, Modernização, Sustentação, Otimização e Evolução
-                cobrimos todas as fases, da estratégia ao run, para acelerar
-                valor e reduzir riscos.
-              </p>
+              <p>{t('whoWeAre.listValues.item03.description')}</p>
             </li>
             <li className={styles.valueItem}>
-              <span>Proximidade que vira velocidade</span>
+              <span>{t('whoWeAre.listValues.item04.title')}</span>
 
-              <p>
-                Atendimento direto, linguagem simples e resposta rápida. Estamos
-                lado a lado em cada fase, encurtando o caminho entre ideia,
-                decisão e entrega.
-              </p>
+              <p>{t('whoWeAre.listValues.item04.description')}</p>
             </li>
           </ul>
         </div>
