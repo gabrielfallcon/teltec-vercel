@@ -39,3 +39,4 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
 }
 
 export default React.memo(HomeComponent);
+
