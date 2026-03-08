@@ -4,13 +4,17 @@ import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 import { cachedFetch } from './api';
+import { getLocale } from 'next-intl/server';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+// const baseUrl = 'process.env.NEXT_PUBLIC_SITE_URL' ?? 'http://localhost:3000';
 
 // ---- POSTS ----
 export async function getPosts(): Promise<Post[]> {
+  const locale = await getLocale();
+  const baseUrl = `https://teltecdata.com.br/${locale}/`;
+
   const res = await fetch(`${baseUrl}/api/strapi/posts`);
 
   const data = await res.json();
@@ -19,7 +23,9 @@ export async function getPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string) {
-  console.log(slug, 'strapi');
+  const locale = await getLocale();
+  const baseUrl = `https://teltecdata.com.br/${locale}/`;
+
   const res = await fetch(`${baseUrl}/api/strapi/posts/${slug}`);
   return res.json();
 }
