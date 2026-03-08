@@ -22,18 +22,21 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
 
   return (
     <div className={styles.home}>
-      <PrefetchRouteTag />
-      <HeaderTag />
+      // <PrefetchRouteTag />
+      // <HeaderTag />
       <section id="home" className={styles.sessionBanner}>
-        <BannerTag />
+        // <BannerTag />
       </section>
-      <SessionServiceTag />
-      <SessionWhoWeAreTag />
-      <SessionClientsTag clientList={clientList} />
-      <SessionBlogTag listPosts={listPosts} />
-      <NewsletterTag />
+       //<SessionServiceTag />
+     // <SessionWhoWeAreTag />
+     // <SessionClientsTag clientList={clientList} />
+    //  <SessionBlogTag listPosts={listPosts} />
+     // <NewsletterTag />
+
+      <h2>Teste</h2>
     </div>
   );
 }
 
 export default React.memo(HomeComponent);
+
