@@ -13,7 +13,7 @@ const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 // ---- POSTS ----
 export async function getPosts(): Promise<Post[]> {
   const locale = await getLocale();
-  const baseUrl = `https://teltecdata.com.br/${locale}/`;
+  const baseUrl = `https://teltecdata.com.br/${locale}`;
 
   const res = await fetch(`${baseUrl}/api/strapi/posts`);
 
