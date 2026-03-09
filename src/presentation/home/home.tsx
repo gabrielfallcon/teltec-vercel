@@ -1,12 +1,12 @@
 import styles from './home.module.scss';
-// import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
-// import {
-//   SessionBlogTag,
-//   SessionClientsTag,
-//   SessionServiceTag,
-//   SessionWhoWeAreTag,
-// } from './components';
-// import { PrefetchRouteTag } from '@/components/prefetch-route';
+import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
+import {
+  SessionBlogTag,
+  SessionClientsTag,
+  SessionServiceTag,
+  SessionWhoWeAreTag,
+} from './components';
+import { PrefetchRouteTag } from '@/components/prefetch-route';
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import React from 'react';
 import { Post } from '@/interfaces/post';
@@ -22,21 +22,18 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
 
   return (
     <div className={styles.home}>
-      {/* <PrefetchRouteTag /> */}
-      {/* <HeaderTag /> */}
+      <PrefetchRouteTag />
+      <HeaderTag />
       <section id="home" className={styles.sessionBanner}>
-        {/* <BannerTag /> */}
+        <BannerTag />
       </section>
-      {/* <SessionServiceTag />
+      <SessionServiceTag />
       <SessionWhoWeAreTag />
       <SessionClientsTag clientList={clientList} />
       <SessionBlogTag listPosts={listPosts} />
-      <NewsletterTag /> */}
-
-      <h2>Teste</h2>
+      <NewsletterTag />
     </div>
   );
 }
 
 export default React.memo(HomeComponent);
-
