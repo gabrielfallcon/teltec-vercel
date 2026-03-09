@@ -4,27 +4,27 @@ import { ServiceItemFromAPI } from '@/interfaces/service';
 import { Topic } from '@/interfaces/topic';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 import { cachedFetch } from './api';
-import { getLocale } from 'next-intl/server';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
-// const baseUrl = 'process.env.NEXT_PUBLIC_SITE_URL' ?? 'http://localhost:3000';
-
 // ---- POSTS ----
 export async function getPosts(): Promise<Post[]> {
-  const locale = await getLocale();
-  const baseUrl = `https://teltecdata.com.br/${locale}`;
+  // const baseUrl = `http://localhost:3000`;
+  const baseUrl = `https://teltecdata.com.br`;
 
   const res = await fetch(`${baseUrl}/api/strapi/posts`);
 
-  const data = await res.json();
+  if (!res.ok) {
+    const text = await res.text();
+    console.error('POST API ERROR:', text);
+    throw new Error('Failed to fetch posts');
+  }
 
-  return data;
+  return res.json();
 }
 
 export async function getPostBySlug(slug: string) {
-  const locale = await getLocale();
-  const baseUrl = `https://teltecdata.com.br/${locale}/`;
+  const baseUrl = `https://teltecdata.com.br`;
 
   const res = await fetch(`${baseUrl}/api/strapi/posts/${slug}`);
   return res.json();
@@ -59,9 +59,21 @@ export async function getTopics(): Promise<Topic[]> {
 
 // ---- SERVICES ----
 export async function getServices(): Promise<ServiceItemFromAPI[]> {
-  const url = `${API_URL}/services`;
-  const res = await cachedFetch<{ data: ServiceItemFromAPI[] }>(url, 86400);
-  return res.data;
+  const url = `${API_URL}/services?populate=*`;
+
+  const res = await fetch(url, {
+    next: { revalidate: 86400 },
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    console.error('STRAPI ERROR:', text);
+    throw new Error('Failed to fetch services');
+  }
+
+  const data = await res.json();
+
+  return data.data;
 }
 
 export async function getServiceBySlug(
