@@ -1,6 +1,6 @@
 import { FaWhatsapp } from 'react-icons/fa';
 import styles from './buttonWhatsapp.module.scss';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 function ButtonWhatsappComponent() {
   return (

@@ -5,7 +5,7 @@ import type { Swiper as SwiperClass } from 'swiper';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, Pagination } from 'swiper/modules';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';

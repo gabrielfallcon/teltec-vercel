@@ -7,7 +7,7 @@ import {
   RDStationFormTag,
 } from '@/components';
 import styles from './contact.module.scss';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
 function ContactComponent() {

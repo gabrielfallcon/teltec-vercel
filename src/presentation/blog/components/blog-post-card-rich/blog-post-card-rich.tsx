@@ -1,6 +1,6 @@
 import { ButtonTag } from '@/components';
 import { Post } from '@/interfaces/post';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import styles from './blog-post-card-rich.module.scss';
 
 interface BlogPostCardRichProps {

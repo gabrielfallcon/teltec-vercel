@@ -14,9 +14,9 @@
           "service06": "Application Modernization & Innovation"
         }
       },
-      "startup": "Startups & ISVs",
+      "startup": "Startups",
       "blog": {
-        "label": "Data & Technology Insights",
+        "label": "Technology Insights",
         "subMenu": {
           "blog01": "Technology Blog",
           "blog02": "Success Stories & Case Studies",
@@ -24,7 +24,7 @@
         }
       },
       "partner": {
-        "label": "Technology Partners",
+        "label": "Partners",
         "subMenu": {
           "partner01": "Microsoft Solutions Partner"
         }

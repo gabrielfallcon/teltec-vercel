@@ -9,7 +9,7 @@ import { ButtonTag, ContentTag } from '@/components';
 import { Category, MenuBlogProps, Post } from '@/interfaces/post';
 
 import styles from './sessionBlog.module.scss';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { BlogPostCardRichTag } from '@/presentation/blog/components';
 import { useTranslations } from 'next-intl';
 

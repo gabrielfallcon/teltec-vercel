@@ -6,7 +6,7 @@ import Image from 'next/image';
 import styles from './blog-detail.module.scss';
 import { formatDate, getShareUrls } from '@/utils/utils';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 import { richTextToHTML } from '@/utils/format';
 import { useTranslations } from 'next-intl';
 interface IBlogDetailProps {
