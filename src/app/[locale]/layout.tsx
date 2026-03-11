@@ -54,7 +54,7 @@ export default async function RootLayout({
   let messages;
 
   try {
-    messages = await getMessages();
+    messages = await getMessages({ locale });
   } catch {
     notFound();
   }

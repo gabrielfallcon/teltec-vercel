@@ -1,6 +1,7 @@
 import { BlogDetailTag } from '@/presentation/blog-detail';
 
 import { getPostBySlug } from '@/services/strapi';
+import { getLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 
 export default async function Page({
@@ -9,8 +10,9 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const locale = await getLocale();
 
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug, locale);
 
   if (!post) return notFound();
 
@@ -23,8 +25,9 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const locale = await getLocale();
 
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug, locale);
 
   if (!post) {
     return {

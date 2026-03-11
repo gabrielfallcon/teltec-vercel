@@ -87,6 +87,23 @@
   },
 
   "Home": {
+    "sessionBanner": {
+      "bannerCMS": {
+        "title": "Control your cloud costs with intelligence and strategy",
+        "subtitle": "FinOps",
+        "button": "Learn more"
+      },
+      "bannerPMS": {
+        "title": "Migrate to the cloud with security, scalability and continuous support",
+        "subtitle": "Cloud Infrastructure",
+        "button": "Learn more"
+      },
+      "bannerIA": {
+        "title": "Transform data into decisions with applied intelligence",
+        "subtitle": "Data & AI",
+        "button": "Learn more"
+      }
+    },
     "service": {
       "title": "Enterprise IT Services",
       "slide01": {

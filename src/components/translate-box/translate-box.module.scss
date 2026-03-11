@@ -1,0 +1,50 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.translateBox {
+  width: fit-content;
+  padding: 0 16px;
+  position: relative;
+
+  button {
+    width: 100%;
+    height: 40px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 150%;
+    color: color(pallete, secondary);
+    cursor: pointer;
+    background-color: transparent;
+
+    svg {
+      margin-left: 4px;
+    }
+  }
+
+  .translateOptions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+
+    button {
+      width: 100%;
+      height: 40px;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 150%;
+      color: color(pallete, secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

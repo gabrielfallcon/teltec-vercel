@@ -1,5 +1,5 @@
 import styles from './home.module.scss';
-import { BannerTag, HeaderTag, NewsletterTag } from '@/components';
+import { BannerTag, NewsletterTag } from '@/components';
 import {
   SessionBlogTag,
   SessionClientsTag,
@@ -23,7 +23,7 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
-      <HeaderTag />
+
       <section id="home" className={styles.sessionBanner}>
         <BannerTag />
       </section>

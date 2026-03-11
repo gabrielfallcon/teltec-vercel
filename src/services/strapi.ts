@@ -8,11 +8,11 @@ import { cachedFetch } from './api';
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
 // ---- POSTS ----
-export async function getPosts(): Promise<Post[]> {
+export async function getPosts(locale: string): Promise<Post[]> {
   // const baseUrl = `http://localhost:3000`;
   const baseUrl = `https://teltecdata.com.br`;
 
-  const res = await fetch(`${baseUrl}/api/strapi/posts`);
+  const res = await fetch(`${baseUrl}/api/strapi/posts?locale=${locale}`);
 
   if (!res.ok) {
     const text = await res.text();
@@ -23,10 +23,12 @@ export async function getPosts(): Promise<Post[]> {
   return res.json();
 }
 
-export async function getPostBySlug(slug: string) {
+export async function getPostBySlug(slug: string, locale: string) {
   const baseUrl = `https://teltecdata.com.br`;
 
-  const res = await fetch(`${baseUrl}/api/strapi/posts/${slug}`);
+  const res = await fetch(
+    `${baseUrl}/api/strapi/posts/${slug}?locale=${locale}`
+  );
   return res.json();
 }
 

@@ -85,6 +85,23 @@
     "toBackTop": "Voltar ao topo"
   },
   "Home": {
+    "sessionBanner": {
+      "bannerCMS": {
+        "title": "Controle seus custos na nuvem com inteligência e estratégia",
+        "subtitle": "FinOps",
+        "button": "Conheça"
+      },
+      "bannerPMS": {
+        "title": "Migre para a nuvem com segurança, escalabilidade e suporte contínuo",
+        "subtitle": "Infraestrutura Cloud",
+        "button": "Conheça"
+      },
+      "bannerIA": {
+        "title": "Transforme dados em decisões com inteligência aplicada",
+        "subtitle": "Dados e IA",
+        "button": "Conheça"
+      }
+    },
     "service": {
       "title": "Serviços",
       "slide01": {
