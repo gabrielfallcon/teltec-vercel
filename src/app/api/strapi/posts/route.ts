@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
+export const dynamic = 'force-dynamic';
 export const revalidate = 3600; // 1h
 
 export async function GET(req: NextRequest) {
