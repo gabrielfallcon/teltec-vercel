@@ -1,13 +1,12 @@
 import clsx from 'clsx';
 import { ButtonHTMLAttributes, DetailedHTMLProps, ReactNode } from 'react';
 import styles from './button.module.scss';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
-interface IButtonProps
-  extends DetailedHTMLProps<
-    ButtonHTMLAttributes<HTMLButtonElement>,
-    HTMLButtonElement
-  > {
+interface IButtonProps extends DetailedHTMLProps<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  HTMLButtonElement
+> {
   size: 'sm' | 'md' | 'lg';
   variant: 'primary' | 'secondary' | 'tertiary' | 'inverse';
   label: string;

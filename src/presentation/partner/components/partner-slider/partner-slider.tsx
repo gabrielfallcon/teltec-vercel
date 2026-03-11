@@ -5,7 +5,7 @@ import styles from './partner-slider.module.scss';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { FiArrowUpRight } from 'react-icons/fi';
-import Link from 'next/link';
+import { Link } from '@/i18n/navigation';
 
 export type Partner = {
   id: string;
