@@ -17,6 +17,7 @@ import { ContentTag } from '../content';
 import Link from 'next/link';
 import React from 'react';
 import { useTranslations } from 'next-intl';
+import { TranslateBoxTag } from '../translate-box';
 
 function HeaderComponent() {
   const [activeSection, setActiveSection] = useState('');
@@ -207,97 +208,104 @@ function HeaderComponent() {
 
   return (
     <header className={styles.header}>
-      <div className={styles.content}>
-        <Link href="/" className={styles.logoHeader}>
-          <Image
-            src="/assets/png/teltec-logo.png"
-            alt="Teltec"
-            width={isMobile ? 100 : 135}
-            height={isMobile ? 35 : 47}
-          />
-        </Link>
-
-        {!isMobile && renderMenuItems()}
-
-        {isMobile && (
-          <div
-            onClick={() => {
-              setMobileMenuOpen(!mobileMenuOpen);
-              setActiveSubMenu(null);
-            }}
-            className={styles.circleOpenMenu}
-          >
-            <FiMenu color="#fafafa" size={30} />
-          </div>
-        )}
+      <div className={styles.topBar}>
+        <TranslateBoxTag />
       </div>
+      <div className={styles.headerContent}>
+        <div className={styles.content}>
+          <Link href="/" className={styles.logoHeader}>
+            <Image
+              src="/assets/png/teltec-logo.png"
+              alt="Teltec"
+              width={isMobile ? 100 : 135}
+              height={isMobile ? 35 : 47}
+            />
+          </Link>
 
-      {/* Mobile menu */}
-      {isMobile && mobileMenuOpen && (
-        <div className={styles.mobileMenuOverlay}>
-          <div className={styles.headerMenuMobile}>
-            {activeSubMenu != null ? (
-              <div className={styles.circleCloseMenuGray}>
-                <FiArrowLeft
-                  onClick={() => setActiveSubMenu(null)}
-                  color="#121212"
-                  size={20}
-                />
-              </div>
-            ) : (
-              <Image
-                src="/assets/png/teltec-logo.png"
-                alt="Teltec"
-                width={100}
-                height={35}
-                className={styles.logoHeader}
-              />
-            )}
+          {!isMobile && renderMenuItems()}
 
+          {isMobile && (
             <div
               onClick={() => {
                 setMobileMenuOpen(!mobileMenuOpen);
                 setActiveSubMenu(null);
               }}
-              className={styles.circleCloseMenu}
+              className={styles.circleOpenMenu}
             >
-              <FiX color="#fafafa" size={30} />
-            </div>
-          </div>
-          {!activeSubMenu ? (
-            <ul className={styles.mobileMenuContent}>
-              {menuItems.map(item => (
-                <li
-                  key={item.id}
-                  onClick={() => handleClick(item)}
-                  className={styles.menuItemMobile}
-                >
-                  <span>{item.label}</span>
-
-                  <FiArrowRight size={20} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className={styles.mobileSubMenu}>
-              <ul>
-                {menuItems
-                  .find(m => m.id === activeSubMenu)
-                  ?.subItems?.map(sub => (
-                    <li
-                      key={sub.id}
-                      className={styles.menuItemMobile}
-                      onClick={() => (window.location.href = sub.id)}
-                    >
-                      <span>{sub.label}</span>
-                      <FiArrowRight size={20} />
-                    </li>
-                  ))}
-              </ul>
+              <FiMenu color="#fafafa" size={30} />
             </div>
           )}
         </div>
-      )}
+
+        {/* Mobile menu */}
+        {isMobile && mobileMenuOpen && (
+          <div className={styles.mobileMenuOverlay}>
+            <div className={styles.headerMenuMobile}>
+              {activeSubMenu != null ? (
+                <div className={styles.circleCloseMenuGray}>
+                  <FiArrowLeft
+                    onClick={() => setActiveSubMenu(null)}
+                    color="#121212"
+                    size={20}
+                  />
+                </div>
+              ) : (
+                <Image
+                  src="/assets/png/teltec-logo.png"
+                  alt="Teltec"
+                  width={100}
+                  height={35}
+                  className={styles.logoHeader}
+                />
+              )}
+
+              <div
+                onClick={() => {
+                  setMobileMenuOpen(!mobileMenuOpen);
+                  setActiveSubMenu(null);
+                }}
+                className={styles.circleCloseMenu}
+              >
+                <FiX color="#fafafa" size={30} />
+              </div>
+            </div>
+            {!activeSubMenu ? (
+              <ul className={styles.mobileMenuContent}>
+                <TranslateBoxTag />
+
+                {menuItems.map(item => (
+                  <li
+                    key={item.id}
+                    onClick={() => handleClick(item)}
+                    className={styles.menuItemMobile}
+                  >
+                    <span>{item.label}</span>
+
+                    <FiArrowRight size={20} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className={styles.mobileSubMenu}>
+                <ul>
+                  {menuItems
+                    .find(m => m.id === activeSubMenu)
+                    ?.subItems?.map(sub => (
+                      <li
+                        key={sub.id}
+                        className={styles.menuItemMobile}
+                        onClick={() => (window.location.href = sub.id)}
+                      >
+                        <span>{sub.label}</span>
+                        <FiArrowRight size={20} />
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </header>
   );
 }

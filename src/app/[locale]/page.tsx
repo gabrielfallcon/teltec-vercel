@@ -1,6 +1,7 @@
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import { HomeTag } from '@/presentation/home';
 import { getBannersHome, getPosts } from '@/services/strapi';
+import { getLocale } from 'next-intl/server';
 
 export const metadata = {
   title: 'Teltec Data',
@@ -32,9 +33,9 @@ const listPaths: ClientProps[] = [
 ];
 
 export default async function Home() {
-  // const homeList = await fetchHome();
+  const locale = await getLocale();
   const bannerHome: BannerFromAPI[] = await getBannersHome();
-  const posts = await getPosts();
+  const posts = await getPosts(locale);
 
   return (
     <HomeTag banners={bannerHome} clientList={listPaths} listPosts={posts} />
