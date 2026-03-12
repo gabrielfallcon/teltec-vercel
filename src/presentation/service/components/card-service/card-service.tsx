@@ -3,6 +3,7 @@ import { ButtonTag } from '@/components';
 import Image from 'next/image';
 import styles from './card-service.module.scss';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
+import { useTranslations } from 'next-intl';
 
 interface CardServiceProps {
   image: string;
@@ -13,6 +14,7 @@ interface CardServiceProps {
 
 function CardServiceComponent({ ...props }: CardServiceProps) {
   const { isMobile } = useBreakpoint();
+  const t = useTranslations('Services');
 
   return (
     <div className={styles.contentCardService}>
@@ -30,7 +32,7 @@ function CardServiceComponent({ ...props }: CardServiceProps) {
 
           {props.id && (
             <ButtonTag
-              label="Conhecer solução"
+              label={t('button')}
               size={isMobile ? 'lg' : 'md'}
               variant="primary"
               path={`/service/${props.id}`}
