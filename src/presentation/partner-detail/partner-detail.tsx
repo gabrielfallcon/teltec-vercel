@@ -10,7 +10,6 @@ import styles from './partner-detail.module.scss';
 import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { getPartnerByType } from '@/utils/mappers';
 import { richTextToHTML } from '@/utils/format';
-import { listPartnes } from './constants';
 import { useTranslations } from 'next-intl';
 
 interface IPartnerDetailProps {
@@ -78,7 +77,7 @@ function PartnerDetailComponent({
       {partnerName === 'microsoft' && (
         <section className={styles.contentPartner}>
           <div className={styles.listPartners}>
-            {listPartnes.map((l, i) => (
+            {t.raw('list').map((l, i) => (
               <div key={i} className={styles.itemPartner}>
                 <img src={l.image} alt="Parceiro" />
 

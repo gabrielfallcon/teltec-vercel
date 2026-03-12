@@ -14,6 +14,7 @@ type Language = {
 const languages: Language[] = [
   { code: 'pt', label: 'Pt-Br Português' },
   { code: 'en', label: 'En-US English' },
+  { code: 'es', label: 'Es-ES Español' },
 ];
 
 const TranslateBoxComponent = () => {

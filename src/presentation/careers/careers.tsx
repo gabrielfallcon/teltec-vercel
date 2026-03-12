@@ -4,7 +4,6 @@ import { ButtonTag, CardTag, ContentTag } from '@/components';
 import { BannerWorkTag } from './components/banner';
 import styles from './careers.module.scss';
 
-import { listSquadProps, listStepJobs, listValues } from './constants';
 import { CarrersSliderTag } from './components/slider';
 import { CarrersContentTag } from './components/carrers-content';
 import { CareersWrapper } from '@/interfaces/gupy';
@@ -14,8 +13,58 @@ interface CareersProps {
   careers: CareersWrapper;
 }
 
+interface SquadProps {
+  title: string;
+  subtitle: string;
+  icon: string;
+  button?: { path: string; label: string };
+}
+
 function CareersComponent({ careers }: CareersProps) {
   const t = useTranslations('Careers');
+
+  const listSquadProps: SquadProps[] = [
+    {
+      icon: '/assets/icon/like.png',
+      title: t('squad.culture.title'),
+      subtitle: t('squad.culture.subtitle'),
+    },
+    {
+      icon: '/assets/icon/partner.png',
+      title: t('squad.hybrid.title'),
+      subtitle: t('squad.hybrid.subtitle'),
+    },
+    {
+      icon: '/assets/icon/pms03.png',
+      title: t('squad.innovation.title'),
+      subtitle: t('squad.innovation.subtitle'),
+    },
+    {
+      icon: '/assets/icon/cms02.png',
+      title: t('squad.certifications.title'),
+      subtitle: t('squad.certifications.subtitle'),
+    },
+    {
+      icon: '/assets/icon/work-hard.png',
+      title: t('squad.workHard.title'),
+      subtitle: t('squad.workHard.subtitle'),
+    },
+    {
+      icon: '/assets/icon/rocket-work.png',
+      title: t('squad.latam.title'),
+      subtitle: t('squad.latam.subtitle'),
+    },
+    {
+      icon: '/assets/icon/sprout.png',
+      title: t('squad.esg.title'),
+      subtitle: t('squad.esg.subtitle'),
+      button: {
+        label: t('squad.button'),
+        path: '#jobs',
+      },
+    },
+  ];
+
   return (
     <main>
       <header className={styles.contentHeader}>
@@ -48,6 +97,7 @@ function CareersComponent({ careers }: CareersProps) {
           </ul>
         </ContentTag>
       </header>
+
       <BannerWorkTag />
 
       <section id="carrers" className={styles.contentWork}>
@@ -92,11 +142,11 @@ function CareersComponent({ careers }: CareersProps) {
           <h2 className={styles.titleValue}>{t('values.title')}</h2>
 
           <div className={styles.contentCardValues}>
-            {listValues.map((v, i) => (
+            {t.raw('weValues').map((v, i) => (
               <div key={i} className={styles.contentValueItem}>
-                <p>{v.step}</p>
+                <p>{`0${i + 1}`}</p>
 
-                {v.description}
+                <span>{v}</span>
               </div>
             ))}
           </div>
@@ -111,14 +161,14 @@ function CareersComponent({ careers }: CareersProps) {
           </div>
 
           <div className={styles.contentCardStepJob}>
-            {listStepJobs.map((s, i) => (
+            {t.raw('jobsSteps').map((s, i) => (
               <div key={i} className={styles.contentStepJobItem}>
                 <p>
                   {' '}
                   {t('proccess.step')} {i + 1}:
                 </p>
 
-                <span>{s.step}</span>
+                <span>{s}</span>
               </div>
             ))}
           </div>
