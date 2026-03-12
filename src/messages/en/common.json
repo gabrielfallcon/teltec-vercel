@@ -291,6 +291,8 @@
       "report": "Report",
       "partners": "Partners"
     },
+    "hero": "Join our team of talents and be part of the",
+    "heroStrong": "digital transformation!",
     "descriptionWork": "Teltec Data specializes in building digital ecosystems that drive business growth and accelerate technological transformation. As part of the Teltec Solutions group, we bring over 34 years of experience in the Brazilian Information Technology market.",
     "squadInfo": {
       "title": "Our team is made up of professionals who constantly strive to go beyond expectations, transforming lives and businesses!",
@@ -299,6 +301,58 @@
     "work": {
       "title": "Why join our team?"
     },
+    "squad": {
+      "culture": {
+        "title": "Culture and Well-being",
+        "subtitle": "We have a collaborative space that encourages creativity, teamwork, and even happy hour."
+      },
+      "hybrid": {
+        "title": "Hybrid Work",
+        "subtitle": "We adopt a hybrid work model to enjoy the best of both worlds with autonomy and flexibility."
+      },
+      "innovation": {
+        "title": "Innovation and Development",
+        "subtitle": "We accelerate skill development for talents eager to learn and work with cutting-edge technologies."
+      },
+      "certifications": {
+        "title": "Technical Certifications",
+        "subtitle": "We offer exclusive Microsoft training and certifications to boost your development."
+      },
+      "workHard": {
+        "title": "Work Hard, Play Hard!",
+        "subtitle": "We focus on goals and results, but we also maintain a positive and fun environment."
+      },
+      "latam": {
+        "title": "Go LATAM",
+        "subtitle": "Work with national and LATAM clients alongside one of the world's largest technology players: Microsoft."
+      },
+      "esg": {
+        "title": "Teltec ESG Agenda 2030: Transformation is our challenge!",
+        "subtitle": "Making the world more collaborative, sustainable, and human."
+      },
+      "button": "Check our openings"
+    },
+    "weValues": [
+      "A deal is a deal.",
+      "We win together.",
+      "Making things happen is what matters.",
+      "Comfort is the beginning of the end.",
+      "Everyone has full authority to do what is right.",
+      "Mission given is mission accomplished.",
+      "Inside Teltec, only good vibes.",
+      "Simplicity is the ultimate sophistication."
+    ],
+
+    "jobsSteps": [
+      "Registration",
+      "HR Interview",
+      "Mindsight Test",
+      "Management Interview",
+      "Compliance Form",
+      "Technical Validation",
+      "Offer Letter",
+      "Hiring"
+    ],
     "values": {
       "title": "Our Values"
     },
@@ -309,7 +363,33 @@
       "btn": "View open positions"
     },
     "testimony": {
-      "title": "What our employees say about us"
+      "title": "What our employees say about us",
+      "slider": [
+        {
+          "src": "/assets/profiles/leonardo.png",
+          "summary": "Working at Teltec is a unique experience. From leadership positions to interns, everyone is approachable, welcoming, and always willing to help or listen to new ideas. The environment is inspiring and supportive, constantly encouraging personal and professional development. Teltec values the best in each of us, fostering collaboration, innovation, and shared growth.",
+          "autor": "Leonardo Rodrigues de Andrade",
+          "job": "Cloud Solutions Intern – Adoption"
+        },
+        {
+          "src": "/assets/profiles/isis.png",
+          "summary": "Teltec is more than just a workplace or a company; it is a place of belonging, with incredible people and true professionals. Working at Teltec, for me, is a privilege. Here I have quality of life, opportunities for growth, and continuous learning. Working at Teltec is truly a blessing in my life.",
+          "autor": "Isis Carvalho",
+          "job": "Cloud Solutions Assistant – Business Applications"
+        },
+        {
+          "src": "/assets/profiles/camila.png",
+          "summary": "Working at Teltec Data means being certain that you are in a human and positive environment, with a culture that recognizes and respects every team member. It is rewarding to be part of a team that shares knowledge, supports one another daily, and celebrates each achievement together. Here I feel motivated to grow every day, not only as a professional but also as a person in a place that truly values relationships and everyone's well-being.",
+          "autor": "Camila Aparecida dos Santos",
+          "job": "Commercial Assistant"
+        },
+        {
+          "src": "/assets/profiles/vania.png",
+          "summary": "Teltec is a company of great opportunities. Here we have the autonomy to develop projects and people, always seeking growth and learning. We value care, collaboration, respect, and diversity. Working at Teltec means being part of an environment that inspires, transforms, and drives the future forward.",
+          "autor": "Vania Faria",
+          "job": "Operations Manager"
+        }
+      ]
     },
     "report": {
       "title": "Want to learn more about our daily routine? Follow us on LinkedIn and be part of a GPTW-certified company.",
@@ -372,7 +452,33 @@
   },
   "PartnerDetail": {
     "tag": "What We Offer",
-    "button": "Explore services"
+    "button": "Explore services",
+    "list": [
+      {
+        "image": "/assets/png/microsoft-azure.png",
+        "description": "Microsoft’s highest recognition for managed service providers in Azure. It ensures excellence in migration, management, and optimization of multicloud environments."
+      },
+      {
+        "image": "/assets/jpg/infra.png",
+        "description": "Certifies our ability to deliver robust cloud infrastructure solutions focused on scalability, security, and performance."
+      },
+      {
+        "image": "/assets/jpg/dados-ia.png",
+        "description": "Validates our expertise in data, analytics, and artificial intelligence projects using Microsoft technologies."
+      },
+      {
+        "image": "/assets/jpg/seguranca.png",
+        "description": "Recognizes our performance in information security with Zero Trust architecture, managed SOC, and tools such as Defender, Sentinel, and Purview."
+      },
+      {
+        "image": "/assets/jpg/modern-work.png",
+        "description": "Certifies our expertise in productivity and collaboration solutions with Microsoft 365, Teams, SharePoint, and Viva."
+      },
+      {
+        "image": "/assets/jpg/apps.png",
+        "description": "Proves our ability to develop modern and innovative applications in Azure environments, focused on agility and scalability."
+      }
+    ]
   },
   "Services": {
     "header": {

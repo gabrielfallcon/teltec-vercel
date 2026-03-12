@@ -1,5 +1,22 @@
 {
   "Home": {
+    "sessionBanner": {
+      "bannerCMS": {
+        "title": "Controle sus costos en la nube con inteligencia y estrategia",
+        "subtitle": "FinOps",
+        "button": "Conocer"
+      },
+      "bannerPMS": {
+        "title": "Migre a la nube con seguridad, escalabilidad y soporte continuo",
+        "subtitle": "Infraestructura Cloud",
+        "button": "Conocer"
+      },
+      "bannerIA": {
+        "title": "Transforme datos en decisiones con inteligencia aplicada",
+        "subtitle": "Datos e IA",
+        "button": "Conocer"
+      }
+    },
     "service": {
       "title": "Servicios",
       "slide01": {
@@ -52,7 +69,8 @@
         }
       },
       "contentValues": {
-        "info": "En todos los sectores, combinamos experiencia, innovación y cercanía para acelerar la evolución de nuestros clientes con tecnología que genera valor, respaldada por estrategia, simplicidad y eficiencia, con una ejecución orientada a resultados."
+        "info": "En todos los sectores, combinamos experiencia, innovación y cercanía para acelerar la evolución de nuestros clientes con tecnología que genera valor, respaldada por estrategia, simplicidad y eficiencia, con una ejecución orientada a resultados.",
+        "subtitle": "Lo que nos hace únicos."
       },
       "subtitle": "Lo que nos hace únicos.",
       "listValues": {
@@ -95,5 +113,453 @@
       "titleStrong": "boletín",
       "title02": " y reciba insights, contenidos y tendencias!"
     }
+  },
+  "Footer": {
+    "accordionData": {
+      "TeltecData": {
+        "title": "Teltec Data",
+        "links": {
+          "home": "Inicio",
+          "careers": "Carreras",
+          "contact": "Contáctanos"
+        }
+      },
+      "Services": {
+        "title": "Servicios",
+        "links": {
+          "service01": "Infraestructura Cloud",
+          "service02": "Gestión de Costos en la Nube",
+          "service03": "Datos e IA",
+          "service04": "Entorno de Trabajo Moderno",
+          "service05": "Seguridad y Gobernanza",
+          "service06": "Innovación de Aplicaciones"
+        }
+      },
+      "Startups": {
+        "title": "Startups",
+        "links": {
+          "startup01": "ISV"
+        }
+      },
+      "MundoData": {
+        "title": "Mundo Data",
+        "links": {
+          "blog": "Blog",
+          "cases": "Casos",
+          "materials": "Materiales enriquecidos"
+        }
+      },
+      "Partners": {
+        "title": "Socios",
+        "links": {
+          "microsoft": "Microsoft"
+        }
+      }
+    },
+    "address": "Dirección",
+    "contact": "Contacto",
+    "dataProtectionOfficer": "Responsable de Protección de Datos",
+    "phone": "Teléfono",
+    "policy": "© 2025 Teltec Data. Todos los derechos reservados.",
+    "privacy": "Política de Privacidad",
+    "corporate": "Política Corporativa",
+    "toBackTop": "Volver arriba"
+  },
+  "Header": {
+    "menuItems": {
+      "home": "Inicio",
+      "about": "Quiénes somos",
+      "services": {
+        "label": "Servicios",
+        "subMenu": {
+          "service01": "Infraestructura Cloud",
+          "service02": "Gestión de Costos en la Nube",
+          "service03": "Datos e IA",
+          "service04": "Entorno de Trabajo Moderno",
+          "service05": "Seguridad y Gobernanza",
+          "service06": "Innovación de Aplicaciones"
+        }
+      },
+      "startup": "Startups",
+      "blog": {
+        "label": "Mundo Data",
+        "subMenu": {
+          "blog01": "Blog",
+          "blog02": "Casos",
+          "blog03": "Materiales enriquecidos"
+        }
+      },
+      "partner": {
+        "label": "Socios",
+        "subMenu": {
+          "partner01": "Microsoft"
+        }
+      },
+      "careers": "Carreras",
+      "contact": "Contacto"
+    }
+  },
+  "About": {
+    "banner": {
+      "title": "Quiénes somos",
+      "description": "En Teltec Data aceleramos la transformación digital con soluciones completas: consultoría estratégica, infraestructura a medida, Cloud, IA, Ciberseguridad, FinOps y Modern Work. Desde la implementación hasta el soporte continuo, ofrecemos rendimiento, seguridad e innovación en cada etapa del camino."
+    },
+    "contentProccess": {
+      "title": "Cómo funciona nuestro proceso",
+      "listproccess": {
+        "item01": {
+          "title": "Consultoría y diagnóstico personalizado",
+          "description": "Nuestro objetivo es realizar un soft landing en el entorno digital. Acompañamos a nuestros clientes con nuestro equipo desde el inicio hasta el final del proyecto."
+        },
+        "item02": {
+          "title": "Infraestructura digital a medida",
+          "description": "A través de nuestro conocimiento técnico, desarrollamos la solución ideal para cada cliente."
+        },
+        "item03": {
+          "title": "Cloud, IA, Ciberseguridad, FinOps y Modern Work",
+          "description": "Soluciones 360 para impulsar la digitalización de todas las áreas de su empresa."
+        },
+        "item04": {
+          "title": "Implementación estratégica",
+          "description": "Onboarding de tecnologías capaces de mejorar el rendimiento y la eficiencia de la empresa."
+        },
+        "item05": {
+          "title": "Optimización de costos",
+          "description": "Reducción de costos y mayor capacitación de los equipos, evitando gastos innecesarios."
+        },
+        "item06": {
+          "title": "Soporte continuo",
+          "description": "Equipo especializado disponible para resolver dudas, capacitar y solucionar los desafíos del día a día."
+        }
+      },
+      "contentValues": {
+        "item01": {
+          "title": "El hoy",
+          "description": "Teltec Data actúa como socia en la transformación digital, entregando un ecosistema de soluciones tecnológicas que acompaña al cliente en todas las etapas del proceso."
+        },
+        "item02": {
+          "title": "Cómo",
+          "description": "Combinamos experiencia e innovación para ofrecer soluciones digitales que transforman negocios. Trabajamos con consultoría estratégica, infraestructura a medida, Cloud, IA, Ciberseguridad, FinOps y Modern Work, garantizando rendimiento, seguridad y escalabilidad. Todo esto con implementación ágil, optimización de costos y soporte continuo, para que cada cliente avance con confianza hacia el futuro."
+        },
+        "item03": {
+          "title": "El mañana",
+          "description": "Ser el principal socio tecnológico para las empresas brasileñas, ofreciendo soluciones innovadoras, confiables y estratégicas que impulsen la evolución digital y generen un impacto real en los resultados de nuestros clientes."
+        }
+      }
+    }
+  },
+  "Blog": {
+    "banner": {
+      "title": "Blog"
+    },
+    "show_topics": "Ver más",
+    "hide_topics": "Ver menos",
+    "load_more": "Cargar más",
+    "load_less": "Cargar menos",
+    "blog": "Blog",
+    "cases": "Casos",
+    "rich_material": "Materiales enriquecidos"
+  },
+  "BlogDetails": {
+    "banner": {
+      "title": "Blog"
+    },
+    "readingTime": "minutos de lectura",
+    "publishedOn": "Publicado el",
+    "by": "Por",
+    "share": "Compartir",
+    "copied": "¡Copiado!",
+    "copyLink": "Copiar enlace"
+  },
+  "Careers": {
+    "contentHeader": {
+      "careers": "Carreras",
+      "work": "¿Por qué trabajar con nosotros?",
+      "values": "Valores",
+      "proccess": "Proceso de selección",
+      "testimony": "Testimonios",
+      "jobs": "Vacantes",
+      "report": "Informe",
+      "partners": "Socios"
+    },
+    "hero": "Únete a nuestro equipo de talentos y forma parte de la",
+    "heroStrong": "transformación digital!",
+    "descriptionWork": "Teltec Data es especialista en la construcción de ecosistemas digitales que impulsan negocios y aceleran la transformación tecnológica. Integrada al grupo Teltec Solutions, cuenta con la solidez de más de 34 años de experiencia en el mercado brasileño de Tecnología de la Información.",
+    "squadInfo": {
+      "title": "¡Nuestro equipo está formado por profesionales que siempre buscan ir más allá para transformar vidas y negocios!",
+      "button": "¡Consulta nuestras vacantes y registra tu currículum!"
+    },
+    "work": {
+      "title": "¿Por qué unirte a nuestro equipo?"
+    },
+    "squad": {
+      "culture": {
+        "title": "Cultura y bienestar",
+        "subtitle": "Tenemos un espacio colaborativo que estimula la creatividad, el trabajo y el happy hour."
+      },
+      "hybrid": {
+        "title": "Trabajo híbrido",
+        "subtitle": "Adoptamos un modelo de trabajo híbrido para aprovechar lo mejor de ambos mundos con autonomía y flexibilidad."
+      },
+      "innovation": {
+        "title": "Innovación y desarrollo",
+        "subtitle": "Aceleramos el desarrollo de habilidades para talentos que desean aprender y trabajar con tecnologías de vanguardia."
+      },
+      "certifications": {
+        "title": "Certificaciones técnicas",
+        "subtitle": "Ofrecemos capacitaciones y certificaciones exclusivas de Microsoft para impulsar tu desarrollo."
+      },
+      "workHard": {
+        "title": "Work Hard, Play Hard!",
+        "subtitle": "Tenemos un enfoque total en metas y objetivos, pero también mantenemos un ambiente positivo."
+      },
+      "latam": {
+        "title": "Go LATAM",
+        "subtitle": "Trabaja con clientes nacionales y de LATAM junto a uno de los mayores actores tecnológicos del mundo: Microsoft."
+      },
+      "esg": {
+        "title": "Agenda ESG Teltec 2030: ¡Transformar es nuestro desafío!",
+        "subtitle": "Haciendo el mundo cada vez más colaborativo, sostenible y humano."
+      },
+      "button": "Ver nuestras vacantes"
+    },
+    "values": {
+      "title": "Nuestros valores"
+    },
+    "weValues": [
+      "Lo acordado es lo acordado.",
+      "Trabajamos juntos, ganamos juntos.",
+      "Lo importante es hacer que suceda.",
+      "La comodidad es el principio del fin.",
+      "Todos tienen plena autoridad para hacer lo correcto.",
+      "Misión dada es misión cumplida.",
+      "Dentro de Teltec, solo buena energía.",
+      "La simplicidad es el máximo grado de sofisticación."
+    ],
+
+    "jobsSteps": [
+      "Registro",
+      "Entrevista con RRHH",
+      "Test Mindsight",
+      "Entrevista con Gestión",
+      "Formulario de Compliance",
+      "Validación técnica",
+      "Carta de oferta",
+      "Contratación"
+    ],
+    "proccess": {
+      "title": "Proceso de selección",
+      "info": "Cuenta con nuestro equipo de Talent Acquisition desde el inicio hasta el final.",
+      "step": "Etapa",
+      "btn": "Consulta nuestras vacantes"
+    },
+    "testimony": {
+      "title": "Lo que nuestros colaboradores dicen sobre nosotros",
+      "slider": [
+        {
+          "src": "/assets/profiles/leonardo.png",
+          "summary": "Trabajar en Teltec es una experiencia única. Desde los cargos de liderazgo hasta los pasantes, todos son accesibles, receptivos y siempre están dispuestos a ayudar o escuchar nuevas ideas. El ambiente es inspirador y acogedor, promoviendo constantemente el desarrollo personal y profesional. Teltec valora lo mejor de cada uno de nosotros, fomentando la colaboración, la innovación y el crecimiento conjunto.",
+          "autor": "Leonardo Rodrigues de Andrade",
+          "job": "Pasante en Soluciones Cloud – Adopción"
+        },
+        {
+          "src": "/assets/profiles/isis.png",
+          "summary": "Teltec es más que un lugar de trabajo o una empresa; es un espacio de acogida, con personas increíbles y verdaderos profesionales. Trabajar en Teltec, para mí, es un privilegio. Aquí tengo calidad de vida, oportunidades de crecimiento y aprendizaje continuo. Trabajar en Teltec es una bendición en mi vida.",
+          "autor": "Isis Carvalho",
+          "job": "Asistente de Soluciones Cloud – Aplicaciones de Negocio"
+        },
+        {
+          "src": "/assets/profiles/camila.png",
+          "summary": "Trabajar en Teltec Data es tener la certeza de estar en un ambiente humano y agradable, con una cultura que reconoce y respeta a cada colaborador. Es gratificante formar parte de un equipo que comparte conocimiento, se apoya en el día a día y celebra cada logro en conjunto. Aquí me siento motivada a crecer todos los días, no solo como profesional, sino también como persona en un lugar que realmente valora las relaciones y el bienestar de todos.",
+          "autor": "Camila Aparecida dos Santos",
+          "job": "Asistente Comercial"
+        },
+        {
+          "src": "/assets/profiles/vania.png",
+          "summary": "Teltec es una empresa de grandes oportunidades. Aquí tenemos autonomía para desarrollar proyectos y personas, buscando siempre el crecimiento y el aprendizaje. Valoramos el cuidado, la colaboración, el respeto y la diversidad. Trabajar en Teltec es formar parte de un ambiente que inspira, transforma e impulsa el futuro.",
+          "autor": "Vania Faria",
+          "job": "Gerente de Operaciones"
+        }
+      ]
+    },
+    "report": {
+      "title": "¿Quieres conocer nuestro día a día? Sigue nuestro LinkedIn y forma parte de una empresa GPTW",
+      "button": "Acceder"
+    },
+    "careers": {
+      "title": "Carreras",
+      "viewJob": "Ver estas vacantes"
+    }
+  },
+  "CareersDetail": {
+    "pcdOpportunity": "Oportunidad también disponible para personas con discapacidad",
+    "local": "Ubicación",
+    "applyNow": "Postular ahora >",
+    "responsibilitiesAndAttributes": "Responsabilidades y atribuciones",
+    "requirementsAndQualifications": "Requisitos y calificaciones",
+    "benefits": {
+      "bestBenefits": "¡Los mejores beneficios solo los tenemos nosotros!",
+      "description": "Somos incansables en la búsqueda de la excelencia y siempre buscamos nuevas alianzas para ofrecer una vida más saludable y feliz a todos nuestros colaboradores."
+    }
+  },
+  "Contact": {
+    "banner": {
+      "title": "Contáctanos"
+    },
+    "contentPrivacy": {
+      "title": "Mi Privacidad",
+      "description": "La Ley General de Protección de Datos (LGPD) – Ley nº 13.709/2018, es la legislación brasileña que regula las actividades de tratamiento de datos personales. Entró en vigor en agosto de 2020. Su objetivo es crear un escenario de seguridad jurídica mediante la estandarización de normas y prácticas para promover la protección de los datos personales de todo ciudadano que se encuentre en el territorio brasileño.",
+      "info": "Con el objetivo de cumplir con la LGPD, Teltec Data ha puesto a disposición el correo electrónico",
+      "info2": "para que el titular de los datos pueda solicitar actualizaciones, pedir información, eliminar sus datos, entre otras solicitudes.",
+      "button": "Política de Privacidad",
+      "signature": {
+        "title": "Responsable del Tratamiento de Datos Personales",
+        "name": "Cesar Schmitzhaus",
+        "position": "Director de Tecnología e Innovación"
+      }
+    }
+  },
+  "Partner": {
+    "banner": {
+      "title": "Tecnología de vanguardia con los principales líderes del mercado",
+      "description": "Trabajamos lado a lado con los principales nombres de la tecnología global para ofrecer soluciones modernas, confiables y a medida."
+    },
+    "partnerList": {
+      "title01": "Conoce a nuestros socios y",
+      "titleStrong": "impulsa",
+      "title02": "tus resultados"
+    },
+    "serviceContent": {
+      "tserviceTagg": "Lo que ofrecemos",
+      "title": "Nuestros",
+      "titleStrong": "servicios",
+      "description01": "En Teltec Data creemos que toda empresa tiene un gran potencial, y que la tecnología adecuada, aplicada con inteligencia, puede desbloquearlo.",
+      "description02": "Más que ofrecer servicios en el área de tecnología de la información, ayudamos a las organizaciones a romper límites antiguos, ganar velocidad, tomar decisiones más claras y responder al cambio con agilidad.",
+      "button": "Conocer servicios"
+    }
+  },
+  "PartnerDetail": {
+    "tag": "Lo que ofrecemos",
+    "button": "Conocer servicios",
+    "list": [
+      {
+        "image": "/assets/png/microsoft-azure.png",
+        "description": "El mayor reconocimiento de Microsoft para proveedores de servicios administrados en Azure. Garantiza excelencia en migración, gestión y optimización de entornos multicloud."
+      },
+      {
+        "image": "/assets/jpg/infra.png",
+        "description": "Certifica nuestra capacidad para ofrecer soluciones robustas de infraestructura en la nube, con enfoque en escalabilidad, seguridad y rendimiento."
+      },
+      {
+        "image": "/assets/jpg/dados-ia.png",
+        "description": "Valida nuestra experiencia en proyectos de datos, analítica e inteligencia artificial con tecnologías de Microsoft."
+      },
+      {
+        "image": "/assets/jpg/seguranca.png",
+        "description": "Reconoce nuestra actuación en seguridad de la información con arquitectura Zero Trust, SOC gestionado y herramientas como Defender, Sentinel y Purview."
+      },
+      {
+        "image": "/assets/jpg/modern-work.png",
+        "description": "Certifica nuestra competencia en soluciones de productividad y colaboración con Microsoft 365, Teams, SharePoint y Viva."
+      },
+      {
+        "image": "/assets/jpg/apps.png",
+        "description": "Demuestra nuestra capacidad para desarrollar aplicaciones modernas e innovadoras en entornos Azure, con enfoque en agilidad y escalabilidad."
+      }
+    ]
+  },
+  "Services": {
+    "header": {
+      "title": "Cómo trabajamos",
+      "description": {
+        "p1": "Combinamos tecnología de vanguardia, visión estratégica y una actuación cercana para ofrecer soluciones en cloud, datos, seguridad, inteligencia artificial, automatización, entre otras. Nuestro enfoque es flexible, escalable y alineado con las necesidades reales de cada negocio.",
+        "p2": "Puedes explorar cada una de nuestras áreas de actuación y entender cómo ayudamos a las empresas a modernizar sus operaciones, acelerar la innovación y alcanzar nuevos niveles de eficiencia."
+      }
+    },
+    "list": {
+      "costManagement": {
+        "title": "Gestión de Costos en la Nube",
+        "description": "Transforma la gestión de tu nube con seguridad, eficiencia y reducción de costos."
+      },
+      "cloudInfra": {
+        "title": "Infraestructura Cloud",
+        "description": "Migra con seguridad a la nube con Teltec Data."
+      },
+      "security": {
+        "title": "Seguridad y Gobernanza",
+        "description": "Protege tus datos con inteligencia y arquitectura Zero Trust."
+      },
+      "dataAi": {
+        "title": "Datos e IA",
+        "description": "Decisiones inteligentes con datos e inteligencia artificial."
+      },
+      "modernWork": {
+        "title": "Entorno de Trabajo Moderno",
+        "description": "Productividad, colaboración y experiencia digital con Microsoft 365."
+      },
+      "appInnovation": {
+        "title": "Innovación de Aplicaciones",
+        "description": "Agilidad y escalabilidad con desarrollo moderno en Azure."
+      }
+    }
+  },
+  "ServiceDetail": {
+    "video": {
+      "requirement": "Para participar, es necesario ser una empresa digital y consumir Microsoft Azure a través de Teltec Data."
+    },
+    "isv": {
+      "title": "Tres pilares para resultados reales",
+      "subtitle": "Para ofrecer valor, el ISV Program se estructura en tres pilares principales.",
+      "button": "Más detalles",
+      "consulting": {
+        "titleConsulting": "Consultoría Técnica",
+        "cardDescription": "Cuenta con un equipo accesible, comprometido y altamente calificado. Descubre lo que incluye nuestra actuación técnica.",
+        "modal": {
+          "title": "Consultoría Técnica",
+          "intro": "Cuenta con un equipo accesible, comprometido y altamente calificado. Nuestra actuación técnica incluye:",
+          "items": [
+            "ATSC | Advisor",
+            "Plan de migración y revisión de arquitectura",
+            "Evaluaciones de seguridad, costos y adopción"
+          ],
+          "extraIntro": "Además, tienes acceso directo a nuestros especialistas con sesiones personalizadas:",
+          "extraItems": [
+            "Teltec Day: sesiones técnicas para planificación y evolución",
+            "Ask The Expert: actividades hands-on de postventa y soporte técnico"
+          ]
+        }
+      },
+      "goToMarket": {
+        "titleGo": "Go to Market",
+        "cardDescription": "Tu marca gana alcance, credibilidad y posicionamiento. Descubre cómo podemos ayudarte.",
+        "modal": {
+          "title": "Go to Market",
+          "intro": "Tu crecimiento también depende de la visibilidad. Por eso te apoyamos con:",
+          "items": [
+            "Divulgación de casos de éxito en los canales de Microsoft, Teltec Data y prensa",
+            "Publicaciones en el blog y redes sociales de Teltec Data",
+            "Envíos a la base de clientes y leads estratégicos",
+            "Apoyo para ingresar al Microsoft Marketplace"
+          ]
+        }
+      },
+      "support": {
+        "titleSuport": "Soporte Especializado",
+        "cardDescription": "Utiliza Microsoft Azure con mayor eficiencia, previsibilidad y resultados. Descubre los beneficios.",
+        "modal": {
+          "title": "Soporte Especializado",
+          "intro": "Nuestro soporte va más allá de la atención estándar. Aquí obtienes:",
+          "items": [
+            "Mayor agilidad y menos tiempo de espera",
+            "Resolución rápida con contacto directo con especialistas",
+            "Integración con Microsoft para casos críticos"
+          ]
+        }
+      }
+    }
+  },
+  "Thanks": {
+    "title": "Gracias",
+    "info": "Tu mensaje ha sido enviado con éxito. Pronto nos pondremos en contacto contigo."
   }
 }

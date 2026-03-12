@@ -282,11 +282,64 @@
       "report": "Relatório ",
       "partners": "Parceiros"
     },
+    "hero": "Junte-se ao nosso time de talentos e venha fazer parte da",
+    "heroStrong": "transformação digital!",
     "descriptionWork": "A Teltec Data é especialista na construção de ecossistemas digitais que impulsionam negócios e aceleram a transformação tecnológica. Integrada ao grupo Teltec Solutions, carrega a solidez de mais de 34 anos de experiência no mercado brasileiro de Tecnologia da Informação.",
     "squadInfo": {
       "title": "Nossa equipe é formada por profissionais que têm o desejo de sempre ir além, para transformar vidas e negócios!",
       "button": "Confira nossas vagas e cadastre seu currículo!"
     },
+    "squad": {
+      "culture": {
+        "title": "Cultura e bem-estar",
+        "subtitle": "Temos um espaço colaborativo que estimula a criatividade, o trabalho e o happy hour..."
+      },
+      "hybrid": {
+        "title": "Trabalho Híbrido",
+        "subtitle": "Assumimos o modelo híbrido de trabalho para aproveitar o melhor dos dois mundos com autonomia e flexibilidade."
+      },
+      "innovation": {
+        "title": "Inovação e desenvolvimento",
+        "subtitle": "Aceleramos o desenvolvimento de habilidades para talentos ansiosos por aprender e trabalhar com tecnologias de ponta."
+      },
+      "certifications": {
+        "title": "Certificações Técnicas",
+        "subtitle": "Oferecemos treinamentos e certificações exclusivas da Microsoft para impulsionar seu desenvolvimento."
+      },
+      "workHard": {
+        "title": "Work Hard, Play hard!",
+        "subtitle": "Temos foco total na meta e objetivos, mas também trabalhamos com alto astral."
+      },
+      "latam": {
+        "title": "Go LATAM",
+        "subtitle": "Trabalhe com clientes nacionais e LATAM ao lado de um dos maiores players de tecnologia do mundo: Microsoft."
+      },
+      "esg": {
+        "title": "Agenda ESG Teltec 2030: Transformar é nosso desafio!",
+        "subtitle": "Tornando o mundo cada vez mais colaborativo, sustentável e humano..."
+      },
+      "button": "Confira nossas vagas"
+    },
+    "weValues": [
+      "O combinado é o combinado.",
+      "Trabalhamos juntos, ganhamos juntos.",
+      "O importante é fazer acontecer.",
+      "Acomodação é o princípio do fim.",
+      "Todos têm procuração com plenos poderes para fazer o que é certo.",
+      "Missão dada é missão cumprida.",
+      "Dentro da Teltec, só alto astral.",
+      "Simplicidade é o grau máximo da sofisticação."
+    ],
+    "jobsSteps": [
+      "Cadastro",
+      "Entrevista com o RH",
+      "Teste Mindsight",
+      "Entrevista (Gestão)",
+      "Formulário de Compliance",
+      "Validação técnica",
+      "Carta Oferta",
+      "Contratação"
+    ],
     "work": {
       "title": "Por que se juntar a nossa equipe?"
     },
@@ -300,7 +353,34 @@
       "btn": "Confira nossas vagas"
     },
     "testimony": {
-      "title": "O que nossos colaboradores dizem sobre nós"
+      "title": "O que nossos colaboradores dizem sobre nós",
+
+      "slider": [
+        {
+          "src": "/assets/profiles/leonardo.png",
+          "summary": "'Trabalhar na Teltec é uma experiência ímpar. Desde os cargos de liderança até os estagiários, todos são acessíveis, receptivos e sempre dispostos a ajudar ou ouvir novas ideias. O ambiente é inspirador e acolhedor, promovendo constantemente o desenvolvimento pessoal e profissional. A Teltec valoriza o que há de melhor em cada um de nós, incentivando a colaboração, a inovação e o crescimento conjunto.'",
+          "autor": "Leonardo Rodrigues de Andrade",
+          "job": "Estagiário em Soluções Cloud – Adoção"
+        },
+        {
+          "src": "/assets/profiles/isis.png",
+          "summary": "'A Teltec é mais que um local de trabalho ou uma empresa; a Teltec é um lugar de acolhimento, com pessoas incríveis e verdadeiros profissionais. Trabalhar na Teltec, pra mim, é um privilégio. Aqui eu tenho qualidade de vida, oportunidades de crescimento e aprendizado. Trabalhar na Teltec é uma bênção de Deus na minha vida!'",
+          "autor": "Isis Carvalho",
+          "job": "Assistente de Soluções Cloud - Aplicações de Negócio"
+        },
+        {
+          "src": "/assets/profiles/camila.png",
+          "summary": "'Trabalhar na Teltec Data é ter a certeza de estar em um ambiente humano e leve, com uma cultura que reconhece e respeita cada colaborador. É gratificante fazer parte de um time que compartilha conhecimento, se apoia no dia a dia e comemora cada conquista em conjunto. Aqui, me sinto motivada a crescer todos os dias, e não só como profissional, mas também como pessoa em um lugar que valoriza de verdade as relações e o bem-estar de todos.'",
+          "autor": "Camila Aparecida dos Santos",
+          "job": "Assistente Comercial"
+        },
+        {
+          "src": "/assets/profiles/vania.png",
+          "summary": "'A Teltec é uma empresa de grandes oportunidades.Aqui, temos autonomia para desenvolver projetos e pessoas, buscando sempre o crescimento e aprendizado.Valorizamos o cuidado, a colaboração, o respeito e a diversidade.Trabalhar na Teltec é fazer parte de um ambiente que inspira, transforma e impulsiona o futuro.'",
+          "autor": "Vania Faria",
+          "job": "Gerente de Operações"
+        }
+      ]
     },
     "report": {
       "title": "Quer conhecer nosso dia a dia? Acompanhe nosso LinkedIn e faça parte de uma empresa GPTW",
@@ -360,7 +440,33 @@
   },
   "PartnerDetail": {
     "tag": "O que oferecemos",
-    "button": "Conhecer serviços"
+    "button": "Conhecer serviços",
+    "list": [
+      {
+        "image": "/assets/png/microsoft-azure.png",
+        "description": "Reconhecimento máximo da Microsoft para provedores gerenciados de serviços em Azure. Garante excelência em migração, gestão e otimização de ambientes multicloud"
+      },
+      {
+        "image": "/assets/jpg/infra.png",
+        "description": "Certifica nossa capacidade de entregar soluções robustas de infraestrutura em nuvem, com foco em escalabilidade, segurança e performance."
+      },
+      {
+        "image": "/assets/jpg/dados-ia.png",
+        "description": "Valida nossa expertise em projetos de dados, analytics e inteligência artificial com tecnologias Microsoft."
+      },
+      {
+        "image": "/assets/jpg/seguranca.png",
+        "description": "Reconhece nossa atuação em segurança da informação com arquitetura Zero Trust, SOC gerenciado e ferramentas como Defender, Sentinel e Purview."
+      },
+      {
+        "image": "/assets/jpg/modern-work.png",
+        "description": "Certifica nossa competência em soluções de produtividade e colaboração com Microsoft 365, Teams, SharePoint e Viva."
+      },
+      {
+        "image": "/assets/jpg/apps.png",
+        "description": "Comprova nossa capacidade de desenvolver aplicações modernas e inovadoras em ambientes Azure, com foco em agilidade e escalabilidade."
+      }
+    ]
   },
   "Services": {
     "header": {

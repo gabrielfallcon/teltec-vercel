@@ -34,6 +34,8 @@
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
 
     button {
       width: 100%;

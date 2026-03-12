@@ -1,12 +1,13 @@
+import { useTranslations } from 'next-intl';
 import styles from './banner.module.scss';
 
 function BannerWorkComponent() {
+  const t = useTranslations('Careers');
   return (
     <section className={styles.contentBanner}>
       <div className={styles.contentText}>
         <h2>
-          Junte-se ao nosso time de talentos e venha fazer parte da{' '}
-          <strong>transformação digital!</strong>{' '}
+          {t('hero')} <strong>{t('heroStrong')}</strong>{' '}
         </h2>
       </div>
     </section>

@@ -9,11 +9,13 @@ import { ContentTag } from '@/components';
 import clsx from 'clsx';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { Navigation, Autoplay, Pagination } from 'swiper/modules';
-import { imagesSlider } from '../../constants';
+import { useTranslations } from 'next-intl';
 
 function SliderCarrersCompent() {
+  const t = useTranslations('Careers');
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const imagesSlider = t.raw('testimony.slider');
   const [progressBars, setProgressBars] = useState<number[]>(() =>
     imagesSlider.map(() => 0)
   );
