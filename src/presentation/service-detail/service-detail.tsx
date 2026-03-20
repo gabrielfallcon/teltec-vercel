@@ -17,7 +17,7 @@ import { richTextToHTML } from '@/utils/format';
 import { RD_FORMS } from './constants/rdForms';
 import { usePathname } from 'next/navigation';
 import React from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
@@ -100,11 +100,12 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
   const { loadServices, getServiceByType } = useServiceContext();
   const t = useTranslations('ServiceDetail');
+  const locale = useLocale();
 
   const pathname = usePathname();
   const slug = pathname.split('/').pop() || ''; // pega o último segmento da URL
 
-  const formId = RD_FORMS[slug];
+  const formId = RD_FORMS[slug]?.[locale];
 
   useEffect(() => {
     loadServices(serviceList);

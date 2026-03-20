@@ -9,17 +9,23 @@ import {
 import styles from './contact.module.scss';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import { useFormLocale } from '@/hooks/useFormLocale';
 
 function ContactComponent() {
   const t = useTranslations('Contact');
+
+  const resultFormLocale = useFormLocale({
+    en: 'formulario-contato-en-9a75f2d1e05c6cd412b4',
+    pt: 'formulario-contato-867fec0d8c9224278a10',
+    es: 'formulario-contato-esp-63153fc21b0fec940be9',
+  });
+
   return (
     <>
       <BannerStaticTag
         backgroundColor="#1947B8"
         title={t('banner.title')}
-        content={
-          <RDStationFormTag formId="formulario-contato-867fec0d8c9224278a10" />
-        }
+        content={<RDStationFormTag formId={resultFormLocale} />}
       />
       <ContentTag>
         <section className={styles.contentPrivacy}>
