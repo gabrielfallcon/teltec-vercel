@@ -11,6 +11,7 @@ import { PartnerItemFromAPI } from '@/interfaces/partner';
 import { getPartnerByType } from '@/utils/mappers';
 import { richTextToHTML } from '@/utils/format';
 import { useTranslations } from 'next-intl';
+import { useFormLocale } from '@/hooks/useFormLocale';
 
 interface IPartnerDetailProps {
   partners: PartnerItemFromAPI[];
@@ -23,6 +24,12 @@ function PartnerDetailComponent({
 }: IPartnerDetailProps) {
   const { isMobile } = useBreakpoint();
   const t = useTranslations('PartnerDetail');
+
+  const resultFormLocale = useFormLocale({
+    en: 'formulario-parceiros-en-942f32615e5c826c42da',
+    pt: 'formulario-parceiros-33a6a05a682d3fb1a8e3',
+    es: 'formulario-parceiros-esp-b0af33d669cde35dbeaf',
+  });
 
   const partnerItem = getPartnerByType(partnerName, partners);
 
@@ -118,7 +125,7 @@ function PartnerDetailComponent({
         </ContentTag>
       </section>
 
-      <FormServiceTag formId="formulario-parceiros-33a6a05a682d3fb1a8e3" />
+      <FormServiceTag formId={resultFormLocale} />
     </main>
   );
 }
