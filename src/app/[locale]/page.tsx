@@ -1,7 +1,6 @@
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import { HomeTag } from '@/presentation/home';
 import { getBannersHome, getPosts } from '@/services/strapi';
-import { getLocale } from 'next-intl/server';
 
 export const metadata = {
   title: 'Teltec Data',
@@ -32,10 +31,16 @@ const listPaths: ClientProps[] = [
   { path: '/assets/png/GB_horizontal.png' },
 ];
 
-export default async function Home() {
-  const locale = await getLocale();
+export default async function Home({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
   const bannerHome: BannerFromAPI[] = await getBannersHome();
   const posts = await getPosts(locale);
+
+  console.log('locale mudou?', locale);
 
   return (
     <HomeTag banners={bannerHome} clientList={listPaths} listPosts={posts} />
