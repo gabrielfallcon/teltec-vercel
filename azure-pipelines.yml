@@ -85,7 +85,15 @@ stages:
             displayName: 'Install kubectl'
             inputs:
               kubectlVersion: 'latest'
-          
+              
+          - task: Bash@3
+            displayName: 'Debug Workspace'
+            inputs:
+              targetType: 'inline'
+              script: |
+                echo "Listing workspace files:"
+                ls -R $(Pipeline.Workspace)
+
           - task: Bash@3
             displayName: 'Install Kustomize'
             inputs:
@@ -109,7 +117,7 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(Pipeline.Workspace)/k8s-manifests/overlays/$(env)
+                cd $(Pipeline.Workspace)/k8s/overlays/$(env)
                 kustomize edit set image $(containerRegistry)/$(imageRepository)=$(containerRegistry)/$(imageRepository)-$(env):$(tag)
                 echo "Updated kustomization.yaml:"
                 cat kustomization.yaml
@@ -119,5 +127,5 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(Pipeline.Workspace)/k8s-manifests/overlays/$(env)
+                cd $(Pipeline.Workspace)/k8s/overlays/$(env)
                 kubectl apply -k .
