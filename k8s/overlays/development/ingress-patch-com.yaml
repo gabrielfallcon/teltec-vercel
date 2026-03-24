@@ -4,7 +4,7 @@ metadata:
   name: teltec-data-site-com
 spec:
   rules:
-  - host: dev.teltecdata.com.br
+  - host: dev.teltecdata.com
     http:
       paths:
       - path: /
