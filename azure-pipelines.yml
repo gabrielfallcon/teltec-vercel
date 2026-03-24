@@ -76,6 +76,7 @@ stages:
     displayName: 'Deploy to AKS'
     pool:
       name: 'agent-pipeline'
+    environment: '$(env)'
     strategy:
       runOnce:
         deploy:
