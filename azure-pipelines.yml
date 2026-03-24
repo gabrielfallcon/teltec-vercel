@@ -69,8 +69,8 @@ stages:
 
 - stage: Deploy
   displayName: 'Deploy to AKS'
-  dependsOn: Build
-  condition: succeeded()
+  # dependsOn: Build
+  # condition: succeeded()
   jobs:
   - deployment: Deploy
     displayName: 'Deploy to AKS'
