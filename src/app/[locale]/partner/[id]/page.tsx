@@ -4,11 +4,11 @@ import { getPartners } from '@/services/strapi';
 export default async function PartnerPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string; locale: string }>;
 }) {
-  const { id } = await params;
+  const { id, locale } = await params;
 
-  const partners = await getPartners();
+  const partners = await getPartners(locale);
 
   return <PartnerDetailTag partnerName={id} partners={partners} />;
 }
