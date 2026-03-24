@@ -569,6 +569,11 @@
           ]
         }
       }
+    },
+    "formservice": {
+      "text01": "Talk to our",
+      "strong": "experts",
+      "text02": "and boost your business with technology!"
     }
   },
 

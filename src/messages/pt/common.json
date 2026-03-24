@@ -564,6 +564,11 @@
           ]
         }
       }
+    },
+    "formservice": {
+      "text01": "Fale com nossos",
+      "strong": "especialistas",
+      "text02": "e impulsione sua empresa com tecnologia!"
     }
   },
   "Thanks": {
