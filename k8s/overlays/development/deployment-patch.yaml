@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: teltec-data-site
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+      - name: teltec-data-site
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        env:
+        - name: NODE_ENV
+          value: "development"
+        - name: NEXT_TELEMETRY_DISABLED
+          value: "1" 

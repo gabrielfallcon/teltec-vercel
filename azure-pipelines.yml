@@ -5,7 +5,8 @@
 trigger:
   branches:
     include:
-    - main
+#    - main
+    - dev
   paths:
     exclude:
     - scripts/*
@@ -15,21 +16,30 @@ pr: none
 
 variables:
   # Configurações do projeto
-  imageName: 'teltec-data-site'
-  imageRepository: 'teltec-data-site'
-  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
-  tag: '$(Build.BuildId)'
-  
+  - name: imageRepository
+    value: 'teltec-data-site'
+  - name: dockerfilePath
+    value: '$(Build.SourcesDirectory)/Dockerfile'
+  - name: tag
+    value: '$(Build.BuildId)'
+  - name: env
+    ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+      value: production
+    ${{ else }}:
+      value: development
+
   # Azure Resources
-  azureServiceConnection: 'teltecdatasite'
-  containerRegistry: 'acrteltec.azurecr.io'
-  acrName: 'acrteltec'
-  aksResourceGroup: 'teltecinfra'
-  aksClusterName: 'AKS-TI'
-  kubernetesNamespace: 'teltec-data-site'
-  
-  # Build Agent
-  agentPoolName: 'agent-pipeline'
+  - name: azureServiceConnection
+    value: 'teltecdatasite'
+  - name: containerRegistry
+    value: 'acrteltec.azurecr.io'
+  - name: acrName
+    value: 'acrteltec'
+  - name: aksResourceGroup
+    value: 'teltecinfra'
+  - name: aksClusterName
+    value: 'AKS-TI'
+
 
 stages:
 - stage: Build
@@ -38,39 +48,8 @@ stages:
   - job: Build
     displayName: 'Build'
     pool:
-      name: $(agentPoolName)
+      name: 'Azure Pipelines'
     steps:
-    - task: Bash@3
-      displayName: 'Docker System Cleanup'
-      inputs:
-        targetType: 'inline'
-        script: |
-          echo "=== Docker System Cleanup ==="
-          echo "Espaço em disco antes da limpeza:"
-          df -h
-          
-          echo "Removendo containers parados..."
-          docker container prune -f || true
-          
-          echo "Removendo imagens não utilizadas..."
-          docker image prune -f || true
-          
-          echo "Removendo volumes órfãos..."
-          docker volume prune -f || true
-          
-          echo "Removendo networks não utilizadas..."
-          docker network prune -f || true
-          
-          echo "Limpeza completa do sistema Docker (remover tudo não utilizado)..."
-          docker system prune -a -f --volumes || true
-          
-          echo "Espaço em disco após a limpeza:"
-          df -h
-          
-          echo "Imagens Docker restantes:"
-          docker images || true
-      continueOnError: true
-
     - task: AzureCLI@2
       displayName: 'Build and push image to ACR'
       inputs:
@@ -82,35 +61,11 @@ stages:
           az acr login --name $(acrName)
           
           # Build and push image
-          docker build -t $(containerRegistry)/$(imageRepository):$(tag) -f $(dockerfilePath) $(Build.SourcesDirectory)
-          docker build -t $(containerRegistry)/$(imageRepository):latest -f $(dockerfilePath) $(Build.SourcesDirectory)
+          docker build -t $(containerRegistry)/$(imageRepository)-$(env):$(tag) -f $(dockerfilePath) $(Build.SourcesDirectory)
+          docker build -t $(containerRegistry)/$(imageRepository)-$(env):latest -f $(dockerfilePath) $(Build.SourcesDirectory)
           
-          docker push $(containerRegistry)/$(imageRepository):$(tag)
-          docker push $(containerRegistry)/$(imageRepository):latest
-    
-    - task: Bash@3
-      displayName: 'Post-build Docker Cleanup'
-      inputs:
-        targetType: 'inline'
-        script: |
-          echo "=== Limpeza pós-build ==="
-          # Remove as imagens locais que acabamos de fazer push
-          docker rmi $(containerRegistry)/$(imageRepository):$(tag) || true
-          docker rmi $(containerRegistry)/$(imageRepository):latest || true
-          
-          # Limpeza adicional de imagens órfãs
-          docker image prune -f || true
-          
-          echo "Espaço em disco final:"
-          df -h
-      continueOnError: true
-    
-    - task: PublishPipelineArtifact@1
-      displayName: 'Publish Kubernetes manifests'
-      inputs:
-        targetPath: '$(Build.SourcesDirectory)/k8s'
-        artifact: 'k8s-manifests'
-        publishLocation: 'pipeline'
+          docker push $(containerRegistry)/$(imageRepository)-$(env):$(tag)
+          docker push $(containerRegistry)/$(imageRepository)-$(env):latest
 
 - stage: Deploy
   displayName: 'Deploy to AKS'
@@ -120,15 +75,12 @@ stages:
   - deployment: Deploy
     displayName: 'Deploy to AKS'
     pool:
-      name: $(agentPoolName)
-    environment: 'production'
+      name: 'agent-pipeline'
+    environment: '$(env)'
     strategy:
       runOnce:
         deploy:
           steps:
-          - download: current
-            artifact: 'k8s-manifests'
-            
           - task: KubectlInstaller@0
             displayName: 'Install kubectl'
             inputs:
@@ -157,8 +109,8 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(Pipeline.Workspace)/k8s-manifests/overlays/production
-                kustomize edit set image $(containerRegistry)/$(imageRepository)=$(containerRegistry)/$(imageRepository):$(tag)
+                cd $(Pipeline.Workspace)/k8s-manifests/overlays/$(env)
+                kustomize edit set image $(containerRegistry)/$(imageRepository)=$(containerRegistry)/$(imageRepository)-$(env):$(tag)
                 echo "Updated kustomization.yaml:"
                 cat kustomization.yaml
           
@@ -167,5 +119,5 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(Pipeline.Workspace)/k8s-manifests/overlays/production
+                cd $(Pipeline.Workspace)/k8s-manifests/overlays/$(env)
                 kubectl apply -k .

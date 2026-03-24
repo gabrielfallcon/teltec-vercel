@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: teltec-data-site
+spec:
+  rules:
+  - host: dev.teltecdata.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: teltec-data-site
+            port:
+              number: 80

@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: teltec-data-site-com
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-teltecdata"
+spec:
+  tls:
+  - hosts:
+    - teltecdata.com
+    secretName: teltec-data-site-com-tls
+  rules:
+  - host: teltecdata.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: teltec-data-site
+            port:
+              number: 80 
