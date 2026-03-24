@@ -557,6 +557,11 @@
           ]
         }
       }
+    },
+    "formservice": {
+      "text01": "¡Habla con nuestros",
+      "strong": "expertos",
+      "text02": "y potencia tu negocio con la tecnología!"
     }
   },
   "Thanks": {
