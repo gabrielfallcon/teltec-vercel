@@ -89,15 +89,6 @@ stages:
               kubectlVersion: 'latest'
 
           - task: Bash@3
-            displayName: 'Debug Workspace'
-            inputs:
-              targetType: 'inline'
-              script: |
-                echo "Listing workspace files:"
-                ls -R $(Pipeline.Workspace)
-#                ls -R $(Pipeline.Workspace)/k8s/
-
-          - task: Bash@3
             displayName: 'Install Kustomize'
             inputs:
               targetType: 'inline'
