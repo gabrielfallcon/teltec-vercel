@@ -81,6 +81,8 @@ stages:
       runOnce:
         deploy:
           steps:
+          - checkout: self
+
           - task: KubectlInstaller@0
             displayName: 'Install kubectl'
             inputs:
@@ -93,7 +95,7 @@ stages:
               script: |
                 echo "Listing workspace files:"
                 ls -R $(Pipeline.Workspace)
-                ls -R $(Pipeline.Workspace)/k8s-manifests/
+                ls -R $(Pipeline.Workspace)/k8s/
 
           - task: Bash@3
             displayName: 'Install Kustomize'
