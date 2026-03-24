@@ -111,7 +111,7 @@ stages:
             inputs:
               targetType: 'inline'
               script: |
-                cd $(Pipeline.Workspace)/k8s/overlays/$(env)
+                cd $(Build.SourcesDirectory)/k8s/overlays/$(env)
                 kustomize edit set image $(containerRegistry)/$(imageRepository)=$(containerRegistry)/$(imageRepository)-$(env):$(tag)
                 echo "Updated kustomization.yaml:"
                 cat kustomization.yaml
@@ -121,5 +121,5 @@ stages:
           #   inputs:
           #     targetType: 'inline'
           #     script: |
-          #       cd $(Pipeline.Workspace)/k8s/overlays/$(env)
+          #       cd $(Build.SourcesDirectory)/k8s/overlays/$(env)
           #       kubectl apply -k .
