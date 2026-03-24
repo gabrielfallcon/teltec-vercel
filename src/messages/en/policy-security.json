@@ -21,7 +21,7 @@
 
     "law": {
       "title": "Applicable Law",
-      "p1": "This document must be read together with the contract we establish for the provision of our services, if you are our client. If you have questions or need to address any matter related to this Policy, please contact us via email at contato@teltecdata.com.br.",
+      "p1": "This document must be read together with the contract we establish for the provision of our services, if you are our client. If you have questions or need to address any matter related to this Policy, please contact us via email at contato@teltecdata.com.",
       "p2": "Acceptance of this Policy also occurs when you access our website and agree to receive our content free of charge. This will indicate that you are aware of and fully agree with the way we will use your information and data.",
       "p3": "You should know that you may revoke your consent at any time by requesting it as described in item 2.2 below. After such revocation, we will delete your data from our database, except when required to comply with legal or regulatory obligations or when data is used in anonymized form."
     },
@@ -31,7 +31,7 @@
       "intro": "We collect the following types of information:",
       "providedTitle": "1.1 Information provided by you.",
 
-      "p1": "Website contact data. If you contact us through our website (www.teltecdata.com.br), you may provide us with your first name, last name, phone number, email address, the content of your message, the company you represent, your business sector, and your position.",
+      "p1": "Website contact data. If you contact us through our website (www.teltecdata.com), you may provide us with your first name, last name, phone number, email address, the content of your message, the company you represent, your business sector, and your position.",
 
       "p2": "Social media and website interaction data. If you contact us through forms available on the website or through social media, we collect from these platforms your first name, last name, email, phone number, company, business sector, position, and the content of your message.",
 
@@ -54,7 +54,7 @@
         "Information about the possibility of not providing consent and the consequences of refusal",
         "Revocation of consent, pursuant to §5 of Article 8 of Law 13.709/2018"
       ],
-      "contact": "To exercise these rights, simply request them via email at privacidade@teltecdata.com.br."
+      "contact": "To exercise these rights, simply request them via email at privacidade@teltecdata.com."
     },
 
     "section2": {
@@ -76,7 +76,7 @@
       "p2": "Occasionally, we may use data for purposes not provided in this Privacy Policy, but these will be within your legitimate expectations.",
 
       "subtitle2": "2.2 Data Deletion",
-      "p3": "All collected data will be deleted from our servers when you request it or when it is no longer necessary or relevant for providing our services, except when retention is required due to legal obligations or the need to preserve rights of Teltec Data. At any time, you may request a copy, modification, or deletion of your stored data by sending an email to privacidade@teltecdata.com.br specifying which data you wish to be removed.",
+      "p3": "All collected data will be deleted from our servers when you request it or when it is no longer necessary or relevant for providing our services, except when retention is required due to legal obligations or the need to preserve rights of Teltec Data. At any time, you may request a copy, modification, or deletion of your stored data by sending an email to privacidade@teltecdata.com specifying which data you wish to be removed.",
 
       "p4": "All emails we send containing offers, content, and event information include an unsubscribe link at the bottom. By clicking this link, you will automatically be removed from the mailing list. If you fill out any form again to receive materials, your email will be re-added to the list. Therefore, if you wish to unsubscribe again, the request must be made once more.",
 
@@ -105,7 +105,7 @@
 
     "section6": {
       "title": "6. DATA PROTECTION OFFICER",
-      "p1": "The processing of collected data will be carried out by the Data Protection Officer (DPO). You may contact them via email at privacidade@teltecdata.com.br, informing the subject of your inquiry, complaint, question, feedback, or request."
+      "p1": "The processing of collected data will be carried out by the Data Protection Officer (DPO). You may contact them via email at privacidade@teltecdata.com, informing the subject of your inquiry, complaint, question, feedback, or request."
     },
 
     "section7": {

@@ -8,11 +8,11 @@ export const metadata = {
   openGraph: {
     title: 'Teltec Data',
     description: 'Transformações digitais para empresas e instituições',
-    url: 'https://www.teltecdata.com.br',
+    url: 'https://www.teltecdata.com',
     siteName: 'Teltec Data',
     locale: 'pt_BR',
     type: 'website',
-    image: 'https://teltecdata.com.br/assets/banners/banner-03-mobile.png',
+    image: 'https://teltecdata.com/assets/banners/banner-03-mobile.png',
   },
 };
 
