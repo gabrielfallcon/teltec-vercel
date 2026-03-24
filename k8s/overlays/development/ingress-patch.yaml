@@ -6,6 +6,7 @@ spec:
   tls:
   - hosts:
     - dev.teltecdata.com.br
+    secretName: teltec-data-site-tls
   rules:
   - host: dev.teltecdata.com.br
     http:
