@@ -95,7 +95,7 @@ stages:
               script: |
                 echo "Listing workspace files:"
                 ls -R $(Pipeline.Workspace)
-                ls -R $(Pipeline.Workspace)/k8s/
+#                ls -R $(Pipeline.Workspace)/k8s/
 
           - task: Bash@3
             displayName: 'Install Kustomize'
@@ -106,14 +106,14 @@ stages:
                 sudo mv kustomize /usr/local/bin/
                 kustomize version
           
-          - task: AzureCLI@2
-            displayName: 'Get AKS credentials'
-            inputs:
-              azureSubscription: $(azureServiceConnection)
-              scriptType: 'bash'
-              scriptLocation: 'inlineScript'
-              inlineScript: |
-                az aks get-credentials --resource-group $(aksResourceGroup) --name $(aksClusterName) --overwrite-existing
+          # - task: AzureCLI@2
+          #   displayName: 'Get AKS credentials'
+          #   inputs:
+          #     azureSubscription: $(azureServiceConnection)
+          #     scriptType: 'bash'
+          #     scriptLocation: 'inlineScript'
+          #     inlineScript: |
+          #       az aks get-credentials --resource-group $(aksResourceGroup) --name $(aksClusterName) --overwrite-existing
                 
           - task: Bash@3
             displayName: 'Update Kustomize with new image'
@@ -125,10 +125,10 @@ stages:
                 echo "Updated kustomization.yaml:"
                 cat kustomization.yaml
           
-          - task: Bash@3
-            displayName: 'Apply Kustomize manifests'
-            inputs:
-              targetType: 'inline'
-              script: |
-                cd $(Pipeline.Workspace)/k8s/overlays/$(env)
-                kubectl apply -k .
+          # - task: Bash@3
+          #   displayName: 'Apply Kustomize manifests'
+          #   inputs:
+          #     targetType: 'inline'
+          #     script: |
+          #       cd $(Pipeline.Workspace)/k8s/overlays/$(env)
+          #       kubectl apply -k .
