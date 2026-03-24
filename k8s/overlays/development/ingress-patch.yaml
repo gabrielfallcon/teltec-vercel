@@ -3,10 +3,10 @@ kind: Ingress
 metadata:
   name: teltec-data-site
 spec:
-  rules:
   tls:
   - hosts:
     - dev.teltecdata.com.br
+  rules:
   - host: dev.teltecdata.com.br
     http:
       paths:
