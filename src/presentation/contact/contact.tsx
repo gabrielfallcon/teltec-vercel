@@ -35,12 +35,12 @@ function ContactComponent() {
             <p>
               {t('contentPrivacy.info')}{' '}
               <Link
-                href="mailto:privacidade@teltecdata.com.br"
+                href="mailto:privacidade@teltecdata.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.link}
               >
-                privacidade@teltecdata.com.br
+                privacidade@teltecdata.com
               </Link>{' '}
               {t('contentPrivacy.info2')}
             </p>
@@ -59,12 +59,12 @@ function ContactComponent() {
             <span>{t('contentPrivacy.signature.name')}</span>
             <span>{t('contentPrivacy.signature.position')}</span>
             <Link
-              href="mailto:dpo@teltecdata.com.br"
+              href="mailto:dpo@teltecdata.com"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.link}
             >
-              dpo@teltecdata.com.br
+              dpo@teltecdata.com
             </Link>
           </div>
         </section>

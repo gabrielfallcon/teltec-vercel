@@ -1,4 +1,4 @@
 module.exports = {
-  siteUrl: 'https://teltecdata.com.br/',
-  generateRobotsTxt: true, 
+  siteUrl: 'https://teltecdata.com/',
+  generateRobotsTxt: true,
 };

@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://teltecdata.com.br/
+Host: https://teltecdata.com/
 
 # Sitemaps
-Sitemap: https://teltecdata.com.br/sitemap.xml
+Sitemap: https://teltecdata.com/sitemap.xml
