@@ -12,10 +12,7 @@ patches:
   target:
     kind: Deployment
     name: teltec-data-site
-- patch: |-
-    - op: replace
-      path: /spec/rules/0/http/paths/0/backend/service/name
-      value: teltec-data-site-redirect
+- path: ingress-patch.yaml
   target:
     kind: Ingress
     name: teltec-data-site
