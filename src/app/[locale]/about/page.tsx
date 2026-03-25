@@ -1,10 +1,13 @@
 import { AboutTag } from '@/presentation';
 import { getListProccess, getTeltecValues } from './constants/about';
-import { getLocale } from 'next-intl/server';
 
-export default async function About() {
+export default async function About({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const locale = await getLocale();
+  const { locale } = await params;
 
   const listProccessData = await getListProccess(locale);
   const teltecValuesData = await getTeltecValues(locale);

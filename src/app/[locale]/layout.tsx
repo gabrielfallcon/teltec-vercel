@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Teltec Data',
     description: 'Soluções em Cloud, Cibersegurança e TI',
-    url: 'https://teltecdata.com.br/',
+    url: 'https://teltecdata.com/',
     siteName: 'Teltec Data',
     images: [
       {
@@ -63,7 +63,7 @@ export default async function RootLayout({
       <head>
         <meta
           name="google-site-verification"
-          content="VHJriakZRX_8cGPKNpUG5m4hEMLWxw8_IoGiFz0kPJE"
+          content="XD_E_BIufz25vUbg0aSBELMaZfJq2lN1HaNBQoYVV8I"
         />
         <meta
           name="description"

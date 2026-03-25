@@ -10,7 +10,7 @@ const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 // ---- POSTS ----
 export async function getPosts(locale: string): Promise<Post[]> {
   // const baseUrl = `http://localhost:3000`;
-  const baseUrl = `https://teltecdata.com.br`;
+  const baseUrl = `https://teltecdata.com`;
 
   console.log(locale, 'lcale insp');
 
@@ -26,7 +26,7 @@ export async function getPosts(locale: string): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string, locale: string) {
-  const baseUrl = `https://teltecdata.com.br`;
+  const baseUrl = `https://teltecdata.com`;
 
   const res = await fetch(
     `${baseUrl}/api/strapi/posts/${slug}?locale=${locale}`
@@ -35,8 +35,8 @@ export async function getPostBySlug(slug: string, locale: string) {
 }
 
 // ---- PARTNERS ----
-export async function getPartners(): Promise<PartnerItemFromAPI[]> {
-  const url = `${API_URL}/partner-details`;
+export async function getPartners(locale): Promise<PartnerItemFromAPI[]> {
+  const url = `${API_URL}/partner-details?locale=${locale}&populate=*`;
   const res = await cachedFetch<{ data: PartnerItemFromAPI[] }>(url, 86400);
   return res.data;
 }
@@ -62,8 +62,10 @@ export async function getTopics(): Promise<Topic[]> {
 }
 
 // ---- SERVICES ----
-export async function getServices(): Promise<ServiceItemFromAPI[]> {
-  const url = `${API_URL}/services?populate=*`;
+export async function getServices(
+  locale: string
+): Promise<ServiceItemFromAPI[]> {
+  const url = `${API_URL}/services?locale=${locale}&populate=*`;
 
   const res = await fetch(url, {
     next: { revalidate: 86400 },

@@ -225,22 +225,22 @@ function FooterComponent() {
           <div className={styles.itemContact}>
             <p>{t('contact')}</p>
             <Link
-              href="mailto:contato@teltecdata.com.br"
+              href="mailto:contato@teltecdata.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              contato@teltecdata.com.br{' '}
+              contato@teltecdata.com{' '}
               <FiArrowUpRight size={20} color="#fafafa" />
             </Link>
           </div>
           <div className={styles.itemContact}>
             <p>{t('dataProtectionOfficer')}</p>
             <Link
-              href="mailto:dpo@teltecdata.com.br"
+              href="mailto:dpo@teltecdata.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              dpo@teltecdata.com.br <FiArrowUpRight size={20} color="#fafafa" />
+              dpo@teltecdata.com <FiArrowUpRight size={20} color="#fafafa" />
             </Link>
           </div>
           <div className={styles.itemContact}>

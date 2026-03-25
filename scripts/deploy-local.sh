@@ -183,7 +183,7 @@ verify_deployment() {
     # Obter URL do ingress
     INGRESS_IP=$(kubectl get ingress teltec-data-site -n default -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null || echo "Pendente")
     if [ "$INGRESS_IP" != "Pendente" ] && [ -n "$INGRESS_IP" ]; then
-        success "Aplicação disponível em: https://teltecdata.com.br"
+        success "Aplicação disponível em: https://teltecdata.com"
     else
         warning "IP do Ingress ainda está sendo provisionado. Verifique novamente em alguns minutos."
     fi
