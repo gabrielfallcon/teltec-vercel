@@ -4,13 +4,14 @@ metadata:
   name: teltec-data-site
   annotations:
     kubernetes.io/ingress.class: nginx
-    nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
-    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-teltecdata"
 spec:
   tls:
   - hosts:
     - teltecdata.com.br
-    secretName: teltec-data-site-tls
+    secretName: teltec-data-site-br-tls
   rules:
   - host: teltecdata.com.br
     http:
