@@ -24,7 +24,8 @@ images:
 - name: acrteltec.azurecr.io/teltec-data-site
   newTag: latest
 
-commonLabels:
-  environment: development
-
 nameSuffix: -dev
+labels:
+- includeSelectors: true
+  pairs:
+    environment: development

@@ -8,6 +8,8 @@ resources:
 - ingress.yaml
 - ingress-com.yaml
 
-commonLabels:
-  app: teltec-data-site
-  version: v1 
+labels:
+- includeSelectors: true
+  pairs:
+    app: teltec-data-site
+    version: v1
