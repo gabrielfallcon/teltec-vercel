@@ -5,9 +5,20 @@ namespace: teltec-data-site
 
 resources:
 - ../../base
+- teltec-data-site-redirect.yaml
 
-patchesStrategicMerge:
-- deployment-patch.yaml
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: teltec-data-site
+- patch: |-
+    - op: replace
+      path: /spec/rules/0/http/paths/0/backend/service/name
+      value: teltec-data-site-redirect
+  target:
+    kind: Ingress
+    name: teltec-data-site
 
 images:
 - name: acrteltec.azurecr.io/teltec-data-site

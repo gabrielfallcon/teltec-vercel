@@ -6,10 +6,19 @@ namespace: teltec-data-site-dev
 resources:
 - ../../base
 
-patchesStrategicMerge:
-- deployment-patch.yaml
-- ingress-patch.yaml
-- ingress-patch-com.yaml
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: teltec-data-site
+- path: ingress-patch.yaml
+  target:
+    kind: Ingress
+    name: teltec-data-site
+- path: ingress-patch-com.yaml
+  target:
+    kind: Ingress
+    name: teltec-data-site-com
 
 images:
 - name: acrteltec.azurecr.io/teltec-data-site
