@@ -22,7 +22,9 @@ export async function getPosts(locale: string): Promise<Post[]> {
     throw new Error('Failed to fetch posts');
   }
 
-  return res.json().data;
+  const data = await res.json()
+
+  return data.data
 }
 
 export async function getPostBySlug(slug: string, locale: string) {
@@ -31,7 +33,9 @@ export async function getPostBySlug(slug: string, locale: string) {
   const res = await fetch(
     `${API_URL}/posts?locale=${locale}&filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][fields]=url,alternativeText,width,height&populate[imageMobile][fields]=url,alternativeText,width,height`
   );
-  return res.json().data;
+  const data = await res.json()
+
+  return data.data
 }
 
 // ---- PARTNERS ----
