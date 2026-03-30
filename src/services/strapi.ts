@@ -26,7 +26,7 @@ export async function getPosts(locale: string): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string, locale: string) {
-  const baseUrl = `https://teltecdata.com`;
+  //const baseUrl = `https://teltecdata.com`;
 
   const res = await fetch(
     `/api/strapi/posts/${slug}?locale=${locale}`
