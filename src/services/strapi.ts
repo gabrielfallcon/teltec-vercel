@@ -14,7 +14,7 @@ export async function getPosts(locale: string): Promise<Post[]> {
 
   console.log(locale, 'lcale insp');
 
-  const res = await fetch(`${baseUrl}/api/strapi/posts?locale=${locale}`);
+  const res = await fetch(`/api/strapi/posts?locale=${locale}`);
 
   if (!res.ok) {
     const text = await res.text();
@@ -29,7 +29,7 @@ export async function getPostBySlug(slug: string, locale: string) {
   const baseUrl = `https://teltecdata.com`;
 
   const res = await fetch(
-    `${baseUrl}/api/strapi/posts/${slug}?locale=${locale}`
+    `/api/strapi/posts/${slug}?locale=${locale}`
   );
   return res.json();
 }
