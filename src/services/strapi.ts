@@ -35,7 +35,7 @@ export async function getPostBySlug(slug: string, locale: string) {
   );
   const data = await res.json()
 
-  return data.data
+  return data.data[0] ?? null
 }
 
 // ---- PARTNERS ----
