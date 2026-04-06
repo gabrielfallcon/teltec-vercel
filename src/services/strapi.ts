@@ -5,37 +5,49 @@ import { Topic } from '@/interfaces/topic';
 import { BannerFromAPI, HomeItemFromAPI } from '@/interfaces/home';
 import { cachedFetch } from './api';
 
+async function safeFetch<T>(
+  url: string,
+  options?: RequestInit,
+  fallback?: T
+): Promise<T> {
+  try {
+    const res = await fetch(url, options);
+
+    if (!res.ok && fallback) {
+      console.error('API ERROR:', url, res.status);
+      return fallback as T;
+    }
+
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error('FETCH ERROR:', url, error);
+
+    return fallback as T;
+  }
+}
+
 const API_URL = 'https://abundant-diamond-dbc23c137e.strapiapp.com/api';
 
 // ---- POSTS ----
 export async function getPosts(locale: string): Promise<Post[]> {
-  // const baseUrl = `http://localhost:3000`;
-  // const baseUrl = `https://teltecdata.com`;
+  const data = await safeFetch<{ data: Post[] }>(
+    `${API_URL}/posts?locale=${locale}&populate[author][populate]=photo&populate=topic&pagination[pageSize]=100&sort=createdAt:desc`,
+    { next: { revalidate: 3600 } },
+    { data: [] }
+  );
 
-  console.log(locale, 'lcale insp');
-
-  const res = await fetch(`${API_URL}/posts?locale=${locale}&populate[author][populate]=photo&populate=topic&pagination[pageSize]=100&sort=createdAt:desc`);
-
-  if (!res.ok) {
-    const text = await res.text();
-    console.error('POST API ERROR:', text);
-    throw new Error('Failed to fetch posts');
-  }
-
-  const data = await res.json()
-
-  return data.data
+  return data.data ?? [];
 }
 
 export async function getPostBySlug(slug: string, locale: string) {
-  //const baseUrl = `https://teltecdata.com`;
-
-  const res = await fetch(
-    `${API_URL}/posts?locale=${locale}&filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][fields]=url,alternativeText,width,height&populate[imageMobile][fields]=url,alternativeText,width,height`
+  const data = await safeFetch<{ data: Post[] }>(
+    `${API_URL}/posts?locale=${locale}&filters[slugId][$eq]=${slug}&populate[author][populate]=photo&populate[image][fields]=url,alternativeText,width,height&populate[imageMobile][fields]=url,alternativeText,width,height`,
+    undefined,
+    { data: [] }
   );
-  const data = await res.json()
 
-  return data.data[0] ?? null
+  return data.data?.[0] ?? null;
 }
 
 // ---- PARTNERS ----
@@ -69,21 +81,13 @@ export async function getTopics(): Promise<Topic[]> {
 export async function getServices(
   locale: string
 ): Promise<ServiceItemFromAPI[]> {
-  const url = `${API_URL}/services?locale=${locale}&populate=*`;
+  const data = await safeFetch<{ data: ServiceItemFromAPI[] }>(
+    `${API_URL}/services?locale=${locale}&populate=*`,
+    { next: { revalidate: 86400 } },
+    { data: [] }
+  );
 
-  const res = await fetch(url, {
-    next: { revalidate: 86400 },
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    console.error('STRAPI ERROR:', text);
-    throw new Error('Failed to fetch services');
-  }
-
-  const data = await res.json();
-
-  return data.data;
+  return data.data ?? [];
 }
 
 export async function getServiceBySlug(
