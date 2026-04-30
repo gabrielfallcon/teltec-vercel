@@ -6,11 +6,11 @@ import styles from './careers.module.scss';
 
 import { CarrersSliderTag } from './components/slider';
 import { CarrersContentTag } from './components/carrers-content';
-import { CareersWrapper } from '@/interfaces/gupy';
+import { CareersResponse } from '@/interfaces/gupy';
 import { useTranslations } from 'next-intl';
 
 interface CareersProps {
-  careers: CareersWrapper;
+  careers: CareersResponse[];
 }
 
 interface SquadProps {
@@ -22,6 +22,8 @@ interface SquadProps {
 
 function CareersComponent({ careers }: CareersProps) {
   const t = useTranslations('Careers');
+
+  console.log(careers, 'inspection');
 
   const listSquadProps: SquadProps[] = [
     {

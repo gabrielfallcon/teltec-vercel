@@ -29,6 +29,15 @@ export interface CareersResponse {
   additionalInformation: string;
   notes: string;
   disabilities: boolean;
+
+  publishedAt: string | null;
+  applicationDeadline: string | null;
+  hiringDeadline: string | null;
+
+  closedAt: string | null;
+  cancelAt: string | null;
+
+  addressCity?: string;
 }
 
 export interface CareersWrapper {
