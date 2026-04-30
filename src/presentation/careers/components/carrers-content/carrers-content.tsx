@@ -1,11 +1,11 @@
 import { ButtonTag, ContentTag } from '@/components';
 import styles from './carrers-content.module.scss';
-import { CareersWrapper } from '@/interfaces/gupy';
+import { CareersResponse } from '@/interfaces/gupy';
 import { htmlToPlainText } from '@/utils/text';
 import { useTranslations } from 'next-intl';
 
 interface CareersProps {
-  careers: CareersWrapper;
+  careers: CareersResponse[];
 }
 
 function CareersContentCompent({ careers }: CareersProps) {
@@ -17,7 +17,7 @@ function CareersContentCompent({ careers }: CareersProps) {
         <h2 className={styles.carrerTitle}>{t('careers.title')}</h2>
 
         <div className={styles.contentCardCarrers}>
-          {careers.results.map((c, i) => {
+          {careers.map((c, i) => {
             const desc = htmlToPlainText(c.description);
             const cleanDesc = desc?.replace(/&nbsp;/g, ' ');
             return (
