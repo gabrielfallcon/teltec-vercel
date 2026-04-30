@@ -1,0 +1,98 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.content {
+  width: 100%;
+  max-width: 1140px;
+  padding: 0 48px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  gap: 32px;
+  display: flex;
+  flex-direction: column;
+
+  &--left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  &--rigth {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  & > span {
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 110%;
+    letter-spacing: 0%;
+    color: color(pallete, tertiary);
+  }
+
+  & > h1 {
+    font-weight: 700;
+    font-size: 35px;
+    line-height: 130%;
+    letter-spacing: 0%;
+    color: #ffffff;
+    text-align: left;
+
+    .imgPMS {
+      height: auto !important;
+      transform: translateY(11px);
+
+      @include respond-to('md') {
+        width: 300px !important;
+      }
+    }
+
+    @include respond-to('md') {
+      width: 100%;
+      max-width: 480px;
+    }
+  }
+
+  .contentBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .buttonBanner {
+      width: 100%;
+      max-width: fit-content;
+      white-space: nowrap;
+      padding: 0 16px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: color(pallete, tertiary);
+      align-self: center;
+      color: #ffffff;
+
+      @include respond-to('md') {
+        align-self: flex-start;
+        padding: 0 22px;
+      }
+    }
+
+    .contentIcon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #ffffff;
+    }
+  }
+}
