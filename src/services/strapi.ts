@@ -78,9 +78,9 @@ export async function getHome(): Promise<HomeItemFromAPI | null> {
   return data.data?.[0] ?? null;
 }
 
-export async function getBannersHome(): Promise<BannerFromAPI[]> {
+export async function getBannersHome(locale: string): Promise<BannerFromAPI[]> {
   const data = await safeFetch<{ data: BannerFromAPI[] }>(
-    `${API_URL}/content-banner-homes?populate[imageDesktop][populate]=*&populate[imageMobile][populate]=*`,
+    `${API_URL}/content-banner-homes?locale=${locale}&populate[imageDesktop][populate]=*&populate[imageMobile][populate]=*`,
     { data: [] },
     { next: { revalidate: 21600 } }
   );
