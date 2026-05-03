@@ -162,9 +162,18 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
         <div className={styles.gridPosts}>
           {visiblePosts?.map((post, i) =>
             post.type === 'rich_material' ? (
-              <BlogPostCardRichTag key={i} post={post} />
+              <BlogPostCardRichTag
+                key={i}
+                post={post}
+                search={debouncedSearch}
+              />
             ) : (
-              <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
+              <BlogPostCardTag
+                key={post.id}
+                post={post}
+                highlight={i === 1}
+                search={debouncedSearch}
+              />
             )
           )}
         </div>
