@@ -105,3 +105,13 @@ button {
   align-items: flex-end;
   justify-content: flex-end;
 }
+
+.highlight-search {
+  background-color: #00afd8;
+  color: #fff;
+  padding: 0 4px;
+  border-radius: 4px;
+
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
