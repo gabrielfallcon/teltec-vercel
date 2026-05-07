@@ -25,7 +25,7 @@ function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
       <PrefetchRouteTag />
 
       <section id="home" className={styles.sessionBanner}>
-        <BannerTag />
+        <BannerTag banners={banners} />
       </section>
       <SessionServiceTag />
       <SessionWhoWeAreTag />

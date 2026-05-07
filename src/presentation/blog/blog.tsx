@@ -5,7 +5,7 @@ import clsx from 'clsx';
 import { FaTrophy, FaFolder } from 'react-icons/fa';
 import { FaPerson } from 'react-icons/fa6';
 
-import { BannerStaticTag, ButtonTag } from '@/components';
+import { BannerStaticTag, ButtonTag, InputSearchTag } from '@/components';
 import { BlogPostCardRichTag, BlogPostCardTag } from './components';
 
 import { Category, Label, MenuBlogProps, Post } from '@/interfaces/post';
@@ -26,6 +26,8 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
   const [topics] = useState<Topic[]>(listTopics);
   const [allVisible, setVisible] = useState(false);
   const [showAllPosts, setShowAllPosts] = useState(false);
+  const [search, setSearch] = useState<string>('');
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
   const t = useTranslations('Blog');
 
   const MENU_ITEMS: MenuBlogProps[] = [
@@ -45,19 +47,18 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
     if (tab) setCategory(tab);
   }, []);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+
+    return () => clearTimeout(timer);
+  }, [search]);
+
   const sortedPosts = [...posts].sort((a, b) => {
     return (
       new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
-  });
-
-  const filteredPosts = sortedPosts.filter(post => {
-    const matchesType = post.type === activeCategory;
-    const matchesTopic = post?.topic?.documentId === selectedTopicId;
-
-    if (selectedTopicId === null) return matchesType;
-
-    return matchesType && matchesTopic;
   });
 
   const topicsMapped = topics.filter((_, index) => {
@@ -67,7 +68,28 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
     return true;
   });
 
-  const visiblePosts = showAllPosts ? filteredPosts : filteredPosts.slice(0, 6);
+  const filteredPostsBySearch = sortedPosts.filter(post => {
+    const matchesType = post.type === activeCategory;
+    const matchesTopic = post?.topic?.documentId === selectedTopicId;
+
+    const baseFilter =
+      selectedTopicId === null ? matchesType : matchesType && matchesTopic;
+
+    // REGRA DA BUSCA
+    if (debouncedSearch.length < 3) return baseFilter;
+
+    const searchLower = debouncedSearch.toLowerCase();
+
+    const matchesSearch =
+      post.title?.toLowerCase().includes(searchLower) ||
+      post.summary.toLowerCase().includes(searchLower);
+
+    return baseFilter && matchesSearch;
+  });
+
+  const visiblePosts = showAllPosts
+    ? filteredPostsBySearch
+    : filteredPostsBySearch.slice(0, 6);
 
   const handleChangeCategory = (type: Category) => {
     setSelectedTopicId(null);
@@ -82,6 +104,7 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
       setShowAllPosts(true);
     }
   };
+
   return (
     <main>
       <BannerStaticTag backgroundColor="#1947B8" title={t('banner.title')} />
@@ -101,6 +124,12 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
             </button>
           ))}
         </nav>
+
+        <InputSearchTag
+          onChange={setSearch}
+          value={search}
+          placeholder="Encontre um blog"
+        />
 
         <div className={styles.contentFilter}>
           {topicsMapped.map(topic => (
@@ -133,9 +162,18 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
         <div className={styles.gridPosts}>
           {visiblePosts?.map((post, i) =>
             post.type === 'rich_material' ? (
-              <BlogPostCardRichTag key={i} post={post} />
+              <BlogPostCardRichTag
+                key={i}
+                post={post}
+                search={debouncedSearch}
+              />
             ) : (
-              <BlogPostCardTag key={post.id} post={post} highlight={i === 1} />
+              <BlogPostCardTag
+                key={post.id}
+                post={post}
+                highlight={i === 1}
+                search={debouncedSearch}
+              />
             )
           )}
         </div>

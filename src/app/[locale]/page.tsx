@@ -37,7 +37,7 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const bannerHome: BannerFromAPI[] = await getBannersHome();
+  const bannerHome: BannerFromAPI[] = await getBannersHome(locale);
   const posts = await getPosts(locale);
 
   console.log('locale mudou?', locale);

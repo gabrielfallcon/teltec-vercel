@@ -12,9 +12,9 @@ import styles from './banner.module.scss';
 // import { BannerFromAPI } from '@/interfaces/home';
 // import clsx from 'clsx';
 // import { ContentTag } from '../content';
-import { BannerCMSTag, BannerPMSTag } from './components';
-import { BannerIATag } from './components/banner-ia';
+import { BannerContentTag } from './components';
 import clsx from 'clsx';
+import { BannerFromAPI } from '@/interfaces/home';
 export interface BannerData {
   imageDesktop: string;
   imageMobile: string;
@@ -22,64 +22,23 @@ export interface BannerData {
   buttonName: string;
   buttonPath: string;
   colorText: string;
-  position: 'left' | 'center' | 'right';
+  position: 'left' | 'center' | 'rigth';
 }
 
-// interface BannerComponentProps {
-//   banners: BannerFromAPI[];
-// }
-
-const mobileImages = [
-  {
-    src: 'assets/banners/banner-01-mobile.webp',
-    link: '/service/gestao-de-custos-na-nuvem',
-    isTarget: false,
-    contentBanner: <BannerCMSTag />,
-  },
-  {
-    src: 'assets/banners/banner-02-mobile.webp',
-    link: '/service/infraestrutura-cloud',
-    isTarget: false,
-    contentBanner: <BannerPMSTag />,
-  },
-  {
-    src: 'assets/banners/banner-03-mobile.webp',
-
-    link: '/service/dados-e-ia',
-    isTarget: false,
-    contentBanner: <BannerIATag />,
-  },
-];
-
-const desktopImages = [
-  {
-    src: 'assets/banners/banner-01.webp',
-    link: '/service/gestao-de-custos-na-nuvem',
-    isTarget: false,
-    contentBanner: <BannerCMSTag />,
-  },
-  {
-    src: 'assets/banners/banner-02.webp',
-    link: '/service/infraestrutura-cloud',
-    isTarget: false,
-    contentBanner: <BannerPMSTag />,
-  },
-  {
-    src: 'assets/banners/banner-03.webp',
-    link: '/service/dados-e-ia',
-    isTarget: true,
-    contentBanner: <BannerIATag />,
-  },
-];
-
-function BannerComponent() {
+function BannerComponent({ banners }: { banners: BannerFromAPI[] }) {
   const swiperRef = useRef<SwiperClass | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const images = isMobile ? mobileImages : desktopImages;
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const [progressBars, setProgressBars] = useState<number[]>(() =>
-    images.map(() => 0)
+    banners.map(() => 0)
   );
   const autoplayDelay = 4000; // ms - mantenha o mesmo do Swiper autoplay
   // controle de intervalos por índice para limpar depois
@@ -150,7 +109,7 @@ function BannerComponent() {
   useEffect(() => {
     const newIndex = activeIndex;
     const lastIndex = lastIndexRef.current;
-    const total = images.length;
+    const total = banners.length;
 
     // detectar loop reset (ex: last -> 0)
     const isLoopReset = lastIndex === total - 1 && newIndex === 0;
@@ -158,7 +117,7 @@ function BannerComponent() {
     if (isLoopReset) {
       // zera todas as barras e reinicia o progresso do index 0
       clearAllIntervals();
-      setProgressBars(() => images.map(() => 0));
+      setProgressBars(() => banners.map(() => 0));
       startProgressFor(0);
     } else {
       // caso normal: marcar anteriores como completas, futuros como 0, iniciar animação do ativo
@@ -174,23 +133,8 @@ function BannerComponent() {
       clearAllIntervals();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeIndex, images.length]); // re-executa se activeIndex mudar ou se número de slides mudar
+  }, [activeIndex, banners.length]); // re-executa se activeIndex mudar ou se número de slides mudar
 
-  // const varPositionCenter: React.CSSProperties = {
-  //   textAlign: 'center',
-  //   alignItems: 'center',
-  //   justifyContent: 'center',
-  // };
-  // const varPositionLeft: React.CSSProperties = {
-  //   textAlign: 'left',
-  //   alignItems: 'center',
-  //   justifyContent: 'flex-start',
-  // };
-  // const varPositionRight: React.CSSProperties = {
-  //   textAlign: 'right',
-  //   alignItems: 'center',
-  //   justifyContent: 'flex-end',
-  // };
   return (
     <div className={styles.bannerWrapper}>
       <Swiper
@@ -201,20 +145,24 @@ function BannerComponent() {
         onSlideChange={swiper => setActiveIndex(swiper.realIndex)}
         className={styles.swiper}
       >
-        {images.map((image, idx) => (
-          <SwiperSlide key={idx}>
+        {banners.map(banner => (
+          <SwiperSlide key={banner.id}>
             <div
               className={styles.backgroundBanner}
-              style={{ backgroundImage: `url(${image.src})` }}
+              style={{
+                backgroundImage: `url(${
+                  isMobile ? banner.imageMobile.url : banner.imageDesktop.url
+                })`,
+              }}
             >
-              <Link
-                href={image.link}
-                target={image.isTarget ? '_blank' : undefined}
-                rel="noopener noreferrer"
-              >
-                <div className={styles.contentBanner}>
-                  {image.contentBanner}
-                </div>
+              <Link href={banner.buttonPath}>
+                <BannerContentTag
+                  title={banner.title}
+                  buttonName={banner.buttonName}
+                  textColor={banner.textColor}
+                  position={banner.position}
+                  fontSize={banner.fontSize}
+                />
               </Link>
             </div>
           </SwiperSlide>
@@ -238,7 +186,7 @@ function BannerComponent() {
 
       {/* Progress bars (uma por slide) */}
       <div className={styles.progressBarsWrapper}>
-        {images.map((_, idx) => (
+        {banners.map((_, idx) => (
           <div key={idx} className={styles.contentProgress}>
             <div className={styles.progressBarItem}>
               <div

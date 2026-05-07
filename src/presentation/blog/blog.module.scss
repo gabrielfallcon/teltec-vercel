@@ -9,7 +9,7 @@
 .menuBlog {
   width: fit-content;
   max-width: 98vw;
-  margin: 48px auto 0;
+  margin: 48px auto 16px;
   height: 59px;
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
   @include respond-to('md') {
     white-space: unset;
     overflow-x: unset;
-    margin: 64px auto 0;
+    margin: 64px auto 24px;
   }
 
   .itemMenu {

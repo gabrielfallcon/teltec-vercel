@@ -1,0 +1,37 @@
+@use '@/styles/abstracts/functions' as *;
+@use '@/styles/abstracts/breakpoints' as *;
+
+.inputWrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 16px;
+  border-radius: 16px;
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1.5px solid color(border, default);
+
+  & > svg {
+    cursor: pointer;
+  }
+}
+
+.input {
+  flex: 1;
+  height: 48px;
+  border: transparent;
+  background-color: transparent;
+  color: color(text, primary);
+  font-size: 16px;
+  outline: none;
+  transition: border 0.2s;
+
+  &::placeholder {
+    color: color(text, secondary);
+  }
+
+  &:focus {
+    border-color: color(text, tertiary);
+  }
+}
