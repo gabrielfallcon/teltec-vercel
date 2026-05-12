@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: 'website',
   },
   icons: {
-    icon: '/assets/icon.png',
+    icon: '/assets/teltec.svg',
   },
 };
 

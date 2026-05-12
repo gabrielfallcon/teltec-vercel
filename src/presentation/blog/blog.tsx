@@ -128,7 +128,7 @@ export default function BlogClient({ posts, listTopics }: BlogClientProps) {
         <InputSearchTag
           onChange={setSearch}
           value={search}
-          placeholder="Encontre um blog"
+          placeholder="Encontre um Tema"
         />
 
         <div className={styles.contentFilter}>
