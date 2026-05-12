@@ -24,3 +24,11 @@ export function getCityAndState(branchName?: string | null) {
 
   return branchName.split('>').pop()?.trim() || '';
 }
+
+export const highlightText = (text: string, search: string) => {
+  if (!search || search.length < 3) return text;
+
+  const regex = new RegExp(`(${search})`, 'gi');
+
+  return text.replace(regex, `<span class="highlight-search">$1</span>`);
+};

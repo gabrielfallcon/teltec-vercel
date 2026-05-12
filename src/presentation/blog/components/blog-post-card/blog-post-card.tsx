@@ -5,13 +5,15 @@ import styles from './blog-post-card.module.scss';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowUpRight } from 'react-icons/fi';
+import { highlightText } from '@/utils/utils';
 
 interface BlogPostCardProps {
   post: Post;
   highlight?: boolean;
+  search?: string;
 }
 
-function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
+function BlogPostCardComponent({ post, highlight, search }: BlogPostCardProps) {
   const profileUrl =
     post.author?.photo?.formats?.thumbnail?.url ??
     post.author?.photo?.url ??
@@ -29,8 +31,20 @@ function BlogPostCardComponent({ post, highlight }: BlogPostCardProps) {
       </div>
 
       <div>
-        <h3 className={styles.title}>{post?.title}</h3>
-        <p className={styles.subtitle}>{post?.summary}</p>
+        {/* <h3 className={styles.title}>{post?.title}</h3> */}
+        <h3
+          className={styles.title}
+          dangerouslySetInnerHTML={{
+            __html: highlightText(post.title, search || ''),
+          }}
+        />
+        {/* <p className={styles.subtitle}>{post?.summary}</p> */}
+        <p
+          className={styles.subtitle}
+          dangerouslySetInnerHTML={{
+            __html: highlightText(post.summary, search || ''),
+          }}
+        />
       </div>
 
       <div className={styles.footer}>
