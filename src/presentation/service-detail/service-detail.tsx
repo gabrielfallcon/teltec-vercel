@@ -59,12 +59,12 @@ const ContentModalConsulting = () => {
 };
 
 const ContentModalGoToMarket = () => {
-  const t = useTranslations('ServiceDetail.goToMarket');
+  const t = useTranslations('ServiceDetail.isv.goToMarket');
 
   return (
     <div className={styles.contentModal}>
-      <h2>{t('moda.title')}</h2>
-      <span>{t('moda.intro')}</span>
+      <h2>{t('modal.title')}</h2>
+      <span>{t('modal.intro')}</span>
 
       {t.raw('modal.items').map((item: string, index: number) => (
         <div key={index} className={styles.itemContent}>
@@ -78,7 +78,7 @@ const ContentModalGoToMarket = () => {
 };
 
 const ContentModalSuport = () => {
-  const t = useTranslations('ServiceDetail.support');
+  const t = useTranslations('ServiceDetail.isv.support');
 
   return (
     <div className={styles.contentModal}>
@@ -101,6 +101,8 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const { loadServices, getServiceByType } = useServiceContext();
   const t = useTranslations('ServiceDetail');
   const locale = useLocale();
+
+  console.log(modal);
 
   const pathname = usePathname();
   const slug = pathname.split('/').pop() || ''; // pega o último segmento da URL
