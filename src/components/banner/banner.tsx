@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, Pagination } from 'swiper/modules';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import { Link } from '@/i18n/navigation';
+import Image from 'next/image';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import styles from './banner.module.scss';
@@ -147,15 +148,19 @@ function BannerComponent({ banners }: { banners: BannerFromAPI[] }) {
       >
         {banners.map(banner => (
           <SwiperSlide key={banner.id}>
-            <div
-              className={styles.backgroundBanner}
-              style={{
-                backgroundImage: `url(${
-                  isMobile ? banner.imageMobile.url : banner.imageDesktop.url
-                })`,
-              }}
-            >
+            <div className={styles.backgroundBanner}>
               <Link href={banner.buttonPath}>
+                <Image
+                  src={
+                    isMobile ? banner.imageMobile.url : banner.imageDesktop.url
+                  }
+                  alt={banner.title}
+                  fill
+                  priority={activeIndex === 0}
+                  quality={85}
+                  className={styles.bannerImage}
+                  sizes="100vw"
+                />
                 <BannerContentTag
                   title={banner.title}
                   buttonName={banner.buttonName}

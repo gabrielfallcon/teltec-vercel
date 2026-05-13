@@ -18,6 +18,9 @@ import { RD_FORMS } from './constants/rdForms';
 import { usePathname } from 'next/navigation';
 import React from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { GoToMktIcon } from '@/components/icon/GoToMktIcon';
+import { HandsIcon } from '@/components/icon/Hands';
+import { EngineerIcon } from '@/components/icon/Engineer';
 
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
@@ -160,12 +163,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                 onClick={() => setModalOpen('consulting')}
               >
                 <div className={styles.iconPilar}>
-                  <Image
-                    alt="icon"
-                    src="/assets/icon/isv-pilar01.png"
-                    width={22}
-                    height={19}
-                  />
+                  <HandsIcon />
                 </div>
 
                 <h3>{t('isv.consulting.titleConsulting')}</h3>
@@ -184,12 +182,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                 onClick={() => setModalOpen('goToMarket')}
               >
                 <div className={styles.iconPilar}>
-                  <Image
-                    alt="icon"
-                    src="/assets/icon/isv-pilar02.png"
-                    width={18}
-                    height={19}
-                  />
+                  <GoToMktIcon />
                 </div>
 
                 <h3>{t('isv.goToMarket.titleGo')}</h3>
@@ -208,12 +201,7 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
                 onClick={() => setModalOpen('suport')}
               >
                 <div className={styles.iconPilar}>
-                  <Image
-                    alt="icon"
-                    src="/assets/icon/isv-pilar03.png"
-                    width={21}
-                    height={18}
-                  />
+                  <EngineerIcon />
                 </div>
 
                 <h3>{t('isv.support.titleSuport')}</h3>
