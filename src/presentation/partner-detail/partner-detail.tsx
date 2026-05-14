@@ -118,7 +118,7 @@ function PartnerDetailComponent({
                 size={isMobile ? 'lg' : 'md'}
                 variant="primary"
                 icon={<FiArrowRight size={20} color="#fafafa" />}
-                path="/service"
+                path="https://materiais.teltecdata.com.br/parceiros-microsoft"
               />
             </div>
           </div>
