@@ -9,7 +9,6 @@ import {
   ModalTag,
 } from '@/components';
 import styles from './service-detail.module.scss';
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { useServiceContext } from '@/context/ServiceContext';
 import { ServiceItemFromAPI, TypeService } from '@/interfaces/service';
