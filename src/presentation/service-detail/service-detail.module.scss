@@ -167,6 +167,10 @@
         background: #0c5094;
         .iconPilar {
           background-color: color(background, primary);
+
+          & > svg path {
+            fill: #0c5094;
+          }
         }
         h3,
         p {
@@ -187,6 +191,10 @@
         background-color: #0c5094;
         margin-bottom: 24px;
         border-radius: 12px;
+
+        & > svg path {
+          fill: white;
+        }
 
         @include respond-to('md') {
           font-size: 32px;
