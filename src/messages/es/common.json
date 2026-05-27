@@ -562,6 +562,234 @@
       "text01": "¡Habla con nuestros",
       "strong": "expertos",
       "text02": "y potencia tu negocio con la tecnología!"
+    },
+    "table": {
+      "cms": {
+        "title": "CMS",
+        "titleSpan": "(Cloud Managed Services)",
+        "serviceTable": {
+          "title": "Catálogo de Servicios",
+          "data": [
+            {
+              "service": "Seguimiento Customer Success (CSAM)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Consultoría de Arquitectura",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte Especializado Cloud Platform",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte para Mejora de Disponibilidad",
+              "silver": "-",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte para Optimización de Rendimiento",
+              "silver": "-",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte para Mejora de Seguridad",
+              "silver": "-",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Monitoreo de Infraestructura",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte Premium",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Ingeniero de Soluciones Cloud Dedicado",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            },
+            {
+              "service": "Soporte de Sistemas Operativos",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            },
+            {
+              "service": "Soporte DevOps",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            },
+            {
+              "service": "Soporte de Bases de Datos",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            }
+          ]
+        },
+        "productTable": {
+          "title": "Productos Compatibles",
+          "data": [
+            {
+              "product": "Gestión de Identidad (Entra ID)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Comunicación (redes y conectividad)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Computación (máquinas virtuales)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Almacenamiento (object storage, discos)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Sistemas Operativos (Windows Server, Debian, Ubuntu y RedHat)",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            },
+            {
+              "product": "DevOps (Azure DevOps, AKS, Azure Container Apps, GitHub Actions...)",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            },
+            {
+              "product": "Bases de Datos (Azure SQL Server, Azure MySQL, PostgreSQL)",
+              "silver": "",
+              "gold": "add-on",
+              "platinum": ""
+            }
+          ]
+        }
+      },
+      "pms": {
+        "title": "PMS",
+        "titleSpan": "(Productivity Managed Services)",
+        "serviceTable": {
+          "title": "Catálogo de Servicios",
+          "data": [
+            {
+              "service": "Seguimiento Customer Success",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Consultoría de Arquitectura y Licenciamiento",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte para Optimización de Uso (Adopción)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte Especializado",
+              "silver": "8x5",
+              "gold": "14x5",
+              "platinum": "24x7"
+            },
+            {
+              "service": "Soporte para Mejora de Seguridad",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte Premium",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "incluido"
+            },
+            {
+              "service": "Soporte de Seguridad Avanzada",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "Add-on"
+            }
+          ]
+        },
+        "productTable": {
+          "title": "Productos Compatibles",
+          "data": [
+            {
+              "product": "Gestión de Identidad (Entra ID)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Comunicación (Exchange Online, Outlook)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Paquete Office (Word, Excel, PowerPoint)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Colaboración (Teams, SharePoint, OneDrive)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Productividad (OneNote, To-Do, Planner)",
+              "silver": "incluido",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Experiencia del Colaborador (Viva Engage, Viva Insights...)",
+              "silver": "-",
+              "gold": "incluido",
+              "platinum": "incluido"
+            },
+            {
+              "product": "Seguridad Avanzada (Intune, Defender, Purview...)",
+              "silver": "-",
+              "gold": "-",
+              "platinum": "Add-on"
+            }
+          ]
+        }
+      }
     }
   },
   "Thanks": {

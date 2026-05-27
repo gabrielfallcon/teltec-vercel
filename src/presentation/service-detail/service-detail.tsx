@@ -20,7 +20,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { GoToMktIcon } from '@/components/icon/GoToMktIcon';
 import { HandsIcon } from '@/components/icon/Hands';
 import { EngineerIcon } from '@/components/icon/Engineer';
-
+import { Table } from '@/components/table/table';
 interface IServiceProps {
   serviceList: ServiceItemFromAPI[];
   id: TypeService;
@@ -100,11 +100,12 @@ const ContentModalSuport = () => {
 
 function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
   const [modal, setModalOpen] = useState<null | TypeModalContent>(null);
+  const [typeService, setTypeService] = useState<TypeService>(id);
   const { loadServices, getServiceByType } = useServiceContext();
   const t = useTranslations('ServiceDetail');
+  const cms = t.raw('table.cms');
+  const pms = t.raw('table.pms');
   const locale = useLocale();
-
-  console.log(modal);
 
   const pathname = usePathname();
   const slug = pathname.split('/').pop() || ''; // pega o último segmento da URL
@@ -113,9 +114,10 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
 
   useEffect(() => {
     loadServices(serviceList);
+    setTypeService(id);
   }, []);
 
-  const serviceItem = getServiceByType(id);
+  const serviceItem = getServiceByType(typeService);
 
   const htmlContent = richTextToHTML(serviceItem?.bloco01Descricao ?? '');
   return (
@@ -240,8 +242,43 @@ function ServiceDetailComponente({ serviceList, id }: IServiceProps) {
         </ContentTag>
       </section>
 
+      {typeService === 'infraestrutura-cloud '.split(' ')[0] && (
+        <div className={styles.containerTable}>
+          <h2>
+            {cms.title} <span>{cms.titleSpan}</span>
+          </h2>
+          <div className={styles.contentTable}>
+            <Table
+              title={cms.serviceTable.title}
+              data={cms.serviceTable.data}
+            />
+            <Table
+              title={cms.productTable.title}
+              data={cms.productTable.data}
+            />
+          </div>
+        </div>
+      )}
+
+      {typeService === 'ambiente-de-trabalho-moderno' && (
+        <div className={styles.containerTable}>
+          <h2>
+            {pms.title} <span>{pms.titleSpan}</span>
+          </h2>
+          <div className={styles.contentTable}>
+            <Table
+              title={pms.serviceTable.title}
+              data={pms.serviceTable.data}
+            />
+            <Table
+              title={pms.productTable.title}
+              data={pms.productTable.data}
+            />
+          </div>
+        </div>
+      )}
+
       <FormServiceTag formId={formId} />
-      {/* <RDStationForm /> */}
 
       {modal && (
         <ModalTag onClose={() => setModalOpen(null)}>
