@@ -1,5 +1,11 @@
+'use client';
+
+import React, { useState } from 'react';
 import clsx from 'clsx';
+
 import styles from './table.module.scss';
+
+type Plan = 'Silver' | 'Gold' | 'Platinum';
 
 interface TableItem {
   service?: string;
@@ -14,19 +20,75 @@ interface TableProps {
   data: TableItem[];
 }
 
-export function Table({ title, data }: TableProps) {
+function CellValue({ value, plan }: { value: string; plan: Plan }) {
+  const normalized = value.toLowerCase();
+
+  const isIncluded =
+    normalized === 'incluso' ||
+    normalized === 'included' ||
+    normalized === 'incluido';
+
+  const isMissing = value === '-' || value === '–' || value === '';
+
+  const isAddon = normalized.includes('add');
+
+  if (isMissing) {
+    return <span className={styles.missing}>–</span>;
+  }
+
+  if (isIncluded) {
+    return (
+      <span className={styles.included}>
+        <svg
+          className={styles.checkIcon}
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2.5}
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+
+        {value}
+      </span>
+    );
+  }
+
+  if (isAddon) {
+    return <span className={styles.addon}>{value}</span>;
+  }
+
+  return (
+    <span
+      className={clsx(
+        styles.planText,
+        plan === 'Silver' && styles.silverText,
+        plan === 'Gold' && styles.goldText,
+        plan === 'Platinum' && styles.platinumText
+      )}
+    >
+      {value}
+    </span>
+  );
+}
+
+function DesktopTable({ title, data }: TableProps) {
   return (
     <div className={styles.tableContainer}>
-      <table className="min-w-[700px] w-full border-separate border-spacing-0 overflow-hidden rounded-2xl">
+      <table className={styles.table}>
         <thead>
-          <tr className="bg-[#062b63] text-white">
-            <th className="p-4 text-left text-sm font-semibold">{title}</th>
+          <tr className={styles.tableHead}>
+            <th className={styles.tableHeadTitle}>{title}</th>
 
-            <th className="p-4 text-center text-sm font-semibold">Silver</th>
-
-            <th className="p-4 text-center text-sm font-semibold">Gold</th>
-
-            <th className="p-4 text-center text-sm font-semibold">Platinum</th>
+            {(['Silver', 'Gold', 'Platinum'] as Plan[]).map(plan => (
+              <th key={plan} className={styles.tableHeadPlan}>
+                {plan}
+              </th>
+            ))}
           </tr>
         </thead>
 
@@ -37,20 +99,102 @@ export function Table({ title, data }: TableProps) {
             return (
               <tr
                 key={index}
-                className={clsx(index % 2 === 0 ? 'bg-[#f5f5f5]' : 'bg-white')}
+                className={clsx(
+                  styles.tableRow,
+                  index % 2 === 0 ? styles.rowEven : styles.rowOdd
+                )}
               >
-                <td className="p-4 text-sm text-[#4a4a4a]">{label}</td>
+                <td className={styles.tableLabel}>{label}</td>
 
-                <td className="p-4 text-center text-sm">{item.silver}</td>
+                <td className={styles.tableCell}>
+                  <CellValue value={item.silver} plan="Silver" />
+                </td>
 
-                <td className="p-4 text-center text-sm">{item.gold}</td>
+                <td className={styles.tableCell}>
+                  <CellValue value={item.gold} plan="Gold" />
+                </td>
 
-                <td className="p-4 text-center text-sm">{item.platinum}</td>
+                <td className={styles.tableCell}>
+                  <CellValue value={item.platinum} plan="Platinum" />
+                </td>
               </tr>
             );
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function MobileTable({ title, data }: TableProps) {
+  const [activePlan, setActivePlan] = useState<Plan>('Silver');
+
+  const plans: Plan[] = ['Silver', 'Gold', 'Platinum'];
+
+  return (
+    <div className={styles.mobileContainer}>
+      <div className={styles.mobileHeader}>
+        <p className={styles.mobileHeaderTitle}>{title}</p>
+      </div>
+
+      <div className={styles.mobilePlans}>
+        {plans.map(plan => (
+          <button
+            key={plan}
+            onClick={() => setActivePlan(plan)}
+            className={clsx(
+              styles.mobilePlanButton,
+              activePlan === plan && styles.mobilePlanActive,
+              activePlan === 'Silver' &&
+                plan === 'Silver' &&
+                styles.silverActive,
+              activePlan === 'Gold' && plan === 'Gold' && styles.goldActive,
+              activePlan === 'Platinum' &&
+                plan === 'Platinum' &&
+                styles.platinumActive
+            )}
+          >
+            {plan}
+          </button>
+        ))}
+      </div>
+
+      <div className={styles.mobileRows}>
+        {data.map((item, index) => {
+          const label = item.service ?? item.product ?? '';
+
+          const value =
+            activePlan === 'Silver'
+              ? item.silver
+              : activePlan === 'Gold'
+                ? item.gold
+                : item.platinum;
+
+          return (
+            <div key={index} className={styles.mobileRow}>
+              <span className={styles.mobileLabel}>{label}</span>
+
+              <div className={styles.mobileValue}>
+                <CellValue value={value} plan={activePlan} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function Table({ title, data }: TableProps) {
+  return (
+    <div className={styles.tableWrapper}>
+      <div className={styles.mobile}>
+        <MobileTable title={title} data={data} />
+      </div>
+
+      <div className={styles.desktop}>
+        <DesktopTable title={title} data={data} />
+      </div>
     </div>
   );
 }
