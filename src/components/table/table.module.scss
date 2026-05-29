@@ -1,37 +1,273 @@
 @use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
 
+// .tableContainer {
+//   width: 100%;
+//   overflow-x: auto;
+//   custom-scrollbar: auto;
+
+//   table {
+//     min-width: 500px;
+//     width: 100%;
+//     border-spacing: 0;
+//     overflow: hidden;
+//     border-radius: 12px;
+
+//     thead tr {
+//       background-color: color(pallete, primary);
+//     }
+
+//     thead tr th {
+//       height: 50px;
+//       padding: 0 16px;
+//       font-size: 18px;
+//       text-align: left;
+//       border: 1px solid #ddd;
+//       color: color(text, tertiary);
+//     }
+
+//     tbody tr td {
+//       height: 50px;
+//       padding: 0 16px;
+//       font-size: 18px;
+//       text-align: left;
+//       border: 1px solid #ddd;
+//     }
+//   }
+// }
+
+.tableWrapper {
+  width: 100%;
+}
+
+.desktop {
+  display: none;
+
+  @include respond-to('md') {
+    display: block;
+  }
+}
+
+.mobile {
+  display: block;
+
+  @include respond-to('md') {
+    display: none;
+  }
+}
+
+/* =========================
+   DESKTOP TABLE
+========================= */
+
 .tableContainer {
   width: 100%;
-  overflow-x: auto;
-  custom-scrollbar: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  background: white;
+}
 
-  table {
-    min-width: 700px;
-    width: 100%;
-    border-spacing: 0;
-    overflow: hidden;
-    border-radius: 12px;
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
 
-    thead tr {
-      background-color: color(pallete, primary);
-    }
+.tableHead {
+  background: #1a2e4a;
+}
 
-    thead tr th {
-      height: 50px;
-      padding: 0 16px;
-      font-size: 18px;
-      text-align: left;
-      border: 1px solid #ddd;
-      color: color(text, tertiary);
-    }
+.tableHeadTitle {
+  width: 52%;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
 
-    tbody tr td {
-      height: 50px;
-      padding: 0 16px;
-      font-size: 18px;
-      text-align: left;
-      border: 1px solid #ddd;
-    }
+.tableHeadPlan {
+  width: 16%;
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.tableRow {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba(59, 130, 246, 0.06);
   }
+}
+
+.rowEven {
+  background: white;
+}
+
+.rowOdd {
+  background: rgba(249, 250, 251, 0.7);
+}
+
+.tableLabel {
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.tableCell {
+  padding: 14px 16px;
+  text-align: center;
+}
+
+/* =========================
+   MOBILE TABLE
+========================= */
+
+.mobileContainer {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mobileHeader {
+  padding: 14px 16px;
+  background: #1a2e4a;
+}
+
+.mobileHeaderTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.mobilePlans {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.mobilePlanButton {
+  flex: 1;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+
+  &:hover {
+    color: #4b5563;
+  }
+}
+
+.mobilePlanActive {
+  border-bottom-width: 2px;
+}
+
+.silverActive {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.goldActive {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.platinumActive {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.mobileRows {
+  background: white;
+}
+
+.mobileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.mobileLabel {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.mobileValue {
+  min-width: 72px;
+  text-align: right;
+}
+
+/* =========================
+   CELL VALUES
+========================= */
+
+.missing {
+  color: #d1d5db;
+  font-weight: 500;
+}
+
+.included {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f766e;
+}
+
+.checkIcon {
+  width: 16px;
+  height: 16px;
+  color: #14b8a6;
+}
+
+.addon {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #e9d5ff;
+  background: #f3e8ff;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7e22ce;
+}
+
+.planText {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.silverText {
+  color: #4b5563;
+}
+
+.goldText {
+  color: #a16207;
+}
+
+.platinumText {
+  color: #1d4ed8;
 }
