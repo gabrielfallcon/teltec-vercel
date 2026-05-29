@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import clsx from 'clsx';
+import { motion, Variants } from 'framer-motion';
 
 import styles from './table.module.scss';
 
@@ -77,52 +78,102 @@ function CellValue({ value, plan }: { value: string; plan: Plan }) {
 }
 
 function DesktopTable({ title, data }: TableProps) {
+  const fadeFromSide: Variants = {
+    hidden: {
+      opacity: 0,
+      x: -60,
+    },
+
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.7,
+        ease: 'easeOut',
+      },
+    },
+  };
+
+  const fadeFromBottom: Variants = {
+    hidden: {
+      opacity: 0,
+      y: 40,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: 'easeOut',
+      },
+    },
+  };
+
   return (
-    <div className={styles.tableContainer}>
-      <table className={styles.table}>
-        <thead>
-          <tr className={styles.tableHead}>
-            <th className={styles.tableHeadTitle}>{title}</th>
+    <motion.div
+      className={styles.tableContainer}
+      variants={fadeFromSide}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{
+        once: false,
+        amount: 0.2,
+      }}
+    >
+      <div className={styles.tableContainer}>
+        <table className={styles.table}>
+          <thead>
+            <tr className={styles.tableHead}>
+              <th className={styles.tableHeadTitle}>{title}</th>
 
-            {(['Silver', 'Gold', 'Platinum'] as Plan[]).map(plan => (
-              <th key={plan} className={styles.tableHeadPlan}>
-                {plan}
-              </th>
-            ))}
-          </tr>
-        </thead>
+              {(['Silver', 'Gold', 'Platinum'] as Plan[]).map(plan => (
+                <th key={plan} className={styles.tableHeadPlan}>
+                  {plan}
+                </th>
+              ))}
+            </tr>
+          </thead>
 
-        <tbody>
-          {data.map((item, index) => {
-            const label = item.service ?? item.product ?? '';
+          <tbody>
+            {data.map((item, index) => {
+              const label = item.service ?? item.product ?? '';
 
-            return (
-              <tr
-                key={index}
-                className={clsx(
-                  styles.tableRow,
-                  index % 2 === 0 ? styles.rowEven : styles.rowOdd
-                )}
-              >
-                <td className={styles.tableLabel}>{label}</td>
+              return (
+                <motion.tr
+                  key={index}
+                  variants={fadeFromBottom}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{
+                    once: false,
+                    amount: 0.1,
+                  }}
+                  className={clsx(
+                    styles.tableRow,
+                    index % 2 === 0 ? styles.rowEven : styles.rowOdd
+                  )}
+                >
+                  <td className={styles.tableLabel}>{label}</td>
 
-                <td className={styles.tableCell}>
-                  <CellValue value={item.silver} plan="Silver" />
-                </td>
+                  <td className={styles.tableCell}>
+                    <CellValue value={item.silver} plan="Silver" />
+                  </td>
 
-                <td className={styles.tableCell}>
-                  <CellValue value={item.gold} plan="Gold" />
-                </td>
+                  <td className={styles.tableCell}>
+                    <CellValue value={item.gold} plan="Gold" />
+                  </td>
 
-                <td className={styles.tableCell}>
-                  <CellValue value={item.platinum} plan="Platinum" />
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+                  <td className={styles.tableCell}>
+                    <CellValue value={item.platinum} plan="Platinum" />
+                  </td>
+                </motion.tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </motion.div>
   );
 }
 
@@ -131,8 +182,49 @@ function MobileTable({ title, data }: TableProps) {
 
   const plans: Plan[] = ['Silver', 'Gold', 'Platinum'];
 
+  const fadeFromSide: Variants = {
+    hidden: {
+      opacity: 0,
+      x: -60,
+    },
+
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.7,
+        ease: 'easeOut',
+      },
+    },
+  };
+
+  const fadeFromBottom: Variants = {
+    hidden: {
+      opacity: 0,
+      y: 40,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: 'easeOut',
+      },
+    },
+  };
+
   return (
-    <div className={styles.mobileContainer}>
+    <motion.div
+      className={styles.mobileContainer}
+      variants={fadeFromSide}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{
+        once: false,
+        amount: 0.2,
+      }}
+    >
       <div className={styles.mobileHeader}>
         <p className={styles.mobileHeaderTitle}>{title}</p>
       </div>
@@ -171,17 +263,27 @@ function MobileTable({ title, data }: TableProps) {
                 : item.platinum;
 
           return (
-            <div key={index} className={styles.mobileRow}>
+            <motion.div
+              key={index}
+              variants={fadeFromBottom}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{
+                once: false,
+                amount: 0.1,
+              }}
+              className={styles.mobileRow}
+            >
               <span className={styles.mobileLabel}>{label}</span>
 
               <div className={styles.mobileValue}>
                 <CellValue value={value} plan={activePlan} />
               </div>
-            </div>
+            </motion.div>
           );
         })}
       </div>
-    </div>
+    </motion.div>
   );
 }
 
