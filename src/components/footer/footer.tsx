@@ -71,6 +71,10 @@ function FooterComponent() {
           label: t('accordionData.TeltecData.links.contact'),
           path: '/contact',
         },
+        {
+          label: t('accordionData.TeltecData.links.complaint'),
+          path: 'https://www.contatoseguro.com.br/teltec',
+        },
       ],
     },
     {
