@@ -74,6 +74,7 @@ function FooterComponent() {
         {
           label: t('accordionData.TeltecData.links.complaint'),
           path: 'https://www.contatoseguro.com.br/teltec',
+          istarget: true,
         },
       ],
     },
@@ -190,7 +191,12 @@ function FooterComponent() {
                             {link.label}
                           </button>
                         ) : (
-                          <Link href={link.path || ''}>{link.label}</Link>
+                          <Link
+                            target={link.istarget ? '_blank' : undefined}
+                            href={link.path || ''}
+                          >
+                            {link.label}
+                          </Link>
                         )}
                       </li>
                     ))
@@ -205,7 +211,12 @@ function FooterComponent() {
                             {link.label}
                           </button>
                         ) : (
-                          <Link href={link.path || ''}>{link.label}</Link>
+                          <Link
+                            target={link.istarget ? '_blank' : undefined}
+                            href={link.path || ''}
+                          >
+                            {link.label}
+                          </Link>
                         )}
                       </li>
                     ))}
