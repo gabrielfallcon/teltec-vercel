@@ -65,6 +65,11 @@ export default async function RootLayout({
           name="google-site-verification"
           content="XD_E_BIufz25vUbg0aSBELMaZfJq2lN1HaNBQoYVV8I"
         />
+
+        <meta
+          name="google-site-verification"
+          content="Cowf8eIr0Xb2PYLZDke0uMh-j8XiaR4XP5X3Epfn7V4"
+        />
         <meta
           name="description"
           content="Transformações digitais para empresas e instituições"
