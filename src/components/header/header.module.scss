@@ -5,12 +5,44 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  background-color: color(neutrals, white);
+  background-color: rgba(6, 43, 82, .64);
   position: fixed;
   top: 0;
   z-index: 999;
   right: 0;
   left: 0;
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  border-bottom: 1px solid rgba(180, 231, 250, .12);
+  transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.header.transparent {
+  background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.header.scrolled {
+  background-color: rgba(5, 38, 75, .84);
+  border-color: rgba(180, 231, 250, .2);
+  box-shadow: 0 8px 26px rgba(3, 21, 43, .18);
+}
+
+@media (min-width: 1200px) {
+  .homeHeader .headerContent .content {
+    width: min(100%, 80vw);
+    max-width: 80vw;
+  }
+}
+
+@media (min-width: 1600px) {
+  .homeHeader .topBar {
+    width: min(100%, 80vw);
+    max-width: 80vw;
+  }
 }
 
 .topBar {
@@ -31,7 +63,7 @@
   width: 100%;
   height: 72px;
 
-  background-color: color(neutrals, white);
+  background-color: transparent;
   border-radius: 999px;
   padding: 0 16px;
 
@@ -70,6 +102,47 @@
       }
     }
   }
+}
+
+.transparent .headerContent {
+  background-color: transparent;
+}
+
+.scrolled .headerContent { background-color: transparent; }
+
+.logoHeader img { filter: brightness(0) invert(1); }
+
+.scrolled .listMenu > li > .menuItemWrapper > button {
+  color: #fff !important;
+  background-color: transparent;
+}
+
+.scrolled .listMenu > li > .menuItemWrapper > button svg { color: #fff !important; }
+.scrolled .listMenu > li > .menuItemWrapper > button:hover,
+.scrolled .listMenu > li > .menuItemWrapper > .activeMenu { background-color: rgba(255,255,255,.12); color:#fff; }
+
+.transparent .listMenu > li > .menuItemWrapper > button {
+  color: #fff !important;
+  background-color: transparent;
+}
+
+.transparent .listMenu > li > .menuItemWrapper > button svg {
+  color: #fff !important;
+}
+
+.transparent .listMenu > li > .menuItemWrapper > button:hover,
+.transparent .listMenu > li > .menuItemWrapper > .activeMenu {
+  background-color: rgba(255, 255, 255, .14);
+  color: #fff;
+}
+
+.transparent .logoHeader img {
+  filter: brightness(0) invert(1);
+}
+
+.transparent .circleOpenMenu {
+  background-color: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .32);
 }
 
 .circleOpenMenu {
@@ -187,6 +260,37 @@
       }
     }
   }
+}
+
+.transparent .headerSubItems {
+  background-color: #fff;
+  box-shadow: 0 14px 28px rgba(7, 27, 57, .14);
+}
+
+.transparent .headerSubItems button,
+.transparent .headerSubItems button svg {
+  color: #13294b !important;
+}
+
+.transparent .headerSubItems button:hover {
+  background-color: rgba(0, 175, 216, .1);
+  color: #087fa5 !important;
+}
+
+.scrolled .headerSubItems {
+  background-color: rgba(5, 38, 75, .84);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  border-bottom: 1px solid rgba(180, 231, 250, .2);
+  box-shadow: 0 12px 28px rgba(3, 21, 43, .22);
+}
+
+.scrolled .headerSubItems button,
+.scrolled .headerSubItems button svg { color: #fff !important; }
+
+.scrolled .headerSubItems button:hover {
+  background-color: rgba(255, 255, 255, .12);
+  color: #fff !important;
 }
 
 .listMenu > li:hover .headerSubItems {

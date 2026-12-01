@@ -1,0 +1,361 @@
+.stage {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  isolation: isolate;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #f4f8ff;
+  background: #020711;
+}
+
+.heroVisual {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.heroVisual::before,
+.heroVisual::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.heroVisual::before {
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(15,52,76,.34), transparent 58%),
+    radial-gradient(ellipse at 14% 28%, rgba(14,41,62,.22), transparent 38%),
+    radial-gradient(ellipse at 88% 72%, rgba(19,50,69,.2), transparent 38%);
+}
+
+.heroVisual::after {
+  z-index: 2;
+  background: radial-gradient(ellipse at center, transparent 32%, rgba(1,5,12,.46) 100%);
+}
+
+.ambientField {
+  position: absolute;
+  z-index: 0;
+  inset: 10% 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(24,80,107,.14), transparent 70%);
+  filter: blur(50px);
+}
+
+.worldMap {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .66;
+  filter: blur(2.4px);
+  transform: scale(1.025);
+  shape-rendering: geometricPrecision;
+}
+
+.dottedGrid {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: .22;
+  background:
+    radial-gradient(circle, rgba(151,211,228,.72) .65px, transparent .95px) 0 0 / 16px 92px,
+    radial-gradient(circle, rgba(151,211,228,.72) .65px, transparent .95px) 0 0 / 92px 16px;
+  pointer-events: none;
+}
+
+.mapGrid {
+  fill: none;
+  stroke: rgba(119,192,214,.1);
+  stroke-width: .75;
+  stroke-dasharray: 1 10;
+}
+
+.mapContinents path {
+  fill: rgba(18,48,65,.13);
+  stroke: url(#map-land-edge);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.mapLandDots {
+  fill: url(#map-dots);
+  opacity: .28;
+}
+
+.intro {
+  position: absolute;
+  z-index: 3;
+  top: 45%;
+  left: 50%;
+  width: min(980px, 88vw);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.intro h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: #f4f7fb;
+  font-size: clamp(38px, 4.25vw, 60px);
+  font-weight: 520;
+  line-height: 1.05;
+  letter-spacing: -.052em;
+  text-shadow: 0 4px 32px rgba(0,0,0,.58), 0 0 44px rgba(3,16,27,.7);
+}
+
+.highlight {
+  color: #83d9e9;
+  text-shadow: 0 0 30px rgba(27,143,176,.18);
+}
+
+.services {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.insights {
+  position: absolute;
+  z-index: auto;
+  inset: 0;
+  pointer-events: none;
+}
+
+.insightCard {
+  --card-opacity: 0;
+  --card-x: 0px;
+  --card-y: 0px;
+  --card-blur: 8px;
+  position: absolute;
+  display: flex;
+  width: max-content;
+  max-width: 220px;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: rgba(222, 240, 248, .82);
+  border: 1px solid rgba(120, 208, 231, .13);
+  background: rgba(7, 20, 34, .18);
+  backdrop-filter: blur(4px);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .015em;
+  opacity: var(--card-opacity);
+  filter: blur(var(--card-blur));
+  transform: translate3d(var(--card-x), var(--card-y), 0);
+  transition: opacity .2s linear, filter .2s linear;
+  white-space: nowrap;
+}
+
+.insightSignal {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #83d9e9;
+  box-shadow: 0 0 10px rgba(131, 217, 233, .45);
+}
+
+.serviceCard {
+  --card-opacity: 0;
+  --card-x: 0px;
+  --card-y: 0px;
+  --card-blur: 12px;
+  --card-scale: .96;
+  position: absolute;
+  display: flex;
+  width: clamp(220px, 19vw, 276px);
+  min-height: 78px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 14px 13px;
+  color: #f1f8fc;
+  text-decoration: none;
+  border: 1px solid rgba(114,185,209,.19);
+  border-radius: 7px;
+  background: linear-gradient(125deg, rgba(5,17,31,.2), rgba(8,27,43,.12));
+  box-shadow: 0 12px 34px rgba(0,0,0,.08), inset 0 1px rgba(255,255,255,.025);
+  backdrop-filter: blur(5px);
+  opacity: var(--card-opacity);
+  filter: blur(var(--card-blur));
+  transform: translate3d(var(--card-x),var(--card-y),0) scale(var(--card-scale));
+  transition: filter .08s linear, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  animation: card-drift 8.5s ease-in-out infinite alternate;
+  pointer-events: auto;
+}
+
+.serviceCard:nth-child(even) { animation-direction: alternate-reverse; animation-delay: -3.2s; }
+.serviceCard:nth-child(3n) { animation-delay: -5.1s; }
+
+.serviceCard::before {
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, #73ddeb, transparent);
+  content: '';
+  opacity: .55;
+  transition: width .3s ease, opacity .3s ease;
+}
+
+.serviceCard:hover,
+.serviceCard:focus-visible {
+  z-index: 6;
+  border-color: rgba(118,220,238,.58);
+  background: linear-gradient(125deg, rgba(8,33,50,.96), rgba(10,43,61,.9));
+  box-shadow: 0 0 28px rgba(0,175,216,.12), 0 16px 40px rgba(0,0,0,.2);
+  filter: none;
+  outline: none;
+}
+
+.serviceCard:focus-visible::before,.serviceCard:hover::before { width: 76px; opacity: 1; }
+
+.cardMeta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  color: rgba(190,220,231,.62);
+  font-size: 9px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7ee6f2;
+  box-shadow: 0 0 9px rgba(93,223,241,.64);
+}
+
+.cardIndex { margin-left: auto; color: rgba(186,225,237,.42); font-variant-numeric: tabular-nums; }
+.cardBody { display: flex; min-width: 0; align-items: center; gap: 9px; }
+
+.icon {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  color: #83e8f5;
+  border: 1px solid rgba(102,218,238,.25);
+  border-radius: 7px;
+  background: rgba(22,100,133,.16);
+  font-size: 15px;
+}
+
+.cardDescription {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(231,241,247,.8);
+  font-size: 10px;
+  line-height: 1.42;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cardArrow { flex: 0 0 auto; margin-left: auto; color: rgba(166,221,235,.52); font-size: 13px; }
+.serviceCard:hover .cardArrow,.serviceCard:focus-visible .cardArrow { color: #a5f3ff; }
+
+.serviceCard[data-service='1'] { z-index: 2; top: calc(50% - 189px); left: max(12px, calc(50% - 348px)); }
+.serviceCard[data-service='2'] { z-index: 4; top: calc(50% - 189px); right: max(12px, calc(50% - 348px)); }
+.serviceCard[data-service='3'] { z-index: 2; top: calc(50% - 39px); left: max(12px, calc(50% - 388px)); }
+.serviceCard[data-service='4'] { z-index: 4; top: calc(50% - 39px); right: max(12px, calc(50% - 388px)); }
+.serviceCard[data-service='5'] { z-index: 2; top: calc(50% + 111px); left: max(12px, calc(50% - 338px)); }
+.serviceCard[data-service='6'] { z-index: 4; top: calc(50% + 111px); right: max(12px, calc(50% - 338px)); }
+
+/* Floating support phrases orbit the service cards and headline. */
+.insightCard[data-insight='1'] { z-index: 1; top: 13%; left: 38%; }
+.insightCard[data-insight='2'] { z-index: 2; top: calc(13% + 60px); left: 54%; }
+.insightCard[data-insight='3'] { z-index: 2; top: 42%; right: 3%; }
+.insightCard[data-insight='4'] { z-index: 2; right: 7%; bottom: 17%; }
+.insightCard[data-insight='5'] { z-index: 4; bottom: 18%; left: 54%; }
+.insightCard[data-insight='6'] { z-index: 5; right: 15%; bottom: 6%; }
+.insightCard[data-insight='7'] { z-index: 2; top: 55%; left: 40px; }
+.insightCard[data-insight='8'] { z-index: 2; bottom: 12%; left: 11%; }
+.insightCard[data-insight='9'] { z-index: 1; top: 50px; left: 70px; }
+
+.sectionConnector {
+  position: absolute;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(180deg, rgba(88,218,236,.56), rgba(88,218,236,0));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sectionConnector span {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #61ddeb;
+  box-shadow: 0 0 12px rgba(88,218,236,.7);
+  transform: translateX(-50%);
+}
+
+@keyframes card-drift { from { translate: -4px 0; } to { translate: 4px -3px; } }
+
+@media (max-width: 760px) {
+  .stage { min-height: max(100svh, 1000px); height: max(100svh, 1000px); }
+  .worldMap { opacity: .62; }
+  .intro { top: 17%; width: 90vw; }
+  .intro h1 { font-size: clamp(32px, 7vw, 45px); }
+  .serviceCard { width: min(43vw, 240px); min-height: 72px; gap: 7px; padding: 9px; }
+  .cardMeta { gap: 6px; font-size: 8px; }
+  .cardDescription { font-size: 9px; }
+  .cardBody { gap: 7px; }
+  .icon { flex-basis: 26px; width: 26px; height: 26px; font-size: 13px; }
+  .serviceCard[data-service='1'] { top: 30%; left: 3%; }
+  .serviceCard[data-service='2'] { top: 38%; right: 3%; }
+  .serviceCard[data-service='3'] { top: 46%; left: 2%; }
+  .serviceCard[data-service='4'] { top: 54%; right: 2%; }
+  .serviceCard[data-service='5'] { top: 62%; bottom: auto; left: 3%; }
+  .serviceCard[data-service='6'] { top: 70%; right: 3%; bottom: auto; }
+  .insightCard { max-width: 44vw; min-height: 36px; gap: 7px; padding: 8px 10px; font-size: 9px; white-space: normal; }
+  .insightCard[data-insight='1'] { top: 23%; left: 6%; }
+  .insightCard[data-insight='2'] { top: calc(23% + 48px); left: 48%; }
+  .insightCard[data-insight='3'] { top: 44%; right: 2%; }
+  .insightCard[data-insight='4'] { right: 3%; bottom: 14%; }
+  .insightCard[data-insight='5'] { bottom: 22%; left: 45%; }
+  .insightCard[data-insight='6'] { right: 5%; bottom: 5%; }
+  .insightCard[data-insight='7'] { top: 52%; left: 10px; }
+  .insightCard[data-insight='8'] { bottom: 9%; left: 4%; }
+  .insightCard[data-insight='9'] { top: 9%; left: 8%; }
+}
+
+@media (max-width: 390px) {
+  .stage { min-height: max(100svh, 930px); height: max(100svh, 930px); }
+  .serviceCard { width: 44vw; min-height: 70px; }
+  .cardDescription { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { position: relative; }
+  .serviceCard { animation: none; transition: none; opacity: var(--card-opacity); filter: none; transform: none; }
+  .insightCard { transition: none; opacity: var(--card-opacity); filter: none; transform: none; }
+}

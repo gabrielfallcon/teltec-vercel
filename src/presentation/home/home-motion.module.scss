@@ -1,0 +1,29 @@
+.motionAnchor { display: none; }
+
+.motionSection .motionItem {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity .78s cubic-bezier(.2,.7,.2,1),
+    filter .86s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--spade-motion-order, 0) * 70ms);
+  will-change: opacity, filter;
+}
+
+.motionSection.motionVisible .motionItem {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.motionItem:hover img {
+  transform: scale(1.035);
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motionSection .motionItem {
+    opacity: 1;
+    filter: none;
+    transition: none;
+  }
+}

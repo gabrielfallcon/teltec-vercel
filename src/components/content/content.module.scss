@@ -1,0 +1,18 @@
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.fluid {
+  width: min(100%, 80vw);
+  max-width: 80vw;
+  margin: 0 auto;
+}
+
+@media (max-width: 1199px) {
+  .fluid {
+    width: 100%;
+    max-width: none;
+  }
+}

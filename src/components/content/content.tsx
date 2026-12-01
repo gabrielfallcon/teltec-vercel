@@ -1,8 +1,13 @@
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
+import styles from './content.module.scss';
 
-function ContentComponent({ children }: PropsWithChildren) {
+type ContentProps = PropsWithChildren<{ fluid?: boolean }>;
+
+function ContentComponent({ children, fluid = false }: ContentProps) {
   return (
-    <div style={{ width: '100%', maxWidth: '1140px', margin: '0 auto' }}>
+    <div
+      className={fluid ? styles.fluid : styles.container}
+    >
       {children}
     </div>
   );

@@ -87,6 +87,11 @@
     "toBackTop": "Back to Top"
   },
 
+  "Loader": {
+    "title": "Technology connecting people",
+    "description": "Preparing your Teltec Data experience",
+    "status": "Connecting knowledge and innovation"
+  },
   "Home": {
     "sessionBanner": {
       "bannerCMS": {
@@ -107,6 +112,11 @@
     },
     "service": {
       "title": "Enterprise IT Services",
+      "networkCore": "Connected ecosystem",
+      "heroLine": "Technology that turns",
+      "heroHighlight": "challenges into new opportunities.",
+      "gridIntro": "Explore solutions connecting strategy, technology and results.",
+      "scrollHint": "Scroll to explore services",
       "slide01": {
         "contentCloud": {
           "title": "Cloud Infrastructure Solutions",

@@ -1,5 +1,5 @@
 import styles from './home.module.scss';
-import { BannerTag, NewsletterTag } from '@/components';
+import { NewsletterTag } from '@/components';
 import {
   SessionBlogTag,
   SessionClientsTag,
@@ -10,6 +10,9 @@ import { PrefetchRouteTag } from '@/components/prefetch-route';
 import { BannerFromAPI, ClientProps } from '@/interfaces/home';
 import React from 'react';
 import { Post } from '@/interfaces/post';
+import { ServiceOrbitTag } from './components/serviceOrbit';
+import HomeMotionTag from './home-motion';
+import ExperienceCanvasTag from './experience-canvas';
 
 interface HomeProps {
   clientList: ClientProps[];
@@ -17,15 +20,16 @@ interface HomeProps {
   listPosts: Post[];
 }
 
-function HomeComponent({ banners, clientList, listPosts }: HomeProps) {
-  console.log(banners, clientList, listPosts);
+function HomeComponent({ clientList, listPosts }: HomeProps) {
 
   return (
     <div className={styles.home}>
       <PrefetchRouteTag />
+      <HomeMotionTag />
+      <ExperienceCanvasTag />
 
       <section id="home" className={styles.sessionBanner}>
-        <BannerTag banners={banners} />
+        <ServiceOrbitTag />
       </section>
       <SessionServiceTag />
       <SessionWhoWeAreTag />

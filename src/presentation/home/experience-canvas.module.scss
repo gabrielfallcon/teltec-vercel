@@ -1,0 +1,20 @@
+.experienceCanvas {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100svh;
+  opacity: .42;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .experienceCanvas { opacity: .32; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experienceCanvas { opacity: .22; }
+}

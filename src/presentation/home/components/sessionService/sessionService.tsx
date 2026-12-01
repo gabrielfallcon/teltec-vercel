@@ -1,131 +1,177 @@
 'use client';
-import { useState } from 'react';
-import { ContentTag } from '@/components';
-import styles from './sessionService.module.scss';
-import { IconFilesTag, IconTechTag } from './components';
-import { IconInovation } from '@/components/lottie/inovation';
-import { IconSecurity } from '@/components/lottie';
-import { IconAmbition } from '@/components/lottie/ambition';
-import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-import clsx from 'clsx';
-import { useRedirect } from '@/hooks/useRedirect';
+
+import { useEffect, useRef } from 'react';
+import type { CSSProperties } from 'react';
+import {
+  FiCloud,
+  FiCode,
+  FiDollarSign,
+  FiMonitor,
+  FiShield,
+  FiTrendingUp,
+} from 'react-icons/fi';
+import type { IconType } from 'react-icons';
+import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
+import styles from './sessionService.module.scss';
+
+const servicePanels: {
+  id: string;
+  services: {
+    title: string;
+    description: string;
+    href: string;
+    image: string;
+    icon: IconType;
+  }[];
+}[] = [
+  {
+    id: 'cloud-data',
+    services: [
+      {
+        title: 'slide01.contentCloud',
+        description: 'slide01.contentCloud',
+        href: '/service/infraestrutura-cloud',
+        image: '/assets/banners/banner-02.webp',
+        icon: FiCloud,
+      },
+      {
+        title: 'slide01.contentManager',
+        description: 'slide01.contentManager',
+        href: '/service/gestao-de-custos-na-nuvem',
+        image: '/assets/banners/banner-01.webp',
+        icon: FiDollarSign,
+      },
+      {
+        title: 'slide01.contentIa',
+        description: 'slide01.contentIa',
+        href: '/service/dados-e-ia',
+        image: '/assets/banners/banner-03.webp',
+        icon: FiTrendingUp,
+      },
+    ],
+  },
+  {
+    id: 'modern-security-apps',
+    services: [
+      {
+        title: 'slide02.modernWork',
+        description: 'slide02.modernWork',
+        href: '/service/ambiente-de-trabalho-moderno',
+        image: '/assets/banners/banner-01.webp',
+        icon: FiMonitor,
+      },
+      {
+        title: 'slide02.security',
+        description: 'slide02.security',
+        href: '/service/seguranca-e-governanca',
+        image: '/assets/banners/banner-02.webp',
+        icon: FiShield,
+      },
+      {
+        title: 'slide02.applications',
+        description: 'slide02.applications',
+        href: '/service/inovacao-de-aplicacoes',
+        image: '/assets/banners/banner-03.webp',
+        icon: FiCode,
+      },
+    ],
+  },
+];
 
 function SessionServiceComponent() {
-  const [slide, setSlide] = useState(0);
-  const { redirectTo } = useRedirect();
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const pageRef = useRef<HTMLSpanElement>(null);
   const t = useTranslations('Home');
 
-  const nextSlide = () => setSlide(prev => Math.min(prev + 1, 1));
-  const prevSlide = () => setSlide(prev => Math.max(prev - 1, 0));
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    const track = trackRef.current;
+    if (!section || !stage || !track) return;
+
+    const updateScroll = () => {
+      const sectionRect = section.getBoundingClientRect();
+      const scrollRange = Math.max(1, section.offsetHeight - stage.clientHeight);
+      const progress = Math.max(0, Math.min(1, -sectionRect.top / scrollRange));
+      const horizontalRange = Math.max(0, track.scrollWidth - stage.clientWidth);
+      track.style.transform = `translate3d(${-horizontalRange * progress}px, 0, 0)`;
+      if (progressRef.current) progressRef.current.style.width = `${progress * 100}%`;
+      if (pageRef.current) pageRef.current.textContent = progress < .5 ? '01' : '02';
+    };
+
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll);
+    const resizeObserver = new ResizeObserver(updateScroll);
+    resizeObserver.observe(stage);
+    resizeObserver.observe(track);
+
+    return () => {
+      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
+      resizeObserver.disconnect();
+    };
+  }, []);
 
   return (
-    <section className={styles.sessionService}>
-      <ContentTag>
-        <h2 className={styles.title}>{t('service.title')}</h2>
+    <section ref={sectionRef} className={styles.sessionService} aria-label={t('service.title')}>
+      <div ref={stageRef} className={styles.horizontalStage}>
+        <svg className={styles.sectionBridge} viewBox="0 0 720 88" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M360 0v34c0 22-100 15-100 54M360 34c0 22 100 15 100 54M360 34v54" />
+          <circle cx="260" cy="88" r="3" />
+          <circle cx="360" cy="88" r="3" />
+          <circle cx="460" cy="88" r="3" />
+        </svg>
 
-        <div className={styles.sliderWrapper}>
-          <div
-            className={styles.slider}
-            style={{ transform: `translateX(-${slide * 100}%)` }}
-          >
-            {/* SLIDE 1 */}
-            <div className={styles.contentSlider}>
-              <div className={styles.contentService}>
-                <div>
-                  <div
-                    className={styles.contentCloud}
-                    onClick={() => redirectTo('/service/infraestrutura-cloud')}
-                  >
-                    <h3>{t('service.slide01.contentCloud.title')}</h3>
-                    <p>{t('service.slide01.contentCloud.info')}</p>
-                    <IconFilesTag />
-                  </div>
+        <header className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>TELTEC DATA / 02</span>
+          <h2>{t('service.title')}</h2>
+          <p>{t('service.gridIntro')}</p>
+        </header>
 
-                  <div
-                    className={styles.contentManager}
-                    onClick={() =>
-                      redirectTo('/service/gestao-de-custos-na-nuvem')
-                    }
-                  >
-                    <h3>{t('service.slide01.contentManager.title')}</h3>
-                    <p>{t('service.slide01.contentManager.info')}</p>
-
-                    <img
-                      src="/assets/png/phone-service.png"
-                      alt="Gestão de Custos na Nuvem"
-                    />
-                  </div>
-                </div>
-
-                <div
-                  className={styles.contentIA}
-                  onClick={() => redirectTo('/service/dados-e-ia')}
-                >
-                  <div>
-                    <h3>{t('service.slide01.contentIa.title')}</h3>
-                    <p>{t('service.slide01.contentIa.info')}</p>
-                  </div>
-                  <IconTechTag />
-                </div>
+        <div ref={trackRef} className={styles.horizontalTrack}>
+          {servicePanels.map((panel, panelIndex) => (
+            <div className={styles.panel} key={panel.id} aria-label={`Grupo ${panelIndex + 1}`}>
+              <div className={styles.serviceGrid}>
+                {panel.services.map((service, serviceIndex) => {
+                  const Icon = service.icon;
+                  return (
+                    <Link
+                      className={styles.serviceCard}
+                      href={service.href}
+                      key={service.href}
+                      style={{ '--service-image': `url("${service.image}")` } as CSSProperties}
+                    >
+                      <span className={styles.preview} aria-hidden="true" />
+                      <span className={styles.cardShade} aria-hidden="true" />
+                      <span className={styles.cardContent}>
+                        <span className={styles.cardIcon}><Icon aria-hidden="true" /></span>
+                        <span className={styles.cardText}>
+                          <span className={styles.cardIndex}>0{panelIndex * 3 + serviceIndex + 1}</span>
+                          <strong>{t(`service.${service.title}.title`)}</strong>
+                          <span className={styles.description}>{t(`service.${service.description}.info`)}</span>
+                        </span>
+                        <span className={styles.cardArrow} aria-hidden="true">↗</span>
+                      </span>
+                    </Link>
+                  );
+                })}
               </div>
             </div>
-
-            {/* SLIDE 2 */}
-            <div className={styles.contentSlider}>
-              <div className={styles.contentService}>
-                <div>
-                  <div
-                    className={styles.contentManager}
-                    onClick={() =>
-                      redirectTo('/service/ambiente-de-trabalho-moderno')
-                    }
-                  >
-                    <h3>{t('service.slide02.modernWork.title')}</h3>
-                    <p>{t('service.slide02.modernWork.info')}</p>
-                    <IconAmbition />
-                  </div>
-
-                  <div
-                    className={styles.contentCloud}
-                    onClick={() =>
-                      redirectTo('/service/seguranca-e-governanca')
-                    }
-                  >
-                    <h3>{t('service.slide02.security.title')}</h3>
-                    <p>{t('service.slide02.security.info')}</p>
-                    <IconSecurity />
-                  </div>
-                </div>
-
-                <div
-                  className={styles.contentIA}
-                  onClick={() => redirectTo('/service/inovacao-de-aplicacoes')}
-                >
-                  <div>
-                    <h3>{t('service.slide02.applications.title')}</h3>
-                    <p>{t('service.slide02.applications.info')}</p>
-                  </div>
-                  <IconInovation />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ARROWS */}
-          {slide === 0 && (
-            <div className={clsx(styles.contentArrow, styles.arrowRight)}>
-              <FiChevronRight onClick={nextSlide} size={50} color="#fafafa" />
-            </div>
-          )}
-
-          {slide === 1 && (
-            <div className={clsx(styles.contentArrow, styles.arrowLeft)}>
-              <FiChevronLeft onClick={prevSlide} size={50} color="#fafafa" />
-            </div>
-          )}
+          ))}
         </div>
-      </ContentTag>
+
+        <div className={styles.scrollControl} aria-hidden="true">
+          <span className={styles.scrollLabel}>{t('service.scrollHint')}</span>
+          <span className={styles.progressTrack}><span ref={progressRef} className={styles.progressFill} /></span>
+          <span className={styles.pageCount}><span ref={pageRef}>01</span> / 02</span>
+          <span className={styles.scrollArrow}>→</span>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,52 +1,31 @@
-@use '@/styles/abstracts/functions' as *;
-@use '@/styles/abstracts/breakpoints' as *;
-
-.translateBox {
-  width: fit-content;
-  padding: 0 16px;
-  position: relative;
-
-  button {
-    width: 100%;
-    height: 40px;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 150%;
-    color: color(pallete, secondary);
-    cursor: pointer;
-    background-color: transparent;
-
-    svg {
-      margin-left: 4px;
-    }
-  }
-
-  .translateOptions {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    border-bottom-left-radius: 16px;
-    border-bottom-right-radius: 16px;
-
-    button {
-      width: 100%;
-      height: 40px;
-      font-weight: 400;
-      font-size: 12px;
-      line-height: 150%;
-      color: color(pallete, secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-  }
+.translateBox { width:fit-content; padding:0 12px; position:relative; z-index:30; }
+.translateSelected {
+  min-width:142px; min-height:46px; padding:6px 11px; border:1px solid rgba(67,157,218,.3); border-radius:14px;
+  display:flex; align-items:center; justify-content:flex-start; gap:9px; color:#0c3c70; cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(232,246,255,.84));
+  box-shadow:0 5px 18px rgba(5,48,91,.08); transition:all .25s ease;
+  &:hover { border-color:#42b8e7; box-shadow:0 7px 24px rgba(23,133,212,.16); transform:translateY(-1px); }
+  & > span { display:flex; flex-direction:column; align-items:flex-start; font-size:12px; font-weight:600; line-height:1.25; white-space:nowrap; }
+  small { color:#5282a6; font-size:8px; letter-spacing:.14em; }
+  svg { color:#1685d4; flex:none; }
+}
+.chevronOpen { transform:rotate(180deg); }
+.translateOptions {
+  position:absolute; top:calc(100% + 8px); left:12px; right:12px; padding:6px; border:1px solid rgba(96,191,232,.25); border-radius:16px;
+  display:flex; flex-direction:column; background:rgba(5,34,67,.96); box-shadow:0 16px 40px rgba(1,22,44,.28); backdrop-filter:blur(18px);
+  animation:language-in .18s ease-out;
+}
+.translateOption {
+  width:100%; min-height:42px; padding:0 9px; border:0; border-radius:10px; display:flex; align-items:center; gap:9px;
+  color:#eaf8ff; font-size:12px; text-align:left; background:transparent; cursor:pointer; transition:background .2s;
+  &:hover { background:rgba(80,190,235,.15); }
+  svg { margin-left:auto; color:#65d8f3; }
+}
+.languageCode { width:28px; color:#6bd7f4; font-size:10px; font-weight:700; letter-spacing:.06em; }
+@keyframes language-in { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .translateBox,
+  .translateBox *,
+  .translateBox *::before,
+  .translateBox *::after { animation:none!important; transition:none!important; }
 }

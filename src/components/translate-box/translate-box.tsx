@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import styles from './translate-box.module.scss';
-import { FiChevronDown, FiGlobe } from 'react-icons/fi';
+import { FiCheck, FiChevronDown, FiGlobe } from 'react-icons/fi';
 import { useLocale } from 'next-intl';
 import { usePathname, useRouter } from '@/i18n/navigation';
 
@@ -36,9 +36,11 @@ const TranslateBoxComponent = () => {
       <button
         className={styles.translateSelected}
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-label="Selecionar idioma"
       >
-        <FiGlobe size={16} color="#1947B8" /> {selected.label}{' '}
-        <FiChevronDown size={16} color="#1947B8" />
+        <FiGlobe size={16} /> <span><small>IDIOMA</small>{selected.label}</span>
+        <FiChevronDown className={open ? styles.chevronOpen : ''} size={16} />
       </button>
 
       {open && (
@@ -49,7 +51,7 @@ const TranslateBoxComponent = () => {
               className={styles.translateOption}
               onClick={() => changeLanguage(lang.code)}
             >
-              {lang.label}
+              <span className={styles.languageCode}>{lang.code.toUpperCase()}</span><span>{lang.label}</span><FiCheck size={15} />
             </button>
           ))}
         </div>
