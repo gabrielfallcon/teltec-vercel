@@ -127,15 +127,9 @@ function DesktopTable({ title, data }: TableProps) {
             <tr className={styles.tableHead}>
               <th className={styles.tableHeadTitle}>{title}</th>
 
-              {(
-                [
-                  'Silver 8x5',
-                  'Gold  14x5',
-                  'Platinum 24x7',
-                ] as unknown as Plan[]
-              ).map(plan => (
+              {(['Silver', 'Gold', 'Platinum'] as Plan[]).map(plan => (
                 <th key={plan} className={styles.tableHeadPlan}>
-                  <span className={styles.thSpan}>{plan}</span>
+                  {plan}
                 </th>
               ))}
             </tr>
@@ -186,11 +180,7 @@ function DesktopTable({ title, data }: TableProps) {
 function MobileTable({ title, data }: TableProps) {
   const [activePlan, setActivePlan] = useState<Plan>('Silver');
 
-  const plans = [
-    'Silver 8x5',
-    'Gold  14x5',
-    'Platinum 24x7',
-  ] as unknown as Plan[];
+  const plans: Plan[] = ['Silver', 'Gold', 'Platinum'];
 
   const fadeFromSide: Variants = {
     hidden: {
@@ -256,7 +246,7 @@ function MobileTable({ title, data }: TableProps) {
                 styles.platinumActive
             )}
           >
-            <span className={styles.thSpan}>{plan}</span>
+            {plan}
           </button>
         ))}
       </div>
