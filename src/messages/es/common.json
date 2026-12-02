@@ -1,4 +1,9 @@
 {
+  "Loader": {
+    "title": "Tecnología que conecta personas",
+    "description": "Preparando su experiencia Teltec Data",
+    "status": "Conectando conocimiento e innovación"
+  },
   "Home": {
     "sessionBanner": {
       "bannerCMS": {
@@ -19,6 +24,11 @@
     },
     "service": {
       "title": "Servicios",
+      "networkCore": "Ecosistema conectado",
+      "gridIntro": "Explore soluciones que conectan estrategia, tecnología y resultados.",
+      "scrollHint": "Desplácese para explorar los servicios",
+      "heroLine": "Tecnología para transformar",
+      "heroHighlight": "desafíos en oportunidades.",
       "slide01": {
         "contentCloud": {
           "title": "Infraestructura en la Nube",

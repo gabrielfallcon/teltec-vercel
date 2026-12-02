@@ -2,22 +2,30 @@
 @use '@/styles/abstracts/breakpoints' as *;
 
 .home {
-  // padding-top: 100px;
   position: relative;
+  margin-top: -100px;
 }
 
 .content {
-  width: 100%;
-  max-width: 1140px;
+  width: min(100%, 80vw);
+  max-width: 80vw;
   margin: 0 auto;
 }
 
 .sessionBanner {
   width: 100%;
-  padding-top: 18px;
+  height: 300svh;
+  padding-top: 0;
 
   @include respond-to('md') {
-    // height: calc(100vh - 156px);
-    padding-top: 24px;
+    padding-top: 0;
   }
+}
+
+@media (max-width: 760px) {
+  .sessionBanner { height: calc(1000px + 200svh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sessionBanner { height: auto; }
 }

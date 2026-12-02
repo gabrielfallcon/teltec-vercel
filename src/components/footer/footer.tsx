@@ -156,6 +156,7 @@ function FooterComponent() {
 
   return (
     <footer className={styles.footer}>
+      <svg className={styles.footerLink} viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0v35h290l48 25h180l42-25h270l45 25h180l45-25h100V0"/><circle cx="338" cy="60" r="4"/><circle cx="875" cy="60" r="4"/></svg>
       <div className={styles.footerContent}>
         <div className={styles.listLinkUtils}>
           {accordionData.map((section, index) => (

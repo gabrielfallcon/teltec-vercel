@@ -1,128 +1,43 @@
-@use '@/styles/abstracts/functions' as *;
 @use '@/styles/abstracts/breakpoints' as *;
 
 .sessionClients {
-  width: 100%;
-  margin-bottom: 100px;
-  position: relative;
-  background-color: color(neutrals, white);
-  padding: 50px 16px;
-
-  h2 {
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 23.1px;
-    line-height: 17.32px;
-    text-align: center;
-    color: color(text, secondary);
-    margin-bottom: 50px;
-
-    @include respond-to('md') {
-      font-size: 24px;
-    }
-  }
-
-  .clientsContent {
-    width: 100%;
-    max-width: calc(100vw - 16px);
-    overflow: scroll;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 24px;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-
-    img {
-      width: auto;
-      max-width: 182px;
-    }
-  }
-
-  .imgBrandingBlue {
-    position: absolute;
-    pointer-events: none;
-    top: -39px;
-    right: 0;
-    z-index: -1;
-    width: 1048.96px !important;
-    height: auto !important;
-    display: none;
-  }
-
-  .imgBrandingGray {
-    position: absolute;
-    pointer-events: none;
-    bottom: -110px;
-    right: 0;
-    z-index: -1;
-    width: 1048.96px !important;
-    height: auto !important;
-    display: none;
-  }
-
-  @include respond-to('md') {
-    .sessionClientItem {
-      &:nth-child(1) {
-        transform: translateX(98px);
-      }
-
-      &:nth-child(2) {
-        transform: translateY(449px);
-      }
-
-      &:nth-child(3) {
-        transform: translateX(98px);
-      }
-      span {
-        font-size: 18px;
-      }
-      strong {
-        font-size: 72px;
-      }
-      p {
-        max-width: 364px;
-      }
-
-      align-items: flex-start;
-      text-align: left;
-    }
-    .imgBrandingBlue,
-    .imgBrandingGray {
-      display: block;
-    }
-  }
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:0;
+  padding:clamp(58px,7vw,88px) 18px 90px;
+  color:#fff;
+  background:linear-gradient(128deg,#071b39 0%,#0b3563 56%,#075681 100%);
+  &::before { position:absolute; z-index:-1; inset:0; content:''; opacity:.11; pointer-events:none; background-image:radial-gradient(rgba(217,248,255,.8) .7px,transparent .8px); background-size:26px 26px; }
+  h2 { margin:0 auto 32px; color:#fff; text-align:center; font-size:clamp(25px,3.6vw,38px); font-weight:600; letter-spacing:-.025em; }
 }
-
-.marqueeWrapper {
-  width: 100%;
-  overflow: hidden; // esconde a parte fora da tela
-  position: relative;
+.clientGrid {
+  display:grid;
+  width:min(100%,80vw);
+  max-width:80vw;
+  margin:0 auto;
+  justify-content:center;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),220px));
+  border-top:1px solid rgba(193,231,248,.2);
+  border-left:1px solid rgba(193,231,248,.2);
+  background:rgba(2,28,56,.16);
 }
-
-.marqueeContent {
-  display: flex;
-  gap: 24px;
-  width: max-content;
-  animation: marquee 25s linear infinite;
+.clientLogo {
+  display:grid;
+  min-height:104px;
+  padding:18px;
+  place-items:center;
+  border-right:1px solid rgba(193,231,248,.2);
+  border-bottom:1px solid rgba(193,231,248,.2);
+  transition:background-color .25s ease;
+  &:hover { background-color:rgba(116,216,247,.08); }
+  img { display:block; width:auto; max-width:100%; max-height:46px; object-fit:contain; filter:brightness(0) invert(1); opacity:.84; transition:opacity .25s ease, transform .25s ease; }
+  &:hover img { opacity:1; transform:scale(1.04); }
 }
+.sectionLink { position:absolute; z-index:2; bottom:-1px; left:50%; width:min(80vw,calc(100% - 36px)); height:42px; transform:translateX(-50%); fill:none; stroke:rgba(128,221,255,.48); stroke-width:1.4; }
+.sectionLink circle { fill:#7ce5ff; stroke:none; filter:drop-shadow(0 0 5px #6adfff); }
 
-.marqueeContent img {
-  width: auto;
-  max-width: 182px;
-  height: auto;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-/* Animação do efeito marquee */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
+@media (max-width:900px) { .clientGrid { width:100%; max-width:none; grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:600px) { .sessionClients { padding-top:54px; } .clientGrid { grid-template-columns:repeat(3,minmax(0,1fr)); } .clientLogo { min-height:82px; padding:12px; img { max-height:36px; } } }
+@media (max-width:390px) { .clientGrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion:reduce) { .clientLogo,.clientLogo img { transition:none; } }

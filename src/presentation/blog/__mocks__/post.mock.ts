@@ -1,4 +1,5 @@
-import { Category, Post } from '@/types';
+import { Category } from '@/interfaces/post';
+import { Post } from '@/types';
 
 // Definindo o mock de posts no formato solicitado
 export const posts: Record<Category, Post[]> = {
@@ -64,7 +65,7 @@ export const posts: Record<Category, Post[]> = {
         'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
     },
   ],
-  cases: [
+  case: [
     {
       id: 1,
       author: { name: 'Thigo', photo: '/assets/png/img-example.png' },
@@ -106,7 +107,7 @@ export const posts: Record<Category, Post[]> = {
         'A Importância da Segurança na Era da Inteligência Artificial: Guia Completo 2025',
     },
   ],
-  materials: [
+  rich_material: [
     {
       id: 1,
       author: { name: 'Douglas', photo: '/assets/png/img-example.png' },

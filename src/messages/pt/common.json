@@ -85,6 +85,11 @@
     "corporate": "Política Corporativa",
     "toBackTop": "Voltar ao topo"
   },
+  "Loader": {
+    "title": "Tecnologia que conecta pessoas",
+    "description": "Preparando sua experiência Teltec Data",
+    "status": "Conectando conhecimento e inovação"
+  },
   "Home": {
     "sessionBanner": {
       "bannerCMS": {
@@ -105,6 +110,11 @@
     },
     "service": {
       "title": "Serviços",
+      "networkCore": "Ecossistema conectado",
+      "heroLine": "Tecnologia para transformar",
+      "heroHighlight": "desafios em oportunidades.",
+      "gridIntro": "Explore as soluções que conectam estratégia, tecnologia e resultados.",
+      "scrollHint": "Role para explorar os serviços",
       "slide01": {
         "contentCloud": {
           "title": "Infraestrutura Cloud",

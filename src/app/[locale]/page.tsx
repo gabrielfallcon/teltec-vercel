@@ -23,10 +23,10 @@ const listPaths: ClientProps[] = [
   { path: '/assets/png/logo-gruposoma.png' },
   { path: '/assets/png/logo-graodireto.png' },
   { path: '/assets/png/logo-honda.png' },
-  { path: '/assets/png/logo-insper.png' },
+  { path: '/assets/svg/logo-insper.svg' },
   { path: '/assets/png/logo-intelbras.png' },
-  { path: '/assets/png/logo-restoque.png' },
-  { path: '/assets/png/logo-totvs.png' },
+  { path: '/assets/svg/logo-veste.svg' },
+  { path: '/assets/svg/logo-totvs.svg' },
   { path: '/assets/png/logo-vale.png' },
   { path: '/assets/png/GB_horizontal.png' },
 ];

@@ -24,8 +24,10 @@ function HeaderComponent() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSubMenu, setActiveSubMenu] = useState<string | null>(null);
   const [pathname, setPathname] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
   const { isMobile } = useBreakpoint();
   const t = useTranslations('Header');
+  const isHomePage = /^\/(pt|en|es)?\/?$/.test(pathname);
 
   const menuItems = [
     { id: 'home', label: t('menuItems.home'), href: '/' },
@@ -110,7 +112,12 @@ function HeaderComponent() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (pathname !== '/') return;
+      const homeHero = document.getElementById('home');
+      const hasPassedHero = homeHero
+        ? homeHero.getBoundingClientRect().bottom <= window.innerHeight
+        : window.scrollY > 16;
+      setIsScrolled(hasPassedHero);
+      if (!isHomePage) return;
       let currentSection = '';
 
       for (const item of menuItems) {
@@ -130,7 +137,7 @@ function HeaderComponent() {
     window.addEventListener('scroll', handleScroll);
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [pathname]);
+  }, [pathname, isHomePage]);
 
   const handleClick = (item: (typeof menuItems)[number]) => {
     // se o item tiver submenu e estiver no mobile, abre o submenu
@@ -174,9 +181,9 @@ function HeaderComponent() {
           <div className={styles.menuItemWrapper}>
             <ButtonTag
               label={item.label}
-              icon={item.subItems && <FiChevronDown color="#121212" />}
+              icon={item.subItems && <FiChevronDown color={isHomePage && !isScrolled ? '#ffffff' : '#121212'} />}
               size={isMobile ? 'lg' : 'sm'}
-              variant="inverse"
+              variant={isHomePage && !isScrolled ? 'tertiary' : 'inverse'}
               onClick={() => handleClick(item)}
               className={clsx(isMenuItemActive(item.id) && styles.activeMenu)}
             />
@@ -207,7 +214,14 @@ function HeaderComponent() {
   );
 
   return (
-    <header className={styles.header}>
+    <header
+      className={clsx(
+        styles.header,
+        isHomePage && styles.homeHeader,
+        isHomePage && !isScrolled && styles.transparent,
+        isScrolled && styles.scrolled
+      )}
+    >
       <div className={styles.topBar}>
         <TranslateBoxTag />
       </div>

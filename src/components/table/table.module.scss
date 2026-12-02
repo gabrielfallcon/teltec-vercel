@@ -103,6 +103,85 @@
 
   &:hover {
     background: rgba(59, 130, 246, 0.06);
+
+.mobileContainer {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.mobileHeader {
+  padding: 14px 16px;
+  background: #1a2e4a;
+}
+
+.mobileHeaderTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+}
+
+.mobilePlans {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.mobilePlanButton {
+  flex: 1;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9ca3af;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+
+  &:hover {
+    color: #4b5563;
+  }
+}
+
+.mobilePlanActive {
+  border-bottom-width: 2px;
+}
+
+.silverActive {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+.goldActive {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.platinumActive {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #93c5fd;
+}
+
+.mobileRows {
+  background: white;
+}
+
+.mobileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
   }
 }
 
@@ -128,7 +207,6 @@
 
 /* =========================
    MOBILE TABLE
-========================= */
 
 .mobileContainer {
   overflow: hidden;
@@ -270,12 +348,4 @@
 
 .platinumText {
   color: #1d4ed8;
-}
-
-.thSpan {
-  display: block;
-  text-align: center;
-  width: 100%;
-  max-width: 50px;
-  margin: 0 auto;
 }

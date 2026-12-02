@@ -1,0 +1,147 @@
+.loader {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  display: grid;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  color: #f3f7fb;
+  background:
+    radial-gradient(ellipse at 52% 48%, rgba(13,43,65,.54), transparent 57%),
+    linear-gradient(145deg, #02050c 0%, #050d19 54%, #030710 100%);
+}
+
+.galaxyField {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .88;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
+}
+
+.galaxyArms {
+  fill: none;
+  stroke: url(#loader-galaxy-arm);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-dasharray: 1 12;
+  opacity: .54;
+}
+
+.backgroundStars {
+  fill: #e7f2fa;
+  filter: drop-shadow(0 0 2px rgba(176,226,242,.46));
+}
+
+.starTwinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle 7s ease-in-out infinite alternate;
+}
+
+.spaceHaze {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: min(82vw, 900px);
+  height: min(58vh, 540px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(25,74,101,.18), rgba(11,35,53,.11) 38%, transparent 72%);
+  filter: blur(48px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.loaderContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(90vw, 450px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logoStage {
+  display: grid;
+  width: min(88vw, 410px);
+  height: 252px;
+  margin: -8px 0 12px;
+  place-items: center;
+}
+
+.logoStage svg { width: 100%; height: 100%; overflow: visible; }
+
+.logoGalaxyArm {
+  fill: none;
+  stroke: url(#loader-logo-arm);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-dasharray: 1 7;
+  opacity: .62;
+}
+
+.logoStars {
+  fill: #c5f2fb;
+  filter: drop-shadow(0 0 3px rgba(104,208,229,.48));
+}
+
+.logoPiece {
+  fill: #fff;
+  stroke: #a2eefa;
+  stroke-width: .45;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 9px rgba(102,227,245,.82));
+}
+
+.logoPieceOne { animation: logo-assemble 3.4s cubic-bezier(.18,.75,.22,1) .12s both; }
+.logoPieceTwo { animation: logo-assemble 3.4s cubic-bezier(.18,.75,.22,1) .3s both; }
+.logoPieceThree { animation: logo-assemble 3.4s cubic-bezier(.18,.75,.22,1) .48s both; }
+
+.loaderContent h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 600;
+  text-shadow: 0 2px 24px rgba(0,0,0,.5);
+}
+
+.loaderContent p {
+  margin: 8px 0 28px;
+  color: rgba(230,241,248,.68);
+  font-size: 14px;
+}
+
+.progressRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: rgba(218,234,242,.58);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.progressRow strong { color: #91e4f0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.progressTrack { width: 100%; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.14); }
+.progressFill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #266d94, #a1eaf2); box-shadow: 0 0 12px rgba(96,223,240,.74); }
+
+@keyframes star-twinkle { from { opacity: .2; scale: .76; } to { opacity: .92; scale: 1.2; } }
+@keyframes logo-assemble { 0% { opacity: 0; stroke-dashoffset: 1; translate: -18px 12px; rotate: -14deg; scale: .62; } 55% { opacity: 1; stroke-dashoffset: 0; translate: 0 0; rotate: 0deg; scale: 1; } 100% { opacity: 1; stroke-dashoffset: 0; translate: 0 0; rotate: 0deg; scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .starTwinkle,.logoPiece { animation: none; opacity: 1; stroke-dashoffset: 0; }
+}

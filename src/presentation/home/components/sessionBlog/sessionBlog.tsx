@@ -39,9 +39,11 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
 
   return (
     <section id="blog" className={styles.sessionBlog}>
-      <ContentTag>
+      <svg className={styles.editorialLink} viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50h330l45-30h110l45 30h260l45 30h110l45-30h210"/><circle cx="330" cy="50" r="4"/><circle cx="790" cy="50" r="4"/></svg>
+      <ContentTag fluid>
         <div className={clsx(styles.content, styles.contentBlog)}>
-          <h2>{t('title')}</h2>
+          <div className={styles.portalMasthead}><span className={styles.liveDot} /> TELTEC DATA <i /> INSIGHTS &amp; NOTÍCIAS</div>
+          <div className={styles.titleRow}><div className={styles.paperMark} aria-hidden="true"><i/><i/><i/><b/></div><h2>{t('title')}</h2></div>
 
           <div className={styles.headerBlog}>
             <p>{t('header.title')}</p>
@@ -73,7 +75,7 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
           <div className={styles.postBlog}>
             {filteredPosts.slice(0, 2).map((post, index) =>
               post.type === 'rich_material' ? (
-                <BlogPostCardRichTag key={index} post={post} />
+                <div className={styles.richArticle} key={index}><BlogPostCardRichTag post={post} /></div>
               ) : (
                 <Link
                   href={`blog/${post.slugId}`}
@@ -89,6 +91,16 @@ function SessionBlogComponent({ listPosts }: SessionBlogProps) {
                   <span>
                     {post.readingTime} {t('postBlog.readingTime')}
                   </span>
+
+                  <div className={styles.articleImage}>
+                    <Image
+                      alt={post.title}
+                      src={post?.image?.formats?.large?.url || post?.image?.url || '/assets/banners/banner-01.webp'}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <b>REPORTAGEM</b>
+                  </div>
 
                   <h3>{post?.title}</h3>
                   <p>{post?.summary}</p>
