@@ -5,7 +5,7 @@ import { RDStationFormTag } from '../rdStationForm';
 import { useTranslations } from 'next-intl';
 import { useFormLocale } from '@/hooks/useFormLocale';
 
-function NewsletterComponent() {
+function NewsletterComponent({ fluid = false }: { fluid?: boolean }) {
   const t = useTranslations('Home.newsletter');
   const resultFormLocale = useFormLocale({
     en: 'newsletter-en-a86e244c476e15f4f2a3',
@@ -26,7 +26,7 @@ function NewsletterComponent() {
         <g className={styles.mapRoutes} fill="none"><path d="M160 218c170-89 305 42 450-21s238-56 419 22"/><path d="M355 323c165-75 322-66 498 8"/></g>
         <g className={styles.mapNodes}><circle cx="160" cy="218" r="4"/><circle cx="610" cy="197" r="4"/><circle cx="1029" cy="219" r="4"/><circle cx="355" cy="323" r="4"/><circle cx="853" cy="331" r="4"/></g>
       </svg>
-      <ContentTag>
+      <ContentTag fluid={fluid}>
         <div className={styles.contentNewsletter}>
           <div className={styles.descriptionNewsletter}>
             <h2>

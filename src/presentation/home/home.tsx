@@ -35,7 +35,7 @@ function HomeComponent({ clientList, listPosts }: HomeProps) {
       <SessionWhoWeAreTag />
       <SessionClientsTag clientList={clientList} />
       <SessionBlogTag listPosts={listPosts} />
-      <NewsletterTag />
+      <NewsletterTag fluid />
     </div>
   );
 }

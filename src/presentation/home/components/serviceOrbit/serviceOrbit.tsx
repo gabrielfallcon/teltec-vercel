@@ -51,8 +51,8 @@ export default function ServiceOrbit() {
 
         const offsetScale = Math.max(0.62, Math.min(1, stage.clientWidth / 1000));
         cards.forEach((card, index) => {
-          const travel = clamp(progress / 0.92, 0, 1);
-          const motionTravel = travel * 0.65;
+          const travel = clamp(progress / 0.5, 0, 1);
+          const motionTravel = travel;
           const horizontalOffset = (index % 2 === 0 ? -1 : 1) * (24 + Math.floor(index / 2) * 9) * offsetScale;
           const verticalOffset = (index - 2.5) * 34 * offsetScale;
           const startX = stage.clientWidth / 2 - card.offsetWidth / 2 + horizontalOffset;

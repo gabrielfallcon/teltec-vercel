@@ -14,7 +14,7 @@
 
 .sessionBanner {
   width: 100%;
-  height: 180svh;
+  height: 300svh;
   padding-top: 0;
 
   @include respond-to('md') {
@@ -23,7 +23,7 @@
 }
 
 @media (max-width: 760px) {
-  .sessionBanner { height: calc(1000px + 80svh); }
+  .sessionBanner { height: calc(1000px + 200svh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
