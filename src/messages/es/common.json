@@ -60,7 +60,7 @@
     },
     "whoWeAre": {
       "tag": "Quiénes Somos",
-      "title": "Conozca a",
+      "title": "Bienvenido a",
       "titleStrong": "Teltec Data",
       "description01": "Somos una empresa brasileña de tecnología que cree en el poder de la transformación digital como motor de crecimiento. Con un equipo curioso, colaborativo y comprometido en resolver problemas, desarrollamos soluciones a medida para cada desafío, porque entendemos que cada caso es único.",
       "description02": "Más que entregar tecnología y modernización de legado, queremos construir relaciones duraderas y ofrecer resultados que realmente generen impacto. Estamos junto a nuestros clientes en cada etapa del camino, ayudándolos a ser más ágiles, preparados y listos para evolucionar.",
@@ -101,7 +101,6 @@
           "description": "Atención directa, lenguaje simple y respuesta rápida. Estamos al lado en cada etapa, acortando el camino entre la idea, la decisión y la entrega."
         }
       },
-      "title": "Bienvenido a Teltec",
       "description": "La mejor solución para su empresa"
     },
     "sessionClients": {

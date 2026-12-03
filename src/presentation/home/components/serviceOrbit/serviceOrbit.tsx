@@ -28,19 +28,57 @@ const insights = [
   'Seu próximo passo começa aqui',
 ];
 
+const serviceConnections = [
+  [0, 1, 'horizontal'],
+  [0, 2, 'vertical'],
+  [1, 3, 'vertical'],
+  [2, 4, 'vertical'],
+  [3, 5, 'vertical'],
+] as const;
+
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 
 export default function ServiceOrbit() {
   const t = useTranslations('Home');
   const stageRef = useRef<HTMLElement>(null);
+  const connectionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
     const scrollTrack = stage?.parentElement;
-    if (!stage || !scrollTrack) return;
+    const connections = connectionsRef.current;
+    if (!stage || !scrollTrack || !connections) return;
 
     let frame = 0;
-    const cards = Array.from(stage.querySelectorAll<HTMLElement>('[data-service], [data-insight]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const serviceCards = Array.from(stage.querySelectorAll<HTMLElement>('[data-service]'));
+    const cards = [...serviceCards, ...stage.querySelectorAll<HTMLElement>('[data-insight]')];
+    const lines = connections.querySelectorAll<HTMLSpanElement>('span');
+
+    const updateConnections = () => {
+      const bounds = serviceCards.map(card => ({
+        left: card.offsetLeft,
+        right: card.offsetLeft + card.offsetWidth,
+        top: card.offsetTop,
+        bottom: card.offsetTop + card.offsetHeight,
+        centerX: card.offsetLeft + card.offsetWidth / 2,
+        centerY: card.offsetTop + card.offsetHeight / 2,
+      }));
+
+      serviceConnections.forEach(([from, to, direction], index) => {
+        const start = bounds[from];
+        const end = bounds[to];
+        const horizontal = direction === 'horizontal';
+        const x = horizontal ? start.right : start.centerX;
+        const y = horizontal ? start.centerY : start.bottom;
+        const dx = (horizontal ? end.left : end.centerX) - x;
+        const dy = (horizontal ? end.centerY : end.top) - y;
+        const line = lines[index];
+        line.style.width = `${Math.hypot(dx, dy)}px`;
+        line.style.transform = `translate(${x}px, ${y}px) rotate(${Math.atan2(dy, dx)}rad)`;
+      });
+    };
+
     const updateReveal = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
@@ -48,17 +86,16 @@ export default function ServiceOrbit() {
         const range = Math.max(1, scrollTrack.offsetHeight - stage.offsetHeight);
         const documentTop = Math.max(0, rect.top + window.scrollY);
         const progress = clamp((window.scrollY - documentTop) / range, 0, 1);
+        const travel = reducedMotion.matches ? 1 : clamp(progress / 0.5, 0, 1);
 
         const offsetScale = Math.max(0.62, Math.min(1, stage.clientWidth / 1000));
         cards.forEach((card, index) => {
-          const travel = clamp(progress / 0.5, 0, 1);
-          const motionTravel = travel;
           const horizontalOffset = (index % 2 === 0 ? -1 : 1) * (24 + Math.floor(index / 2) * 9) * offsetScale;
           const verticalOffset = (index - 2.5) * 34 * offsetScale;
           const startX = stage.clientWidth / 2 - card.offsetWidth / 2 + horizontalOffset;
           const startY = stage.clientHeight / 2 - card.offsetHeight / 2 + verticalOffset;
-          const x = startX + (card.offsetLeft - startX) * motionTravel - card.offsetLeft;
-          const y = startY + (card.offsetTop - startY) * motionTravel - card.offsetTop;
+          const x = (startX - card.offsetLeft) * (1 - travel);
+          const y = (startY - card.offsetTop) * (1 - travel);
           card.style.setProperty('--card-progress', travel.toFixed(3));
           card.style.setProperty('--card-opacity', travel.toFixed(3));
           card.style.setProperty('--card-x', `${x.toFixed(1)}px`);
@@ -66,14 +103,22 @@ export default function ServiceOrbit() {
           card.style.setProperty('--card-blur', `${(1 - travel) * 3.5}px`);
           card.style.setProperty('--card-scale', (0.94 + travel * 0.06).toFixed(3));
         });
+        connections.toggleAttribute('data-visible', travel === 1);
       });
     };
 
+    const resizeObserver = new ResizeObserver(updateConnections);
+    resizeObserver.observe(stage);
+    serviceCards.forEach(card => resizeObserver.observe(card));
+    updateConnections();
     updateReveal();
+    reducedMotion.addEventListener('change', updateReveal);
     window.addEventListener('scroll', updateReveal, { passive: true });
     window.addEventListener('resize', updateReveal, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      reducedMotion.removeEventListener('change', updateReveal);
       window.removeEventListener('scroll', updateReveal);
       window.removeEventListener('resize', updateReveal);
     };
@@ -135,6 +180,10 @@ export default function ServiceOrbit() {
           <span className={styles.highlight}>{t('service.heroHighlight')}</span>
         </h1>
       </header>
+
+      <div ref={connectionsRef} className={styles.serviceConnections} aria-hidden="true">
+        {serviceConnections.map(([from, to]) => <span key={`${from}-${to}`} />)}
+      </div>
 
       <nav className={styles.services} aria-label={t('service.title')}>
         {services.map(({ title, description, href, icon: Icon }, index) => (
