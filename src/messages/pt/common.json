@@ -146,7 +146,7 @@
     },
     "whoWeAre": {
       "tag": "Quem Somos",
-      "title": "Conheça a",
+      "title": "Bem-vindo à",
       "titleStrong": "Teltec Data",
       "description01": "Somos uma empresa brasileira de tecnologia que acredita no poder da transformação digital como motor de crescimento. Com um time curioso, colaborativo e empenhado em resolver problemas, desenvolvemos soluções sob medida para cada desafio, porque entendemos que cada caso é único.",
       "description02": "Mais do que entregar tecnologia, modernização de legado, queremos construir relações duradouras e entregar resultados que realmente façam sentido. Estamos lado a lado com nossos clientes em cada passo da jornada, ajudando a tornar seus negócios mais ágeis, preparados e com espaço para evolução.",
@@ -187,7 +187,6 @@
         }
       },
 
-      "title": "Bem-vindo à Teltec",
       "description": "A melhor solução para sua empresa"
     },
     "sessionClients": {

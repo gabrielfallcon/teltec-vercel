@@ -120,6 +120,28 @@
   text-shadow: 0 0 30px rgba(27,143,176,.18);
 }
 
+.serviceConnections {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.serviceConnections[data-visible] {
+  opacity: 1;
+  transition: opacity .35s ease-out;
+}
+
+.serviceConnections span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(131, 217, 233, .42);
+  transform-origin: left center;
+}
+
 .services {
   position: absolute;
   inset: 0;
@@ -316,7 +338,10 @@
   transform: translateX(-50%);
 }
 
-@keyframes card-drift { from { translate: -4px 0; } to { translate: 4px -3px; } }
+@keyframes card-drift {
+  from { translate: calc(-4px * (1 - var(--card-progress, 0))) 0; }
+  to { translate: calc(4px * (1 - var(--card-progress, 0))) calc(-3px * (1 - var(--card-progress, 0))); }
+}
 
 @media (max-width: 760px) {
   .stage { min-height: max(100svh, 1000px); height: max(100svh, 1000px); }
@@ -354,6 +379,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stage { position: relative; }
+  .serviceConnections[data-visible] { transition: none; }
   .serviceCard { animation: none; transition: none; opacity: var(--card-opacity); filter: none; transform: none; }
   .insightCard { transition: none; opacity: var(--card-opacity); filter: none; transform: none; }
 }
