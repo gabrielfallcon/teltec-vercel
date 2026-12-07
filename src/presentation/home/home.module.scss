@@ -22,8 +22,8 @@
   }
 }
 
-@media (max-width: 820px) {
-  .sessionBanner { height: calc(max(100svh, 850px) + 200svh); }
+@media (max-width: 760px) {
+  .sessionBanner { height: calc(1000px + 200svh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
