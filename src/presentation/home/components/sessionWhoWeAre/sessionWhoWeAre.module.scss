@@ -225,7 +225,11 @@
 }
 
 .valueItem {
-  --value-color: #{color(pallete, primary)};
+  --value-color: #{color(pallete, secondary)};
+  --value-gradient-start: 24%;
+  --value-gradient-end: 4%;
+  --value-surface-start: color-mix(in srgb, var(--value-color) var(--value-gradient-start), #{color(pallete, primary)});
+  --value-surface-end: color-mix(in srgb, var(--value-color) var(--value-gradient-end), #{color(pallete, primary)});
   --value-accent: color-mix(in srgb, var(--value-color) 18%, white);
   position: relative;
   display: block;
@@ -237,11 +241,7 @@
   border: 0;
   border-right: 1px solid rgba(255,255,255,.2);
   border-radius: 0;
-  background: linear-gradient(
-    155deg,
-    color-mix(in srgb, var(--value-color) 48%, #{color(pallete, primary)}),
-    color(pallete, primary)
-  );
+  background: linear-gradient(155deg, var(--value-surface-start), var(--value-surface-end));
   box-shadow: inset 0 1px rgba(255,255,255,.05);
   backdrop-filter: blur(10px);
   cursor: pointer;
@@ -279,9 +279,27 @@
   transition: opacity .35s ease;
 }
 
-.valueItem:nth-child(2) { --value-color: #{color(pallete, secondary)}; }
-.valueItem:nth-child(3) { --value-color: #{color(pallete, tertiary)}; }
-.valueItem:nth-child(4) { --value-color: #{color(pallete, quaternary)}; }
+.valueItem:nth-child(2) {
+  --value-gradient-start: 52%;
+  --value-gradient-end: 8%;
+}
+
+.valueItem:nth-child(3) {
+  --value-color: #{color(pallete, tertiary)};
+  --value-gradient-start: 44%;
+  --value-gradient-end: 7%;
+}
+
+.valueItem:nth-child(4) {
+  --value-color: #{color(pallete, tertiary)};
+  --value-gradient-start: 56%;
+  --value-gradient-end: 14%;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--value-surface-start) 40%, transparent),
+    color-mix(in srgb, var(--value-surface-end) 40%, transparent)
+  );
+}
 .valueItem:last-child { border-right: 0; }
 
 .listValues:hover .valueItem,
