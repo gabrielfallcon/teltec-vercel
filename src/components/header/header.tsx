@@ -253,13 +253,12 @@ function HeaderComponent() {
 
         {/* Mobile menu */}
         {isMobile && mobileMenuOpen && (
-          <div className={styles.mobileMenuOverlay}>
+          <div className={styles.mobileMenuOverlay} data-submenu={activeSubMenu !== null || undefined}>
             <div className={styles.headerMenuMobile}>
               {activeSubMenu != null ? (
                 <div className={styles.circleCloseMenuGray}>
                   <FiArrowLeft
                     onClick={() => setActiveSubMenu(null)}
-                    color="#121212"
                     size={20}
                   />
                 </div>
